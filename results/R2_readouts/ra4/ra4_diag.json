@@ -1,0 +1,39 @@
+{
+ "provenance": {
+  "code_SNI_commit": "5a4b78efeda92f357e6dcbae0fd103aeab3953e6",
+  "script": "experiments/r2/ra4_avg_rank.py",
+  "generated": "2026-12-04T04:28:38+09:00",
+  "SNI_NUM_THREADS": "2",
+  "PYTHONHASHSEED": "2025",
+  "python": "3.10.19",
+  "numpy": "2.2.5",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2"
+ },
+ "n_runs_loaded": 2565,
+ "n_runs_7methods": 1995,
+ "tie_rule": "ruling 7 (set after RA4's first run stopped on a tie)",
+ "diag_i": {
+  "n_rank_records": 2079,
+  "n_cells_skipped_partial": 0,
+  "settings_per_metric": {
+   "$R^2$": 57,
+   "Accuracy": 30,
+   "MAE": 57,
+   "Macro-F1": 30,
+   "NRMSE": 57
+  }
+ },
+ "diag_ii": {
+  "n_rank_records": 1617,
+  "n_cells_skipped_partial": 0,
+  "settings_per_metric": {
+   "$R^2$": 57,
+   "Accuracy": 30,
+   "MAE": 57,
+   "Macro-F1": 30,
+   "NRMSE": 57
+  }
+ }
+}

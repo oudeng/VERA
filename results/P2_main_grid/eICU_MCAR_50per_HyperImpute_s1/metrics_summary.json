@@ -1,0 +1,21 @@
+{
+  "cont_NRMSE": 0.16559714986089635,
+  "cont_RMSE": 1657.690075888779,
+  "cont_MAE": 1175.9361422930554,
+  "cont_MB": 301.33935837458483,
+  "cont_R2": -0.16242176498612845,
+  "cont_Spearman": 0.20630859392330783,
+  "n_cont_features": 12,
+  "n_cat_features": 0,
+  "n_features_total": 12,
+  "method": "HyperImpute",
+  "dataset": "eICU",
+  "mechanism": "MCAR",
+  "rate": 0.5,
+  "seed": 1,
+  "use_gpu": false,
+  "runtime_sec": 98.62349510192871,
+  "mask_md5": "1ce2b56850a2f7d1",
+  "training_protocol": "unaffected",
+  "early_stopping_disabled": false
+}

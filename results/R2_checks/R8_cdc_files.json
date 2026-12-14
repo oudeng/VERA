@@ -1,0 +1,152 @@
+{
+ "_doc": "Readout R8: The two public CDC2022 source files: digest, rows, columns. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R8",
+ "title": "The two public CDC2022 source files: digest, rows, columns",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "heart_2022_with_nans.csv": {
+   "value": {
+    "rows": 445132,
+    "columns": 40,
+    "sha256": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79"
+   },
+   "source": [
+    "<CDC2022 folder>/heart_2022_with_nans.csv"
+   ],
+   "key": "data rows (header excluded), columns of the header, sha256 of the bytes",
+   "printed": {
+    "rows": "445,132",
+    "columns": "40",
+    "sha256": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79"
+   }
+  },
+  "heart_2022_no_nans.csv": {
+   "value": {
+    "rows": 246022,
+    "columns": 40,
+    "sha256": "f5eddf47d85170f2f7bc3ba523c275d705ddf22518f95d50aa33ddcfd786a94f"
+   },
+   "source": [
+    "<CDC2022 folder>/heart_2022_no_nans.csv"
+   ],
+   "key": "data rows (header excluded), columns of the header, sha256 of the bytes",
+   "printed": {
+    "rows": "246,022",
+    "columns": "40",
+    "sha256": "f5eddf47d85170f2f7bc3ba523c275d705ddf22518f95d50aa33ddcfd786a94f"
+   }
+  }
+ },
+ "assertions": [
+  {
+   "id": "digest heart_2022_with_nans.csv",
+   "statement": "heart_2022_with_nans.csv has the digest the first author computed on the Kaggle download",
+   "holds": true,
+   "detail": {
+    "got": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+    "given": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79"
+   }
+  },
+  {
+   "id": "rows heart_2022_with_nans.csv",
+   "statement": "heart_2022_with_nans.csv: csv rows equal physical lines minus the header, every row as wide as the header",
+   "holds": true,
+   "detail": {
+    "rows": 445132,
+    "physical_lines": 445133,
+    "columns": 40,
+    "row_widths": {
+     "40": 445132
+    }
+   }
+  },
+  {
+   "id": "digest heart_2022_no_nans.csv",
+   "statement": "heart_2022_no_nans.csv has the digest the first author computed on the Kaggle download",
+   "holds": true,
+   "detail": {
+    "got": "f5eddf47d85170f2f7bc3ba523c275d705ddf22518f95d50aa33ddcfd786a94f",
+    "given": "f5eddf47d85170f2f7bc3ba523c275d705ddf22518f95d50aa33ddcfd786a94f"
+   }
+  },
+  {
+   "id": "rows heart_2022_no_nans.csv",
+   "statement": "heart_2022_no_nans.csv: csv rows equal physical lines minus the header, every row as wide as the header",
+   "holds": true,
+   "detail": {
+    "rows": 246022,
+    "physical_lines": 246023,
+    "columns": 40,
+    "row_widths": {
+     "40": 246022
+    }
+   }
+  },
+  {
+   "id": "with_nans",
+   "statement": "heart_2022_with_nans.csv rows and columns: the approved text prints [445132, 40]",
+   "holds": true,
+   "detail": {
+    "got": [
+     445132,
+     40
+    ],
+    "approved": [
+     445132,
+     40
+    ]
+   }
+  },
+  {
+   "id": "no_nans",
+   "statement": "heart_2022_no_nans.csv rows and columns: the approved text prints [246022, 40]",
+   "holds": true,
+   "detail": {
+    "got": [
+     246022,
+     40
+    ],
+    "approved": [
+     246022,
+     40
+    ]
+   }
+  }
+ ],
+ "anchors": [],
+ "notes": [
+  "The folder is given by --cdc-dir or CDC2022_RAW_DIR (default: data_CDC2022 next to the workspace folder); only digests and counts are kept, no column name and no row."
+ ],
+ "tables": {
+  "files": {
+   "heart_2022_with_nans.csv": {
+    "columns": 40,
+    "rows": 445132,
+    "physical_lines": 445133,
+    "row_widths": {
+     "40": 445132
+    },
+    "sha256": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+    "bytes": 139870876
+   },
+   "heart_2022_no_nans.csv": {
+    "columns": 40,
+    "rows": 246022,
+    "physical_lines": 246023,
+    "row_widths": {
+     "40": 246022
+    },
+    "sha256": "f5eddf47d85170f2f7bc3ba523c275d705ddf22518f95d50aa33ddcfd786a94f",
+    "bytes": 81984258
+   }
+  }
+ },
+ "inputs": {
+  "<CDC2022 folder>/heart_2022_no_nans.csv": "f5eddf47d85170f2f7bc3ba523c275d705ddf22518f95d50aa33ddcfd786a94f",
+  "<CDC2022 folder>/heart_2022_with_nans.csv": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79"
+ },
+ "aggregates": {}
+}

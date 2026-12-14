@@ -1,0 +1,4 @@
+dataset,seed,device,early_stopping_disabled,n_rows,n_features,wall_sec,peak_rss_mib,cont_R2,cont_NRMSE,epochs_run,concurrency,batch_wall_sec,sec_per_cell,cuda_reference_sec,cpu_over_cuda
+Concrete,1,cpu,True,1030,8,104.35,763.8,-0.13722524614537018,0.24693512419661037,-1,1,105.6,105.6,123.5,0.84
+NHANES,1,cpu,True,2242,15,1800.34,934.9,0.32881637360818444,0.08787054291576352,-1,1,1801.6,1801.6,1895.7,0.95
+MIMIC,1,cpu,True,2849,16,1716.96,939.0,-0.03833494305905386,0.13000621426689002,-1,1,1718.2,1718.2,1952.0,0.88

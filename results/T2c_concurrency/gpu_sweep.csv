@@ -1,0 +1,7 @@
+queue,threads,concurrency,capped,slowdown_vs_conc1,wall_sec,per_run_mean,per_run_max,n_completed,sec_per_cell,gpu_util_mean,gpu_util_max,gpu_util_nonzero_frac,gpu_mem_max_mib,load1_mean,load1_max,n_samples,cells
+gpu:SNI,8,1,False,1.0,107.9,106.7,106.7,1,107.9,0.0,0,0.0,500,1.0,1.1,107,SNI/AutoMPG
+gpu:SNI,8,2,True,5.0,1079.0,,,0,539.5,0.0,0,0.0,961,2.0,2.1,1067,"SNI/AutoMPG,SNI/AutoMPG"
+gpu:SNI,8,3,True,3.3,1079.0,,,0,359.7,0.0,0,0.0,1436,3.0,3.5,1067,"SNI/AutoMPG,SNI/AutoMPG,SNI/AutoMPG"
+gpu:TabCSDI,8,1,False,1.0,38.1,36.8,36.8,1,38.1,0.0,0,0.0,1436,2.5,3.0,38,TabCSDI/AutoMPG
+gpu:TabCSDI,8,2,True,5.0,380.6,,,0,190.3,0.0,0,0.0,969,2.0,2.2,377,"TabCSDI/AutoMPG,TabCSDI/AutoMPG"
+gpu:TabCSDI,8,3,True,3.3,380.6,,,0,126.9,0.0,0,0.0,1452,2.9,3.1,377,"TabCSDI/AutoMPG,TabCSDI/AutoMPG,TabCSDI/AutoMPG"

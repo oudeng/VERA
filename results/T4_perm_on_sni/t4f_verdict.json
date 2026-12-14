@@ -1,0 +1,41 @@
+{
+  "rule_commit": "0cf4662",
+  "primary_pair": "Permutation-on-SNI vs SNI-D-retrained (same host, bitwise)",
+  "primary": {
+    "n_pairs": 15,
+    "median_delta": 0.1512,
+    "wilcoxon_p": 6e-05,
+    "rank_biserial_r": 1.0,
+    "median_ci95_seedboot": [
+      0.1204,
+      0.1883
+    ],
+    "per_regime_median": {
+      "linear_gaussian": 0.146,
+      "nonlinear_mixed": 0.0604,
+      "interaction_xor": 0.159
+    }
+  },
+  "conditions": {
+    "c1_median_pos": true,
+    "c2_wilcoxon": true,
+    "c3_regimes_2of3": true,
+    "n_regimes_direction": 3
+  },
+  "verdict": "SAME_HOST_POSTHOC_WINS",
+  "continuity_archived_pair": {
+    "n_pairs": 15,
+    "median_delta": 0.1481,
+    "wilcoxon_p": 0.00065,
+    "rank_biserial_r": 1.0,
+    "median_ci95_seedboot": [
+      0.13,
+      0.1836
+    ],
+    "per_regime_median": {
+      "linear_gaussian": 0.1483,
+      "nonlinear_mixed": 0.0681,
+      "interaction_xor": 0.1481
+    }
+  }
+}

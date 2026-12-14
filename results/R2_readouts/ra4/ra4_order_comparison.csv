@@ -1,0 +1,8 @@
+# code_SNI_commit=5a4b78efeda92f357e6dcbae0fd103aeab3953e6 script=experiments/r2/ra4_avg_rank.py generated=2026-12-04T04:28:38+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+column,same_order_of_7,order_7_in_i,order_7_in_ii,SNI_position_in_i_of_9,SNI_position_in_ii_of_7,ties_in_i,ties_in_ii
+NRMSE,True,MIWAE < MissForest < HyperImpute < SNI < KNN < MeanMode < MICE,MIWAE < MissForest < HyperImpute < SNI < KNN < MeanMode < MICE,5,4,,
+MAE,True,MIWAE < MissForest < HyperImpute < SNI < KNN < MeanMode < MICE,MIWAE < MissForest < HyperImpute < SNI < KNN < MeanMode < MICE,5,4,,
+$R^2$,True,MIWAE < MissForest < HyperImpute < {KNN = SNI} < MeanMode < MICE,MIWAE < MissForest < HyperImpute < {KNN = SNI} < MeanMode < MICE,5-6,4-5,KNN = SNI,KNN = SNI
+Accuracy,True,MIWAE < MissForest < HyperImpute < KNN < MICE < SNI < MeanMode,MIWAE < MissForest < HyperImpute < KNN < MICE < SNI < MeanMode,7,6,,
+Macro-F1,True,MIWAE < MissForest < HyperImpute < SNI < MICE < KNN < MeanMode,MIWAE < MissForest < HyperImpute < SNI < MICE < KNN < MeanMode,4,4,,
+Overall,True,MIWAE < MissForest < HyperImpute < SNI < KNN < MICE < MeanMode,MIWAE < MissForest < HyperImpute < SNI < KNN < MICE < MeanMode,5,4,,

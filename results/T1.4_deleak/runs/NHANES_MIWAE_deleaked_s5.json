@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_MIWAE_deleaked_s5",
+  "dataset": "NHANES",
+  "method": "MIWAE",
+  "mode": "deleaked",
+  "seed": 5,
+  "status": "ok",
+  "runtime_sec": 485.0175406932831,
+  "use_gpu": false,
+  "cont_NRMSE": 0.08810631901140001,
+  "cont_RMSE": 15.483322934108989,
+  "cont_MAE": 9.909209741892107,
+  "cont_MB": -1.0574731008299996,
+  "cont_R2": 0.5077491327301857,
+  "cont_Spearman": 0.701230178720115,
+  "cat_Accuracy": 0.7094472491076884,
+  "cat_Macro-F1": 0.7087107473216337,
+  "cat_Cohen_kappa": 0.5240037631666247,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

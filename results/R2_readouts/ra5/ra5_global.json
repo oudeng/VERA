@@ -1,0 +1,28 @@
+{
+ "provenance": {
+  "code_SNI_commit": "5a4b78efeda92f357e6dcbae0fd103aeab3953e6",
+  "script": "experiments/r2/ra5_lambda.py",
+  "generated": "2026-12-04T04:28:39+09:00",
+  "SNI_NUM_THREADS": "2",
+  "PYTHONHASHSEED": "2025",
+  "python": "3.10.19",
+  "numpy": "2.2.5",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2"
+ },
+ "n_runs": 285,
+ "global_max": 0.6872667670249939,
+ "ln2": 0.6931471805599453,
+ "n_values_total": 60480,
+ "n_gt_ln2_total": 0,
+ "global_max_locations": [
+  {
+   "dataset": "AutoMPG",
+   "setting": "MAR_50per",
+   "seed": 3,
+   "feature": "weight",
+   "head": "head_6"
+  }
+ ]
+}

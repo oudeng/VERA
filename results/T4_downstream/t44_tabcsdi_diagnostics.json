@@ -1,0 +1,616 @@
+{
+ "rules": "docs/T44_downstream_rules.md (corrigendum of 2026-12-05)",
+ "generator": {
+  "script": "experiments/t44_downstream.py",
+  "stage": "diagnostics",
+  "commit": "0dc68843d070b992f9af0853f6c2984b3a7c8a0c"
+ },
+ "settings": "grid_protocol",
+ "divergence_definition": "sni.metrics.evaluate_imputation(...).summary[\"cont_R2\"] < 0, applied to the block's masked entries",
+ "per_panel": {
+  "A": {
+   "blocks": 10,
+   "diverged_blocks": 8,
+   "epochs_trained_train_block": [
+    200,
+    200
+   ],
+   "epochs_trained_test_block": [
+    200,
+    200
+   ],
+   "model_devices": [
+    "cuda:0"
+   ]
+  },
+  "B": {
+   "blocks": 10,
+   "diverged_blocks": 10,
+   "epochs_trained_train_block": [
+    200,
+    200
+   ],
+   "epochs_trained_test_block": [
+    200,
+    200
+   ],
+   "model_devices": [
+    "cuda:0"
+   ]
+  }
+ },
+ "units": [
+  {
+   "panel": "A",
+   "seed": 1,
+   "sha256": "6590d93e350acbed73ac6cf3b5102df43ab7f0ae36ba71535a1365814fe8edb4",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 303.6,
+   "total_wall_sec": 303.7
+  },
+  {
+   "panel": "A",
+   "seed": 2,
+   "sha256": "086ce61aab0c2062b73ce2752b9bf8ea1efc6ec557c1472c705434536a3dfdbe",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 300.6,
+   "total_wall_sec": 300.8
+  },
+  {
+   "panel": "A",
+   "seed": 3,
+   "sha256": "70f98e71c4672deb66d5ec22393e27b5bc011307f232dc8c9fad0385ff66e710",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 300.4,
+   "total_wall_sec": 300.6
+  },
+  {
+   "panel": "A",
+   "seed": 5,
+   "sha256": "948be8b7567238bd37e96c4b3e7e6e7ceaff64d5b524ec96b0c41ce5d9e4f834",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 302.3,
+   "total_wall_sec": 302.6
+  },
+  {
+   "panel": "A",
+   "seed": 8,
+   "sha256": "459c812f2dbdaf117594e413c1ce9835b23a42753cf17328c289572328ac1504",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 305.2,
+   "total_wall_sec": 305.4
+  },
+  {
+   "panel": "B",
+   "seed": 1,
+   "sha256": "7a7efd4acfc54a6edcd5a2c1c496c9ccb4afa3bf898ea6f73fe0d04390895be1",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 280.4,
+   "total_wall_sec": 281.4
+  },
+  {
+   "panel": "B",
+   "seed": 2,
+   "sha256": "ac14ada0181386dce8d6581cb7421b82cbfebf690897e90af2bd2adf13d070b8",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 277.6,
+   "total_wall_sec": 278.5
+  },
+  {
+   "panel": "B",
+   "seed": 3,
+   "sha256": "ec10e6bba519758bd830871c2cbf72bb250cce2ed08455e4afad2432d8e190af",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 275.9,
+   "total_wall_sec": 276.7
+  },
+  {
+   "panel": "B",
+   "seed": 5,
+   "sha256": "e9e7ce416474cc76e74365ad5d0a45dce21ceed09b1b5f7f88ef5c16a1c85e09",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 278.8,
+   "total_wall_sec": 279.7
+  },
+  {
+   "panel": "B",
+   "seed": 8,
+   "sha256": "710e6e53ceb7a54815611fb6830cd1f1644a8edc553c2d81c894c1af1052e9ab",
+   "settings": "grid_protocol",
+   "cuda_device_name": "NVIDIA RTX A6000",
+   "torch_version": "2.9.1+cu128",
+   "CUBLAS_WORKSPACE_CONFIG": null,
+   "impute_wall_sec": 277.6,
+   "total_wall_sec": 278.5
+  }
+ ],
+ "blocks": [
+  {
+   "panel": "A",
+   "seed": 1,
+   "block": "train",
+   "n_rows": 2279,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": 0.04144303147949888,
+   "cont_NRMSE": 0.12558097695099008,
+   "cont_RMSE": 19.605742710892553,
+   "cont_MAE": 10.818748617684108,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 8238,
+   "diverged": false
+  },
+  {
+   "panel": "A",
+   "seed": 1,
+   "block": "test",
+   "n_rows": 570,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -8.543715542048835,
+   "cont_NRMSE": 0.2939516574019832,
+   "cont_RMSE": 44.59311035419571,
+   "cont_MAE": 18.212362798054812,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 2022,
+   "diverged": true
+  },
+  {
+   "panel": "A",
+   "seed": 2,
+   "block": "train",
+   "n_rows": 2279,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -2.6544648792047956,
+   "cont_NRMSE": 0.17030027355115987,
+   "cont_RMSE": 31.966433529195513,
+   "cont_MAE": 15.559644022414595,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 8169,
+   "diverged": true
+  },
+  {
+   "panel": "A",
+   "seed": 2,
+   "block": "test",
+   "n_rows": 570,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -0.8539618159648635,
+   "cont_NRMSE": 0.1832706438590179,
+   "cont_RMSE": 25.28779663107265,
+   "cont_MAE": 12.428107664325884,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 2091,
+   "diverged": true
+  },
+  {
+   "panel": "A",
+   "seed": 3,
+   "block": "train",
+   "n_rows": 2279,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -0.042522808523465794,
+   "cont_NRMSE": 0.13511767965386207,
+   "cont_RMSE": 21.879261464717086,
+   "cont_MAE": 12.486831415313851,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 8334,
+   "diverged": true
+  },
+  {
+   "panel": "A",
+   "seed": 3,
+   "block": "test",
+   "n_rows": 570,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -1.0314028753429245,
+   "cont_NRMSE": 0.17802770163653725,
+   "cont_RMSE": 30.75840633018521,
+   "cont_MAE": 14.066393548091526,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 1926,
+   "diverged": true
+  },
+  {
+   "panel": "A",
+   "seed": 5,
+   "block": "train",
+   "n_rows": 2279,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -0.13546128404111635,
+   "cont_NRMSE": 0.13083741757406772,
+   "cont_RMSE": 22.48916835009497,
+   "cont_MAE": 12.051970717929622,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 8200,
+   "diverged": true
+  },
+  {
+   "panel": "A",
+   "seed": 5,
+   "block": "test",
+   "n_rows": 570,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -0.4586603889965455,
+   "cont_NRMSE": 0.1750081838440992,
+   "cont_RMSE": 19.90413340084144,
+   "cont_MAE": 10.71504582947676,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 2060,
+   "diverged": true
+  },
+  {
+   "panel": "A",
+   "seed": 8,
+   "block": "train",
+   "n_rows": 2279,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": 0.008437216534245284,
+   "cont_NRMSE": 0.12724132934430907,
+   "cont_RMSE": 20.135269412311505,
+   "cont_MAE": 11.437881361246324,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 8286,
+   "diverged": false
+  },
+  {
+   "panel": "A",
+   "seed": 8,
+   "block": "test",
+   "n_rows": 570,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -2.039640935217047,
+   "cont_NRMSE": 0.19641576110163206,
+   "cont_RMSE": 15.589898737861205,
+   "cont_MAE": 9.21384550944598,
+   "n_cont_columns_evaluated": 12,
+   "n_masked_cont_entries": 1974,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 1,
+   "block": "train",
+   "n_rows": 1793,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -1.7892870782789894,
+   "cont_NRMSE": 0.1490391966877002,
+   "cont_RMSE": 40.455647086241264,
+   "cont_MAE": 15.945379431524788,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 4329,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 1,
+   "block": "test",
+   "n_rows": 449,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -1.0234126854814782,
+   "cont_NRMSE": 0.16232007983259333,
+   "cont_RMSE": 78.24457118980713,
+   "cont_MAE": 31.824759562050275,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 1055,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 2,
+   "block": "train",
+   "n_rows": 1793,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -1.2908239366060572,
+   "cont_NRMSE": 0.13862254722455664,
+   "cont_RMSE": 38.39669592600668,
+   "cont_MAE": 16.943262746406724,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 4303,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 2,
+   "block": "test",
+   "n_rows": 449,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -5.8592659674852845,
+   "cont_NRMSE": 0.20314447654804968,
+   "cont_RMSE": 70.64530773158266,
+   "cont_MAE": 34.57236360167181,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 1081,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 3,
+   "block": "train",
+   "n_rows": 1793,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -2.08336571659384,
+   "cont_NRMSE": 0.14939981230760707,
+   "cont_RMSE": 65.69459536855516,
+   "cont_MAE": 24.391489335297372,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 4360,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 3,
+   "block": "test",
+   "n_rows": 449,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -6.05170798918212,
+   "cont_NRMSE": 0.2271224234593868,
+   "cont_RMSE": 39.62587735153594,
+   "cont_MAE": 20.701113430497593,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 1024,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 5,
+   "block": "train",
+   "n_rows": 1793,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -0.0895403326703975,
+   "cont_NRMSE": 0.1074198770640666,
+   "cont_RMSE": 37.23023954819058,
+   "cont_MAE": 15.09119201204366,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 4325,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 5,
+   "block": "test",
+   "n_rows": 449,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -3.06926300260882,
+   "cont_NRMSE": 0.18297486018500397,
+   "cont_RMSE": 58.15536497684699,
+   "cont_MAE": 22.335547823885527,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 1059,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 8,
+   "block": "train",
+   "n_rows": 1793,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -3.2318543181083954,
+   "cont_NRMSE": 0.14657177347777037,
+   "cont_RMSE": 94.3784479806581,
+   "cont_MAE": 32.73231939043007,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 4324,
+   "diverged": true
+  },
+  {
+   "panel": "B",
+   "seed": 8,
+   "block": "test",
+   "n_rows": 449,
+   "device": "cuda",
+   "model_device": "cuda:0",
+   "protocol_record": {
+    "training_protocol": "p2c_option_d",
+    "epochs_configured": 200,
+    "early_stopping_disabled": true
+   },
+   "epochs_configured": 200,
+   "patience": 201,
+   "epochs_trained": 200,
+   "cont_R2": -9.664291642089063,
+   "cont_NRMSE": 0.24281609852982983,
+   "cont_RMSE": 82.87670481678705,
+   "cont_MAE": 31.043956619718312,
+   "n_cont_columns_evaluated": 8,
+   "n_masked_cont_entries": 1060,
+   "diverged": true
+  }
+ ]
+}

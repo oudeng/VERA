@@ -1,0 +1,1965 @@
+{
+ "_doc": "Readout R1: Average-rank tables with the two HyperImpute fallback runs removed. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R1",
+ "title": "Average-rank tables with the two HyperImpute fallback runs removed",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "removed": {
+   "value": [
+    {
+     "dataset": "CDC2022",
+     "mechanism": "MCAR",
+     "rate": 0.3,
+     "method": "HyperImpute",
+     "seed": 3
+    },
+    {
+     "dataset": "CDC2022",
+     "mechanism": "MCAR",
+     "rate": 0.3,
+     "method": "HyperImpute",
+     "seed": 5
+    }
+   ],
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "dataset, mechanism, rate, method, seed"
+  },
+  "n_cells_printed_changes": {
+   "value": 15,
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "cells whose printed text changes, both panels"
+  },
+  "largest_printed_change_i": {
+   "value": "0.07",
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "panel (i): max |printed new - printed now| over the rank columns",
+   "printed": "0.07",
+   "note": [
+    "HyperImpute, Macro-F1: 3.60 to 3.53"
+   ]
+  },
+  "largest_printed_change_ii": {
+   "value": "0.03",
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "panel (ii): max |printed new - printed now| over the rank columns",
+   "printed": "0.03",
+   "note": [
+    "KNN, Macro-F1: 4.85 to 4.88",
+    "HyperImpute, Macro-F1: 3.43 to 3.40"
+   ]
+  },
+  "hyperimpute_neg_r2_now": {
+   "value": [
+    71,
+    285
+   ],
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "HyperImpute runs with cont_R2 < 0, of runs with cont_R2",
+   "printed": "25",
+   "rounding": "half-up, whole percent"
+  },
+  "hyperimpute_neg_r2_new": {
+   "value": [
+    69,
+    283
+   ],
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "the same with the two runs removed",
+   "printed": "24",
+   "rounding": "half-up, whole percent"
+  }
+ },
+ "assertions": [
+  {
+   "id": "n_runs",
+   "statement": "load_runs reads all 2,565 grid runs",
+   "holds": true,
+   "detail": 2565
+  },
+  {
+   "id": "drop_two",
+   "statement": "the filter selects exactly the two fallback runs",
+   "holds": true,
+   "detail": 2
+  },
+  {
+   "id": "three_seeds",
+   "statement": "with the two runs removed, the cell is summarized over three seeds",
+   "holds": true,
+   "detail": [
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "id": "methods_i",
+   "statement": "panel (i) has the same methods before and after",
+   "holds": true,
+   "detail": [
+    [
+     "MeanMode",
+     "KNN",
+     "MICE",
+     "MissForest",
+     "GAIN",
+     "MIWAE",
+     "HyperImpute",
+     "TabCSDI",
+     "SNI"
+    ],
+    [
+     "MeanMode",
+     "KNN",
+     "MICE",
+     "MissForest",
+     "GAIN",
+     "MIWAE",
+     "HyperImpute",
+     "TabCSDI",
+     "SNI"
+    ]
+   ]
+  },
+  {
+   "id": "methods_ii",
+   "statement": "panel (ii) has the same methods before and after",
+   "holds": true,
+   "detail": [
+    [
+     "MeanMode",
+     "KNN",
+     "MICE",
+     "MissForest",
+     "MIWAE",
+     "HyperImpute",
+     "SNI"
+    ],
+    [
+     "MeanMode",
+     "KNN",
+     "MICE",
+     "MissForest",
+     "MIWAE",
+     "HyperImpute",
+     "SNI"
+    ]
+   ]
+  },
+  {
+   "id": "finite",
+   "statement": "every table cell is a number",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "largest_change",
+   "statement": "largest change in a printed value of the table (panel (i), the main-text table): the approved text prints 0.07",
+   "holds": true,
+   "detail": {
+    "got": "0.07",
+    "approved": "0.07"
+   }
+  },
+  {
+   "id": "largest_change_cell",
+   "statement": "where it occurs: the approved text prints [('HyperImpute', 'Macro-F1', '3.60', '3.53')]",
+   "holds": true,
+   "detail": {
+    "got": [
+     [
+      "HyperImpute",
+      "Macro-F1",
+      "3.60",
+      "3.53"
+     ]
+    ],
+    "approved": [
+     [
+      "HyperImpute",
+      "Macro-F1",
+      "3.60",
+      "3.53"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "largest_change_ii",
+   "statement": "no printed change in panel (ii) is larger",
+   "holds": true,
+   "detail": "0.03"
+  },
+  {
+   "id": "neg_column",
+   "statement": "printed changes in the negative-R2 column of panel (i): the approved text prints [('HyperImpute', '25\\\\%', '24\\\\%')]",
+   "holds": true,
+   "detail": {
+    "got": [
+     [
+      "HyperImpute",
+      "25\\%",
+      "24\\%"
+     ]
+    ],
+    "approved": [
+     [
+      "HyperImpute",
+      "25\\%",
+      "24\\%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "orders",
+   "statement": "the order of the methods (tied groups from the exact averages) is unchanged in every rank column of both panels",
+   "holds": true,
+   "detail": []
+  },
+  {
+   "id": "n_hyperimpute",
+   "statement": "HyperImpute runs in the grid: the approved text prints 285",
+   "holds": true,
+   "detail": {
+    "got": 285,
+    "approved": 285
+   }
+  },
+  {
+   "id": "neg_now",
+   "statement": "share of HyperImpute runs with negative R2, now (percent): the approved text prints 25",
+   "holds": true,
+   "detail": {
+    "got": "25",
+    "approved": "25"
+   }
+  },
+  {
+   "id": "neg_new",
+   "statement": "the same with the two runs removed (percent): the approved text prints 24",
+   "holds": true,
+   "detail": {
+    "got": "24",
+    "approved": "24"
+   }
+  }
+ ],
+ "anchors": [],
+ "notes": [
+  "Printed forms of table cells follow the two table generators (Python format, two decimals; whole percent for the negative-R2 column); the orders are the tied groups of ra4_avg_rank.tie_groups on the exact averages."
+ ],
+ "tables": {
+  "cells": [
+   {
+    "panel": "i",
+    "method": "MeanMode",
+    "column": "NRMSE",
+    "now": 6.982456140350878,
+    "new": 6.982456140350878,
+    "printed_now": "6.98",
+    "printed_new": "6.98"
+   },
+   {
+    "panel": "i",
+    "method": "MeanMode",
+    "column": "MAE",
+    "now": 7.4035087719298245,
+    "new": 7.4035087719298245,
+    "printed_now": "7.40",
+    "printed_new": "7.40"
+   },
+   {
+    "panel": "i",
+    "method": "MeanMode",
+    "column": "$R^2$",
+    "now": 6.614035087719298,
+    "new": 6.614035087719298,
+    "printed_now": "6.61",
+    "printed_new": "6.61"
+   },
+   {
+    "panel": "i",
+    "method": "MeanMode",
+    "column": "Accuracy",
+    "now": 7.716666666666667,
+    "new": 7.716666666666667,
+    "printed_now": "7.72",
+    "printed_new": "7.72"
+   },
+   {
+    "panel": "i",
+    "method": "MeanMode",
+    "column": "Macro-F1",
+    "now": 8.966666666666667,
+    "new": 8.966666666666667,
+    "printed_now": "8.97",
+    "printed_new": "8.97"
+   },
+   {
+    "panel": "i",
+    "method": "MeanMode",
+    "column": "Overall",
+    "now": 7.348484848484849,
+    "new": 7.348484848484849,
+    "printed_now": "7.35",
+    "printed_new": "7.35"
+   },
+   {
+    "panel": "i",
+    "method": "MeanMode",
+    "column": "Neg.-$R^2$",
+    "now": 1.0,
+    "new": 1.0,
+    "printed_now": "100\\%",
+    "printed_new": "100\\%"
+   },
+   {
+    "panel": "i",
+    "method": "KNN",
+    "column": "NRMSE",
+    "now": 5.2631578947368425,
+    "new": 5.2631578947368425,
+    "printed_now": "5.26",
+    "printed_new": "5.26"
+   },
+   {
+    "panel": "i",
+    "method": "KNN",
+    "column": "MAE",
+    "now": 5.56140350877193,
+    "new": 5.56140350877193,
+    "printed_now": "5.56",
+    "printed_new": "5.56"
+   },
+   {
+    "panel": "i",
+    "method": "KNN",
+    "column": "$R^2$",
+    "now": 5.12280701754386,
+    "new": 5.12280701754386,
+    "printed_now": "5.12",
+    "printed_new": "5.12"
+   },
+   {
+    "panel": "i",
+    "method": "KNN",
+    "column": "Accuracy",
+    "now": 4.65,
+    "new": 4.65,
+    "printed_now": "4.65",
+    "printed_new": "4.65"
+   },
+   {
+    "panel": "i",
+    "method": "KNN",
+    "column": "Macro-F1",
+    "now": 5.216666666666667,
+    "new": 5.25,
+    "printed_now": "5.22",
+    "printed_new": "5.25"
+   },
+   {
+    "panel": "i",
+    "method": "KNN",
+    "column": "Overall",
+    "now": 5.216450216450217,
+    "new": 5.220779220779221,
+    "printed_now": "5.22",
+    "printed_new": "5.22"
+   },
+   {
+    "panel": "i",
+    "method": "KNN",
+    "column": "Neg.-$R^2$",
+    "now": 0.3333333333333333,
+    "new": 0.3333333333333333,
+    "printed_now": "33\\%",
+    "printed_new": "33\\%"
+   },
+   {
+    "panel": "i",
+    "method": "MICE",
+    "column": "NRMSE",
+    "now": 7.385964912280702,
+    "new": 7.385964912280702,
+    "printed_now": "7.39",
+    "printed_new": "7.39"
+   },
+   {
+    "panel": "i",
+    "method": "MICE",
+    "column": "MAE",
+    "now": 7.456140350877193,
+    "new": 7.456140350877193,
+    "printed_now": "7.46",
+    "printed_new": "7.46"
+   },
+   {
+    "panel": "i",
+    "method": "MICE",
+    "column": "$R^2$",
+    "now": 7.421052631578948,
+    "new": 7.421052631578948,
+    "printed_now": "7.42",
+    "printed_new": "7.42"
+   },
+   {
+    "panel": "i",
+    "method": "MICE",
+    "column": "Accuracy",
+    "now": 6.05,
+    "new": 6.05,
+    "printed_now": "6.05",
+    "printed_new": "6.05"
+   },
+   {
+    "panel": "i",
+    "method": "MICE",
+    "column": "Macro-F1",
+    "now": 5.016666666666667,
+    "new": 5.016666666666667,
+    "printed_now": "5.02",
+    "printed_new": "5.02"
+   },
+   {
+    "panel": "i",
+    "method": "MICE",
+    "column": "Overall",
+    "now": 6.93073593073593,
+    "new": 6.93073593073593,
+    "printed_now": "6.93",
+    "printed_new": "6.93"
+   },
+   {
+    "panel": "i",
+    "method": "MICE",
+    "column": "Neg.-$R^2$",
+    "now": 0.6105263157894737,
+    "new": 0.6105263157894737,
+    "printed_now": "61\\%",
+    "printed_new": "61\\%"
+   },
+   {
+    "panel": "i",
+    "method": "MissForest",
+    "column": "NRMSE",
+    "now": 2.245614035087719,
+    "new": 2.245614035087719,
+    "printed_now": "2.25",
+    "printed_new": "2.25"
+   },
+   {
+    "panel": "i",
+    "method": "MissForest",
+    "column": "MAE",
+    "now": 3.0701754385964914,
+    "new": 3.0701754385964914,
+    "printed_now": "3.07",
+    "printed_new": "3.07"
+   },
+   {
+    "panel": "i",
+    "method": "MissForest",
+    "column": "$R^2$",
+    "now": 2.263157894736842,
+    "new": 2.280701754385965,
+    "printed_now": "2.26",
+    "printed_new": "2.28"
+   },
+   {
+    "panel": "i",
+    "method": "MissForest",
+    "column": "Accuracy",
+    "now": 1.8,
+    "new": 1.8,
+    "printed_now": "1.80",
+    "printed_new": "1.80"
+   },
+   {
+    "panel": "i",
+    "method": "MissForest",
+    "column": "Macro-F1",
+    "now": 2.4833333333333334,
+    "new": 2.4833333333333334,
+    "printed_now": "2.48",
+    "printed_new": "2.48"
+   },
+   {
+    "panel": "i",
+    "method": "MissForest",
+    "column": "Overall",
+    "now": 2.4264069264069263,
+    "new": 2.430735930735931,
+    "printed_now": "2.43",
+    "printed_new": "2.43"
+   },
+   {
+    "panel": "i",
+    "method": "MissForest",
+    "column": "Neg.-$R^2$",
+    "now": 0.21754385964912282,
+    "new": 0.21754385964912282,
+    "printed_now": "22\\%",
+    "printed_new": "22\\%"
+   },
+   {
+    "panel": "i",
+    "method": "GAIN",
+    "column": "NRMSE",
+    "now": 8.473684210526315,
+    "new": 8.473684210526315,
+    "printed_now": "8.47",
+    "printed_new": "8.47"
+   },
+   {
+    "panel": "i",
+    "method": "GAIN",
+    "column": "MAE",
+    "now": 7.842105263157895,
+    "new": 7.842105263157895,
+    "printed_now": "7.84",
+    "printed_new": "7.84"
+   },
+   {
+    "panel": "i",
+    "method": "GAIN",
+    "column": "$R^2$",
+    "now": 8.508771929824562,
+    "new": 8.508771929824562,
+    "printed_now": "8.51",
+    "printed_new": "8.51"
+   },
+   {
+    "panel": "i",
+    "method": "GAIN",
+    "column": "Accuracy",
+    "now": 7.916666666666667,
+    "new": 7.916666666666667,
+    "printed_now": "7.92",
+    "printed_new": "7.92"
+   },
+   {
+    "panel": "i",
+    "method": "GAIN",
+    "column": "Macro-F1",
+    "now": 8.033333333333333,
+    "new": 8.033333333333333,
+    "printed_now": "8.03",
+    "printed_new": "8.03"
+   },
+   {
+    "panel": "i",
+    "method": "GAIN",
+    "column": "Overall",
+    "now": 8.196969696969697,
+    "new": 8.196969696969697,
+    "printed_now": "8.20",
+    "printed_new": "8.20"
+   },
+   {
+    "panel": "i",
+    "method": "GAIN",
+    "column": "Neg.-$R^2$",
+    "now": 0.7824561403508772,
+    "new": 0.7824561403508772,
+    "printed_now": "78\\%",
+    "printed_new": "78\\%"
+   },
+   {
+    "panel": "i",
+    "method": "MIWAE",
+    "column": "NRMSE",
+    "now": 1.5263157894736843,
+    "new": 1.5263157894736843,
+    "printed_now": "1.53",
+    "printed_new": "1.53"
+   },
+   {
+    "panel": "i",
+    "method": "MIWAE",
+    "column": "MAE",
+    "now": 1.2982456140350878,
+    "new": 1.2982456140350878,
+    "printed_now": "1.30",
+    "printed_new": "1.30"
+   },
+   {
+    "panel": "i",
+    "method": "MIWAE",
+    "column": "$R^2$",
+    "now": 1.4210526315789473,
+    "new": 1.4210526315789473,
+    "printed_now": "1.42",
+    "printed_new": "1.42"
+   },
+   {
+    "panel": "i",
+    "method": "MIWAE",
+    "column": "Accuracy",
+    "now": 1.7333333333333334,
+    "new": 1.7333333333333334,
+    "printed_now": "1.73",
+    "printed_new": "1.73"
+   },
+   {
+    "panel": "i",
+    "method": "MIWAE",
+    "column": "Macro-F1",
+    "now": 1.8166666666666667,
+    "new": 1.8166666666666667,
+    "printed_now": "1.82",
+    "printed_new": "1.82"
+   },
+   {
+    "panel": "i",
+    "method": "MIWAE",
+    "column": "Overall",
+    "now": 1.5086580086580086,
+    "new": 1.5086580086580086,
+    "printed_now": "1.51",
+    "printed_new": "1.51"
+   },
+   {
+    "panel": "i",
+    "method": "MIWAE",
+    "column": "Neg.-$R^2$",
+    "now": 0.17192982456140352,
+    "new": 0.17192982456140352,
+    "printed_now": "17\\%",
+    "printed_new": "17\\%"
+   },
+   {
+    "panel": "i",
+    "method": "HyperImpute",
+    "column": "NRMSE",
+    "now": 3.456140350877193,
+    "new": 3.456140350877193,
+    "printed_now": "3.46",
+    "printed_new": "3.46"
+   },
+   {
+    "panel": "i",
+    "method": "HyperImpute",
+    "column": "MAE",
+    "now": 4.350877192982456,
+    "new": 4.350877192982456,
+    "printed_now": "4.35",
+    "printed_new": "4.35"
+   },
+   {
+    "panel": "i",
+    "method": "HyperImpute",
+    "column": "$R^2$",
+    "now": 3.6315789473684212,
+    "new": 3.6140350877192984,
+    "printed_now": "3.63",
+    "printed_new": "3.61"
+   },
+   {
+    "panel": "i",
+    "method": "HyperImpute",
+    "column": "Accuracy",
+    "now": 4.483333333333333,
+    "new": 4.483333333333333,
+    "printed_now": "4.48",
+    "printed_new": "4.48"
+   },
+   {
+    "panel": "i",
+    "method": "HyperImpute",
+    "column": "Macro-F1",
+    "now": 3.6,
+    "new": 3.533333333333333,
+    "printed_now": "3.60",
+    "printed_new": "3.53"
+   },
+   {
+    "panel": "i",
+    "method": "HyperImpute",
+    "column": "Overall",
+    "now": 3.8722943722943723,
+    "new": 3.8593073593073592,
+    "printed_now": "3.87",
+    "printed_new": "3.86"
+   },
+   {
+    "panel": "i",
+    "method": "HyperImpute",
+    "column": "Neg.-$R^2$",
+    "now": 0.24912280701754386,
+    "new": 0.24381625441696114,
+    "printed_now": "25\\%",
+    "printed_new": "24\\%"
+   },
+   {
+    "panel": "i",
+    "method": "TabCSDI",
+    "column": "NRMSE",
+    "now": 4.43859649122807,
+    "new": 4.43859649122807,
+    "printed_now": "4.44",
+    "printed_new": "4.44"
+   },
+   {
+    "panel": "i",
+    "method": "TabCSDI",
+    "column": "MAE",
+    "now": 3.2982456140350878,
+    "new": 3.2982456140350878,
+    "printed_now": "3.30",
+    "printed_new": "3.30"
+   },
+   {
+    "panel": "i",
+    "method": "TabCSDI",
+    "column": "$R^2$",
+    "now": 4.894736842105263,
+    "new": 4.894736842105263,
+    "printed_now": "4.89",
+    "printed_new": "4.89"
+   },
+   {
+    "panel": "i",
+    "method": "TabCSDI",
+    "column": "Accuracy",
+    "now": 4.366666666666666,
+    "new": 4.366666666666666,
+    "printed_now": "4.37",
+    "printed_new": "4.37"
+   },
+   {
+    "panel": "i",
+    "method": "TabCSDI",
+    "column": "Macro-F1",
+    "now": 5.7,
+    "new": 5.733333333333333,
+    "printed_now": "5.70",
+    "printed_new": "5.73"
+   },
+   {
+    "panel": "i",
+    "method": "TabCSDI",
+    "column": "Overall",
+    "now": 4.424242424242424,
+    "new": 4.428571428571429,
+    "printed_now": "4.42",
+    "printed_new": "4.43"
+   },
+   {
+    "panel": "i",
+    "method": "TabCSDI",
+    "column": "Neg.-$R^2$",
+    "now": 0.4421052631578947,
+    "new": 0.4421052631578947,
+    "printed_now": "44\\%",
+    "printed_new": "44\\%"
+   },
+   {
+    "panel": "i",
+    "method": "SNI",
+    "column": "NRMSE",
+    "now": 5.228070175438597,
+    "new": 5.228070175438597,
+    "printed_now": "5.23",
+    "printed_new": "5.23"
+   },
+   {
+    "panel": "i",
+    "method": "SNI",
+    "column": "MAE",
+    "now": 4.719298245614035,
+    "new": 4.719298245614035,
+    "printed_now": "4.72",
+    "printed_new": "4.72"
+   },
+   {
+    "panel": "i",
+    "method": "SNI",
+    "column": "$R^2$",
+    "now": 5.12280701754386,
+    "new": 5.12280701754386,
+    "printed_now": "5.12",
+    "printed_new": "5.12"
+   },
+   {
+    "panel": "i",
+    "method": "SNI",
+    "column": "Accuracy",
+    "now": 6.283333333333333,
+    "new": 6.283333333333333,
+    "printed_now": "6.28",
+    "printed_new": "6.28"
+   },
+   {
+    "panel": "i",
+    "method": "SNI",
+    "column": "Macro-F1",
+    "now": 4.166666666666667,
+    "new": 4.166666666666667,
+    "printed_now": "4.17",
+    "printed_new": "4.17"
+   },
+   {
+    "panel": "i",
+    "method": "SNI",
+    "column": "Overall",
+    "now": 5.075757575757576,
+    "new": 5.075757575757576,
+    "printed_now": "5.08",
+    "printed_new": "5.08"
+   },
+   {
+    "panel": "i",
+    "method": "SNI",
+    "column": "Neg.-$R^2$",
+    "now": 0.45964912280701753,
+    "new": 0.45964912280701753,
+    "printed_now": "46\\%",
+    "printed_new": "46\\%"
+   },
+   {
+    "panel": "ii",
+    "method": "MeanMode",
+    "column": "NRMSE",
+    "now": 5.842105263157895,
+    "new": 5.842105263157895,
+    "printed_now": "5.84",
+    "printed_new": "5.84"
+   },
+   {
+    "panel": "ii",
+    "method": "MeanMode",
+    "column": "MAE",
+    "now": 6.0,
+    "new": 6.0,
+    "printed_now": "6.00",
+    "printed_new": "6.00"
+   },
+   {
+    "panel": "ii",
+    "method": "MeanMode",
+    "column": "$R^2$",
+    "now": 5.614035087719298,
+    "new": 5.614035087719298,
+    "printed_now": "5.61",
+    "printed_new": "5.61"
+   },
+   {
+    "panel": "ii",
+    "method": "MeanMode",
+    "column": "Accuracy",
+    "now": 6.066666666666666,
+    "new": 6.066666666666666,
+    "printed_now": "6.07",
+    "printed_new": "6.07"
+   },
+   {
+    "panel": "ii",
+    "method": "MeanMode",
+    "column": "Macro-F1",
+    "now": 7.0,
+    "new": 7.0,
+    "printed_now": "7.00",
+    "printed_new": "7.00"
+   },
+   {
+    "panel": "ii",
+    "method": "MeanMode",
+    "column": "Overall",
+    "now": 6.004329004329004,
+    "new": 6.004329004329004,
+    "printed_now": "6.00",
+    "printed_new": "6.00"
+   },
+   {
+    "panel": "ii",
+    "method": "MeanMode",
+    "column": "Neg.-$R^2$",
+    "now": 1.0,
+    "new": 1.0,
+    "printed_now": "100\\%",
+    "printed_new": "100\\%"
+   },
+   {
+    "panel": "ii",
+    "method": "KNN",
+    "column": "NRMSE",
+    "now": 4.5964912280701755,
+    "new": 4.5964912280701755,
+    "printed_now": "4.60",
+    "printed_new": "4.60"
+   },
+   {
+    "panel": "ii",
+    "method": "KNN",
+    "column": "MAE",
+    "now": 4.631578947368421,
+    "new": 4.631578947368421,
+    "printed_now": "4.63",
+    "printed_new": "4.63"
+   },
+   {
+    "panel": "ii",
+    "method": "KNN",
+    "column": "$R^2$",
+    "now": 4.543859649122807,
+    "new": 4.543859649122807,
+    "printed_now": "4.54",
+    "printed_new": "4.54"
+   },
+   {
+    "panel": "ii",
+    "method": "KNN",
+    "column": "Accuracy",
+    "now": 4.05,
+    "new": 4.05,
+    "printed_now": "4.05",
+    "printed_new": "4.05"
+   },
+   {
+    "panel": "ii",
+    "method": "KNN",
+    "column": "Macro-F1",
+    "now": 4.85,
+    "new": 4.883333333333334,
+    "printed_now": "4.85",
+    "printed_new": "4.88"
+   },
+   {
+    "panel": "ii",
+    "method": "KNN",
+    "column": "Overall",
+    "now": 4.554112554112554,
+    "new": 4.558441558441558,
+    "printed_now": "4.55",
+    "printed_new": "4.56"
+   },
+   {
+    "panel": "ii",
+    "method": "KNN",
+    "column": "Neg.-$R^2$",
+    "now": 0.3333333333333333,
+    "new": 0.3333333333333333,
+    "printed_now": "33\\%",
+    "printed_new": "33\\%"
+   },
+   {
+    "panel": "ii",
+    "method": "MICE",
+    "column": "NRMSE",
+    "now": 6.385964912280702,
+    "new": 6.385964912280702,
+    "printed_now": "6.39",
+    "printed_new": "6.39"
+   },
+   {
+    "panel": "ii",
+    "method": "MICE",
+    "column": "MAE",
+    "now": 6.245614035087719,
+    "new": 6.245614035087719,
+    "printed_now": "6.25",
+    "printed_new": "6.25"
+   },
+   {
+    "panel": "ii",
+    "method": "MICE",
+    "column": "$R^2$",
+    "now": 6.43859649122807,
+    "new": 6.43859649122807,
+    "printed_now": "6.44",
+    "printed_new": "6.44"
+   },
+   {
+    "panel": "ii",
+    "method": "MICE",
+    "column": "Accuracy",
+    "now": 5.183333333333334,
+    "new": 5.183333333333334,
+    "printed_now": "5.18",
+    "printed_new": "5.18"
+   },
+   {
+    "panel": "ii",
+    "method": "MICE",
+    "column": "Macro-F1",
+    "now": 4.583333333333333,
+    "new": 4.583333333333333,
+    "printed_now": "4.58",
+    "printed_new": "4.58"
+   },
+   {
+    "panel": "ii",
+    "method": "MICE",
+    "column": "Overall",
+    "now": 5.974025974025974,
+    "new": 5.974025974025974,
+    "printed_now": "5.97",
+    "printed_new": "5.97"
+   },
+   {
+    "panel": "ii",
+    "method": "MICE",
+    "column": "Neg.-$R^2$",
+    "now": 0.6105263157894737,
+    "new": 0.6105263157894737,
+    "printed_now": "61\\%",
+    "printed_new": "61\\%"
+   },
+   {
+    "panel": "ii",
+    "method": "MissForest",
+    "column": "NRMSE",
+    "now": 2.0701754385964914,
+    "new": 2.0701754385964914,
+    "printed_now": "2.07",
+    "printed_new": "2.07"
+   },
+   {
+    "panel": "ii",
+    "method": "MissForest",
+    "column": "MAE",
+    "now": 2.56140350877193,
+    "new": 2.56140350877193,
+    "printed_now": "2.56",
+    "printed_new": "2.56"
+   },
+   {
+    "panel": "ii",
+    "method": "MissForest",
+    "column": "$R^2$",
+    "now": 2.1052631578947367,
+    "new": 2.1228070175438596,
+    "printed_now": "2.11",
+    "printed_new": "2.12"
+   },
+   {
+    "panel": "ii",
+    "method": "MissForest",
+    "column": "Accuracy",
+    "now": 1.8,
+    "new": 1.8,
+    "printed_now": "1.80",
+    "printed_new": "1.80"
+   },
+   {
+    "panel": "ii",
+    "method": "MissForest",
+    "column": "Macro-F1",
+    "now": 2.4833333333333334,
+    "new": 2.4833333333333334,
+    "printed_now": "2.48",
+    "printed_new": "2.48"
+   },
+   {
+    "panel": "ii",
+    "method": "MissForest",
+    "column": "Overall",
+    "now": 2.2186147186147185,
+    "new": 2.222943722943723,
+    "printed_now": "2.22",
+    "printed_new": "2.22"
+   },
+   {
+    "panel": "ii",
+    "method": "MissForest",
+    "column": "Neg.-$R^2$",
+    "now": 0.21754385964912282,
+    "new": 0.21754385964912282,
+    "printed_now": "22\\%",
+    "printed_new": "22\\%"
+   },
+   {
+    "panel": "ii",
+    "method": "MIWAE",
+    "column": "NRMSE",
+    "now": 1.4736842105263157,
+    "new": 1.4736842105263157,
+    "printed_now": "1.47",
+    "printed_new": "1.47"
+   },
+   {
+    "panel": "ii",
+    "method": "MIWAE",
+    "column": "MAE",
+    "now": 1.0701754385964912,
+    "new": 1.0701754385964912,
+    "printed_now": "1.07",
+    "printed_new": "1.07"
+   },
+   {
+    "panel": "ii",
+    "method": "MIWAE",
+    "column": "$R^2$",
+    "now": 1.4210526315789473,
+    "new": 1.4210526315789473,
+    "printed_now": "1.42",
+    "printed_new": "1.42"
+   },
+   {
+    "panel": "ii",
+    "method": "MIWAE",
+    "column": "Accuracy",
+    "now": 1.7333333333333334,
+    "new": 1.7333333333333334,
+    "printed_now": "1.73",
+    "printed_new": "1.73"
+   },
+   {
+    "panel": "ii",
+    "method": "MIWAE",
+    "column": "Macro-F1",
+    "now": 1.8166666666666667,
+    "new": 1.8166666666666667,
+    "printed_now": "1.82",
+    "printed_new": "1.82"
+   },
+   {
+    "panel": "ii",
+    "method": "MIWAE",
+    "column": "Overall",
+    "now": 1.4393939393939394,
+    "new": 1.4393939393939394,
+    "printed_now": "1.44",
+    "printed_new": "1.44"
+   },
+   {
+    "panel": "ii",
+    "method": "MIWAE",
+    "column": "Neg.-$R^2$",
+    "now": 0.17192982456140352,
+    "new": 0.17192982456140352,
+    "printed_now": "17\\%",
+    "printed_new": "17\\%"
+   },
+   {
+    "panel": "ii",
+    "method": "HyperImpute",
+    "column": "NRMSE",
+    "now": 3.1403508771929824,
+    "new": 3.1403508771929824,
+    "printed_now": "3.14",
+    "printed_new": "3.14"
+   },
+   {
+    "panel": "ii",
+    "method": "HyperImpute",
+    "column": "MAE",
+    "now": 3.6315789473684212,
+    "new": 3.6315789473684212,
+    "printed_now": "3.63",
+    "printed_new": "3.63"
+   },
+   {
+    "panel": "ii",
+    "method": "HyperImpute",
+    "column": "$R^2$",
+    "now": 3.3333333333333335,
+    "new": 3.3157894736842106,
+    "printed_now": "3.33",
+    "printed_new": "3.32"
+   },
+   {
+    "panel": "ii",
+    "method": "HyperImpute",
+    "column": "Accuracy",
+    "now": 3.85,
+    "new": 3.85,
+    "printed_now": "3.85",
+    "printed_new": "3.85"
+   },
+   {
+    "panel": "ii",
+    "method": "HyperImpute",
+    "column": "Macro-F1",
+    "now": 3.433333333333333,
+    "new": 3.4,
+    "printed_now": "3.43",
+    "printed_new": "3.40"
+   },
+   {
+    "panel": "ii",
+    "method": "HyperImpute",
+    "column": "Overall",
+    "now": 3.4393939393939394,
+    "new": 3.430735930735931,
+    "printed_now": "3.44",
+    "printed_new": "3.43"
+   },
+   {
+    "panel": "ii",
+    "method": "HyperImpute",
+    "column": "Neg.-$R^2$",
+    "now": 0.24912280701754386,
+    "new": 0.24381625441696114,
+    "printed_now": "25\\%",
+    "printed_new": "24\\%"
+   },
+   {
+    "panel": "ii",
+    "method": "SNI",
+    "column": "NRMSE",
+    "now": 4.491228070175438,
+    "new": 4.491228070175438,
+    "printed_now": "4.49",
+    "printed_new": "4.49"
+   },
+   {
+    "panel": "ii",
+    "method": "SNI",
+    "column": "MAE",
+    "now": 3.8596491228070176,
+    "new": 3.8596491228070176,
+    "printed_now": "3.86",
+    "printed_new": "3.86"
+   },
+   {
+    "panel": "ii",
+    "method": "SNI",
+    "column": "$R^2$",
+    "now": 4.543859649122807,
+    "new": 4.543859649122807,
+    "printed_now": "4.54",
+    "printed_new": "4.54"
+   },
+   {
+    "panel": "ii",
+    "method": "SNI",
+    "column": "Accuracy",
+    "now": 5.316666666666666,
+    "new": 5.316666666666666,
+    "printed_now": "5.32",
+    "printed_new": "5.32"
+   },
+   {
+    "panel": "ii",
+    "method": "SNI",
+    "column": "Macro-F1",
+    "now": 3.8333333333333335,
+    "new": 3.8333333333333335,
+    "printed_now": "3.83",
+    "printed_new": "3.83"
+   },
+   {
+    "panel": "ii",
+    "method": "SNI",
+    "column": "Overall",
+    "now": 4.37012987012987,
+    "new": 4.37012987012987,
+    "printed_now": "4.37",
+    "printed_new": "4.37"
+   },
+   {
+    "panel": "ii",
+    "method": "SNI",
+    "column": "Neg.-$R^2$",
+    "now": 0.45964912280701753,
+    "new": 0.45964912280701753,
+    "printed_now": "46\\%",
+    "printed_new": "46\\%"
+   }
+  ],
+  "orders": [
+   {
+    "panel": "i",
+    "column": "NRMSE",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "i",
+    "column": "MAE",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "i",
+    "column": "$R^2$",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "KNN",
+      "SNI"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "KNN",
+      "SNI"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "i",
+    "column": "Accuracy",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "i",
+    "column": "Macro-F1",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "GAIN"
+     ],
+     [
+      "MeanMode"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "GAIN"
+     ],
+     [
+      "MeanMode"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "i",
+    "column": "Overall",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "TabCSDI"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "GAIN"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "ii",
+    "column": "NRMSE",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "ii",
+    "column": "MAE",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "ii",
+    "column": "$R^2$",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "KNN",
+      "SNI"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "KNN",
+      "SNI"
+     ],
+     [
+      "MeanMode"
+     ],
+     [
+      "MICE"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "ii",
+    "column": "Accuracy",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "MeanMode"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "MeanMode"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "ii",
+    "column": "Macro-F1",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MeanMode"
+     ]
+    ],
+    "same": true
+   },
+   {
+    "panel": "ii",
+    "column": "Overall",
+    "order_now": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "MeanMode"
+     ]
+    ],
+    "order_new": [
+     [
+      "MIWAE"
+     ],
+     [
+      "MissForest"
+     ],
+     [
+      "HyperImpute"
+     ],
+     [
+      "SNI"
+     ],
+     [
+      "KNN"
+     ],
+     [
+      "MICE"
+     ],
+     [
+      "MeanMode"
+     ]
+    ],
+    "same": true
+   }
+  ]
+ },
+ "inputs": {},
+ "aggregates": {
+  "grid metrics_summary.json": {
+   "files": 2565,
+   "sha256": "9f7d4073334716b849aea3f7886a50f3fe223159f5fd015a349deff83a3071e0",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

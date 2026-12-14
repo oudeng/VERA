@@ -1,0 +1,735 @@
+{
+  "schema_version": 1,
+  "generator": "code_SNI/missingness (T1.5 rewrite)",
+  "replaces": "project_sni_R0/sni/utility_missing_data_gen_v1/missing_data_generator.py",
+  "spec": {
+    "dataset": "_adhoc",
+    "mechanism": "MAR",
+    "target_rate": 0.3,
+    "seed": 1,
+    "profile": "auto_slopes_smoke",
+    "profile_status": "TEST_ONLY",
+    "config_path": "<workspace>/code_SNI/configs/missingness.yaml",
+    "tolerance": 0.01,
+    "min_missing_per_col": 1,
+    "rate_calibration": "per_column",
+    "implementation": "rewrite",
+    "row_order": {
+      "mode": "as_is",
+      "seed": null
+    },
+    "always_observed_declared": [],
+    "observed_columns": [
+      "rec_id",
+      "gcs",
+      "age",
+      "vent"
+    ],
+    "target_columns": [
+      "lactate",
+      "urine",
+      "spo2",
+      "hgb",
+      "sodium",
+      "severity",
+      "sex",
+      "const_flag"
+    ],
+    "notes": [],
+    "mar": {
+      "mode": "per_column",
+      "coefficient_default": "auto",
+      "auto_strength": 1.5,
+      "auto_min_abs": 0.2,
+      "logistic_scale": 1.0,
+      "driver_union": [
+        "gcs",
+        "vent",
+        "age"
+      ],
+      "default": {
+        "drivers": [
+          "gcs",
+          "age"
+        ],
+        "coefficients": {
+          "gcs": -0.9,
+          "age": 0.5
+        },
+        "rate": null
+      },
+      "columns": {
+        "lactate": {
+          "drivers": [
+            "gcs",
+            "vent"
+          ],
+          "coefficients": {
+            "gcs": -1.3,
+            "vent": 0.9
+          },
+          "rate": null
+        },
+        "spo2": {
+          "drivers": [
+            "gcs"
+          ],
+          "coefficients": {
+            "gcs": 0.8
+          },
+          "rate": null
+        },
+        "urine": {
+          "drivers": [
+            "vent"
+          ],
+          "coefficients": {
+            "vent": 1.2
+          },
+          "rate": null
+        }
+      }
+    }
+  },
+  "shape": {
+    "n_rows": 2000,
+    "n_cols": 12
+  },
+  "columns": [
+    "rec_id",
+    "gcs",
+    "age",
+    "vent",
+    "lactate",
+    "urine",
+    "spo2",
+    "hgb",
+    "sodium",
+    "severity",
+    "sex",
+    "const_flag"
+  ],
+  "column_types": {
+    "continuous": [
+      "gcs",
+      "age",
+      "lactate",
+      "urine",
+      "spo2",
+      "hgb",
+      "sodium"
+    ],
+    "categorical": [
+      "vent",
+      "severity",
+      "sex",
+      "const_flag"
+    ],
+    "observed": [
+      "age",
+      "gcs",
+      "rec_id",
+      "vent"
+    ]
+  },
+  "rates": {
+    "target": 0.3,
+    "actual_rate_eligible": 0.3,
+    "actual_rate_all": 0.2,
+    "n_eligible_cells": 16000,
+    "n_all_cells": 24000,
+    "per_column_missing_rate": {
+      "rec_id": 0.0,
+      "gcs": 0.0,
+      "age": 0.0,
+      "vent": 0.0,
+      "lactate": 0.3,
+      "urine": 0.3,
+      "spo2": 0.3,
+      "hgb": 0.3,
+      "sodium": 0.3,
+      "severity": 0.3,
+      "sex": 0.3,
+      "const_flag": 0.3
+    },
+    "columns_outside_tolerance": {},
+    "tolerance": 0.01
+  },
+  "per_column_spec": {
+    "rec_id": {
+      "masked": false,
+      "reason": "identifier/always_observed",
+      "achieved_rate": 0.0
+    },
+    "gcs": {
+      "masked": false,
+      "reason": "MAR driver",
+      "achieved_rate": 0.0
+    },
+    "age": {
+      "masked": false,
+      "reason": "MAR driver",
+      "achieved_rate": 0.0
+    },
+    "vent": {
+      "masked": false,
+      "reason": "MAR driver",
+      "achieved_rate": 0.0
+    },
+    "lactate": {
+      "mechanism": "MAR",
+      "drivers": [
+        "gcs",
+        "vent"
+      ],
+      "coefficients": {
+        "gcs": {
+          "type": "scalar",
+          "beta": -1.3,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 10.7795,
+          "std": 2.9228205127923954,
+          "degenerate": false
+        },
+        "vent": {
+          "type": "scalar",
+          "beta": 0.9,
+          "source": "config",
+          "encoding": "ordinal_rank_zscore",
+          "levels": [
+            0,
+            1
+          ],
+          "n_levels": 2,
+          "mean": 0.3505,
+          "std": 0.477126555538465,
+          "degenerate": false
+        }
+      },
+      "intercept": -1.2025474374786427,
+      "target_rate": 0.3,
+      "expected_rate": 0.29999999999989835,
+      "eta_std": 1.5698039125218293,
+      "p_min": 0.023183244306061793,
+      "p_max": 0.970192457434191,
+      "degenerate": false,
+      "masked": true,
+      "achieved_rate": 0.3,
+      "abs_rate_error": 0.0,
+      "n_missing": 600
+    },
+    "urine": {
+      "mechanism": "MAR",
+      "drivers": [
+        "vent"
+      ],
+      "coefficients": {
+        "vent": {
+          "type": "scalar",
+          "beta": 1.2,
+          "source": "config",
+          "encoding": "ordinal_rank_zscore",
+          "levels": [
+            0,
+            1
+          ],
+          "n_levels": 2,
+          "mean": 0.3505,
+          "std": 0.477126555538465,
+          "degenerate": false
+        }
+      },
+      "intercept": -1.0974354903601125,
+      "target_rate": 0.3,
+      "expected_rate": 0.30000000000075355,
+      "eta_std": 1.2,
+      "p_min": 0.12142946731390304,
+      "p_max": 0.6309031697014935,
+      "degenerate": false,
+      "masked": true,
+      "achieved_rate": 0.3,
+      "abs_rate_error": 0.0,
+      "n_missing": 600
+    },
+    "spo2": {
+      "mechanism": "MAR",
+      "drivers": [
+        "gcs"
+      ],
+      "coefficients": {
+        "gcs": {
+          "type": "scalar",
+          "beta": 0.8,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 10.7795,
+          "std": 2.9228205127923954,
+          "degenerate": false
+        }
+      },
+      "intercept": -0.9723925718935789,
+      "target_rate": 0.3,
+      "expected_rate": 0.30000000000044824,
+      "eta_std": 0.8,
+      "p_min": 0.04303695254862701,
+      "p_max": 0.5455714224310186,
+      "degenerate": false,
+      "masked": true,
+      "achieved_rate": 0.3,
+      "abs_rate_error": 0.0,
+      "n_missing": 600
+    },
+    "hgb": {
+      "mechanism": "MAR",
+      "drivers": [
+        "gcs",
+        "age"
+      ],
+      "coefficients": {
+        "gcs": {
+          "type": "scalar",
+          "beta": -0.9,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 10.7795,
+          "std": 2.9228205127923954,
+          "degenerate": false
+        },
+        "age": {
+          "type": "scalar",
+          "beta": 0.5,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 62.7455,
+          "std": 14.444020553502408,
+          "degenerate": false
+        }
+      },
+      "intercept": -1.026425565964928,
+      "target_rate": 0.3,
+      "expected_rate": 0.2999999999998226,
+      "eta_std": 1.034902919574221,
+      "p_min": 0.027561422766538897,
+      "p_max": 0.9099073631050423,
+      "degenerate": false,
+      "masked": true,
+      "achieved_rate": 0.3,
+      "abs_rate_error": 0.0,
+      "n_missing": 600
+    },
+    "sodium": {
+      "mechanism": "MAR",
+      "drivers": [
+        "gcs",
+        "age"
+      ],
+      "coefficients": {
+        "gcs": {
+          "type": "scalar",
+          "beta": -0.9,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 10.7795,
+          "std": 2.9228205127923954,
+          "degenerate": false
+        },
+        "age": {
+          "type": "scalar",
+          "beta": 0.5,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 62.7455,
+          "std": 14.444020553502408,
+          "degenerate": false
+        }
+      },
+      "intercept": -1.026425565964928,
+      "target_rate": 0.3,
+      "expected_rate": 0.2999999999998226,
+      "eta_std": 1.034902919574221,
+      "p_min": 0.027561422766538897,
+      "p_max": 0.9099073631050423,
+      "degenerate": false,
+      "masked": true,
+      "achieved_rate": 0.3,
+      "abs_rate_error": 0.0,
+      "n_missing": 600
+    },
+    "severity": {
+      "mechanism": "MAR",
+      "drivers": [
+        "gcs",
+        "age"
+      ],
+      "coefficients": {
+        "gcs": {
+          "type": "scalar",
+          "beta": -0.9,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 10.7795,
+          "std": 2.9228205127923954,
+          "degenerate": false
+        },
+        "age": {
+          "type": "scalar",
+          "beta": 0.5,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 62.7455,
+          "std": 14.444020553502408,
+          "degenerate": false
+        }
+      },
+      "intercept": -1.026425565964928,
+      "target_rate": 0.3,
+      "expected_rate": 0.2999999999998226,
+      "eta_std": 1.034902919574221,
+      "p_min": 0.027561422766538897,
+      "p_max": 0.9099073631050423,
+      "degenerate": false,
+      "masked": true,
+      "achieved_rate": 0.3,
+      "abs_rate_error": 0.0,
+      "n_missing": 600
+    },
+    "sex": {
+      "mechanism": "MAR",
+      "drivers": [
+        "gcs",
+        "age"
+      ],
+      "coefficients": {
+        "gcs": {
+          "type": "scalar",
+          "beta": -0.9,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 10.7795,
+          "std": 2.9228205127923954,
+          "degenerate": false
+        },
+        "age": {
+          "type": "scalar",
+          "beta": 0.5,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 62.7455,
+          "std": 14.444020553502408,
+          "degenerate": false
+        }
+      },
+      "intercept": -1.026425565964928,
+      "target_rate": 0.3,
+      "expected_rate": 0.2999999999998226,
+      "eta_std": 1.034902919574221,
+      "p_min": 0.027561422766538897,
+      "p_max": 0.9099073631050423,
+      "degenerate": false,
+      "masked": true,
+      "achieved_rate": 0.3,
+      "abs_rate_error": 0.0,
+      "n_missing": 600
+    },
+    "const_flag": {
+      "mechanism": "MAR",
+      "drivers": [
+        "gcs",
+        "age"
+      ],
+      "coefficients": {
+        "gcs": {
+          "type": "scalar",
+          "beta": -0.9,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 10.7795,
+          "std": 2.9228205127923954,
+          "degenerate": false
+        },
+        "age": {
+          "type": "scalar",
+          "beta": 0.5,
+          "source": "config",
+          "encoding": "zscore",
+          "mean": 62.7455,
+          "std": 14.444020553502408,
+          "degenerate": false
+        }
+      },
+      "intercept": -1.026425565964928,
+      "target_rate": 0.3,
+      "expected_rate": 0.2999999999998226,
+      "eta_std": 1.034902919574221,
+      "p_min": 0.027561422766538897,
+      "p_max": 0.9099073631050423,
+      "degenerate": false,
+      "masked": true,
+      "achieved_rate": 0.3,
+      "abs_rate_error": 0.0,
+      "n_missing": 600
+    }
+  },
+  "rng": {
+    "root_seed": 1,
+    "namespace": [
+      "_adhoc",
+      "MAR",
+      "0.3",
+      "auto_slopes_smoke"
+    ],
+    "derivation": "np.random.default_rng(SeedSequence(entropy=[root_seed, blake2b_64(namespace + (purpose,) + key)]))",
+    "n_streams": 24,
+    "streams": [
+      {
+        "purpose": "bernoulli",
+        "key": [
+          "MAR",
+          "const_flag"
+        ],
+        "entropy": 4105932082962070944
+      },
+      {
+        "purpose": "bernoulli",
+        "key": [
+          "MAR",
+          "hgb"
+        ],
+        "entropy": 11512509542311026438
+      },
+      {
+        "purpose": "bernoulli",
+        "key": [
+          "MAR",
+          "lactate"
+        ],
+        "entropy": 1531687900684277318
+      },
+      {
+        "purpose": "bernoulli",
+        "key": [
+          "MAR",
+          "severity"
+        ],
+        "entropy": 9514369199794689926
+      },
+      {
+        "purpose": "bernoulli",
+        "key": [
+          "MAR",
+          "sex"
+        ],
+        "entropy": 17993175246047936648
+      },
+      {
+        "purpose": "bernoulli",
+        "key": [
+          "MAR",
+          "sodium"
+        ],
+        "entropy": 441964206815948226
+      },
+      {
+        "purpose": "bernoulli",
+        "key": [
+          "MAR",
+          "spo2"
+        ],
+        "entropy": 14822249380812406014
+      },
+      {
+        "purpose": "bernoulli",
+        "key": [
+          "MAR",
+          "urine"
+        ],
+        "entropy": 5000520157657752793
+      },
+      {
+        "purpose": "calibration",
+        "key": [
+          "MAR",
+          "const_flag"
+        ],
+        "entropy": 10784597459444960922
+      },
+      {
+        "purpose": "calibration",
+        "key": [
+          "MAR",
+          "hgb"
+        ],
+        "entropy": 3632491152825029894
+      },
+      {
+        "purpose": "calibration",
+        "key": [
+          "MAR",
+          "lactate"
+        ],
+        "entropy": 14297585407374274849
+      },
+      {
+        "purpose": "calibration",
+        "key": [
+          "MAR",
+          "severity"
+        ],
+        "entropy": 15973084053792362472
+      },
+      {
+        "purpose": "calibration",
+        "key": [
+          "MAR",
+          "sex"
+        ],
+        "entropy": 14010496500784554377
+      },
+      {
+        "purpose": "calibration",
+        "key": [
+          "MAR",
+          "sodium"
+        ],
+        "entropy": 7494812117417852689
+      },
+      {
+        "purpose": "calibration",
+        "key": [
+          "MAR",
+          "spo2"
+        ],
+        "entropy": 9391730046629428625
+      },
+      {
+        "purpose": "calibration",
+        "key": [
+          "MAR",
+          "urine"
+        ],
+        "entropy": 13285682529663060911
+      },
+      {
+        "purpose": "propensity",
+        "key": [
+          "MAR",
+          "const_flag"
+        ],
+        "entropy": 3686316638814969797
+      },
+      {
+        "purpose": "propensity",
+        "key": [
+          "MAR",
+          "hgb"
+        ],
+        "entropy": 10401154046256850096
+      },
+      {
+        "purpose": "propensity",
+        "key": [
+          "MAR",
+          "lactate"
+        ],
+        "entropy": 5022770198646415527
+      },
+      {
+        "purpose": "propensity",
+        "key": [
+          "MAR",
+          "severity"
+        ],
+        "entropy": 1908456962379831730
+      },
+      {
+        "purpose": "propensity",
+        "key": [
+          "MAR",
+          "sex"
+        ],
+        "entropy": 13224517071918548921
+      },
+      {
+        "purpose": "propensity",
+        "key": [
+          "MAR",
+          "sodium"
+        ],
+        "entropy": 12558099994194811040
+      },
+      {
+        "purpose": "propensity",
+        "key": [
+          "MAR",
+          "spo2"
+        ],
+        "entropy": 14888843819459874523
+      },
+      {
+        "purpose": "propensity",
+        "key": [
+          "MAR",
+          "urine"
+        ],
+        "entropy": 2025304472246049159
+      }
+    ]
+  },
+  "row_order": {
+    "mode": "as_is",
+    "seed": null,
+    "permutation": null
+  },
+  "row_index_diagnostics": {
+    "pearson_r_rowrate_vs_rowindex_eligible": 0.009011807506351867,
+    "pearson_r_rowrate_vs_rowindex_all": 0.009011807506351851,
+    "pearson_r_driver_vs_rowindex": {
+      "gcs": -0.01241858475893881,
+      "vent": 0.009375824360440085,
+      "age": 0.030660191416994945
+    },
+    "interpretation": "|r| < 0.05 is the T1.5 acceptance threshold and the direct refutation of reviewer point R1-4; R0's MAR masks scored +0.67 (MIMIC) to +0.80 (eICU). If |r| exceeds it, check pearson_r_driver_vs_rowindex first: a driver that is also the table's sort key transmits row order into the mask no matter how sound the mechanism is."
+  },
+  "environment": {
+    "code_SNI_git_commit": "e5800cc2b3b275024e00eaa17e2e706d0eaa7d6e-dirty",
+    "libraries": {
+      "numpy": "2.2.5",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3"
+    }
+  },
+  "artifacts": {
+    "mask_npy": "results/T1.5_simulator/example_synthetic/EXAMPLE_synthetic_MAR_30per_mask.npy",
+    "csv": "results/T1.5_simulator/example_synthetic/EXAMPLE_synthetic_MAR_30per.csv",
+    "mask_dtype": "uint8",
+    "mask_encoding": "1 = missing"
+  },
+  "e4_mask_verification": {
+    "principle": "E4 - the cached .npy is the authority and is asserted against the table",
+    "checks": [
+      {
+        "target": "in_memory",
+        "mask_path": "results/T1.5_simulator/example_synthetic/EXAMPLE_synthetic_MAR_30per_mask.npy",
+        "n_rows": 2000,
+        "n_cols": 12,
+        "n_missing_mask": 4800,
+        "n_missing_isna": 4800,
+        "n_disagreements": 0,
+        "consistent": true
+      },
+      {
+        "target": "csv_roundtrip",
+        "path": "results/T1.5_simulator/example_synthetic/EXAMPLE_synthetic_MAR_30per.csv",
+        "mask_path": "results/T1.5_simulator/example_synthetic/EXAMPLE_synthetic_MAR_30per_mask.npy",
+        "n_rows": 2000,
+        "n_cols": 12,
+        "n_missing_mask": 4800,
+        "n_missing_isna": 4800,
+        "n_disagreements": 0,
+        "consistent": true
+      }
+    ],
+    "all_consistent": true
+  }
+}

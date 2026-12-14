@@ -1,0 +1,23 @@
+{
+  "tag": "MIMIC_MICE_deleaked_s2",
+  "dataset": "MIMIC",
+  "method": "MICE",
+  "mode": "deleaked",
+  "seed": 2,
+  "status": "ok",
+  "runtime_sec": 11.167606115341187,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.08945961697617573,
+  "cont_RMSE": 5.317958757095398,
+  "cont_MAE": 3.388006670388289,
+  "cont_MB": -0.005895526202942855,
+  "cont_R2": 0.3900990785740896,
+  "cont_Spearman": 0.6829741233864487,
+  "cat_Accuracy": 0.5846661589235846,
+  "cat_Macro-F1": 0.30714105922608814,
+  "cat_Cohen_kappa": 0.3235056023127036,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

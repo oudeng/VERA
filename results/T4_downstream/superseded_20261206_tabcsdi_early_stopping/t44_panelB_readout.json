@@ -1,0 +1,143 @@
+{
+ "panel": "B",
+ "protocol": "within-fold (leak-free)",
+ "boot_seed": 20260827,
+ "cells": {
+  "LR|AUROC": {
+   "sni_mean": 0.8315,
+   "sni_rank": 4,
+   "n_imputers": 9,
+   "best_other": "MissForest",
+   "best_other_mean": 0.8407,
+   "median_paired_delta_vs_best": -0.0105,
+   "delta_ci95": [
+    -0.0154,
+    -0.0034
+   ],
+   "top3": [
+    "MissForest:0.8407",
+    "MIWAE:0.8353",
+    "HyperImpute:0.8315"
+   ]
+  },
+  "LR|AUPRC": {
+   "sni_mean": 0.4481,
+   "sni_rank": 3,
+   "n_imputers": 9,
+   "best_other": "MissForest",
+   "best_other_mean": 0.4559,
+   "median_paired_delta_vs_best": -0.0042,
+   "delta_ci95": [
+    -0.0226,
+    -0.002
+   ],
+   "top3": [
+    "MissForest:0.4559",
+    "MIWAE:0.4506",
+    "SNI:0.4481"
+   ]
+  },
+  "LR|Accuracy": {
+   "sni_mean": 0.4695,
+   "sni_rank": 4,
+   "n_imputers": 9,
+   "best_other": "MissForest",
+   "best_other_mean": 0.4873,
+   "median_paired_delta_vs_best": -0.02,
+   "delta_ci95": [
+    -0.029,
+    0.0
+   ],
+   "top3": [
+    "MissForest:0.4873",
+    "MIWAE:0.4780",
+    "HyperImpute:0.4704"
+   ]
+  },
+  "LR|F1": {
+   "sni_mean": 0.4169,
+   "sni_rank": 3,
+   "n_imputers": 9,
+   "best_other": "MissForest",
+   "best_other_mean": 0.4333,
+   "median_paired_delta_vs_best": -0.0125,
+   "delta_ci95": [
+    -0.0446,
+    0.0015
+   ],
+   "top3": [
+    "MissForest:0.4333",
+    "MIWAE:0.4210",
+    "SNI:0.4169"
+   ]
+  },
+  "XGB|AUROC": {
+   "sni_mean": 0.8702,
+   "sni_rank": 7,
+   "n_imputers": 9,
+   "best_other": "MeanMode",
+   "best_other_mean": 0.8882,
+   "median_paired_delta_vs_best": -0.0235,
+   "delta_ci95": [
+    -0.026,
+    -0.005
+   ],
+   "top3": [
+    "MeanMode:0.8882",
+    "MissForest:0.8850",
+    "MIWAE:0.8790"
+   ]
+  },
+  "XGB|AUPRC": {
+   "sni_mean": 0.5594,
+   "sni_rank": 6,
+   "n_imputers": 9,
+   "best_other": "MeanMode",
+   "best_other_mean": 0.5835,
+   "median_paired_delta_vs_best": -0.0211,
+   "delta_ci95": [
+    -0.0469,
+    -0.0043
+   ],
+   "top3": [
+    "MeanMode:0.5835",
+    "MissForest:0.5763",
+    "MIWAE:0.5754"
+   ]
+  },
+  "XGB|Accuracy": {
+   "sni_mean": 0.5546,
+   "sni_rank": 7,
+   "n_imputers": 9,
+   "best_other": "MissForest",
+   "best_other_mean": 0.5991,
+   "median_paired_delta_vs_best": -0.0468,
+   "delta_ci95": [
+    -0.069,
+    -0.0111
+   ],
+   "top3": [
+    "MissForest:0.5991",
+    "MeanMode:0.5898",
+    "HyperImpute:0.5826"
+   ]
+  },
+  "XGB|F1": {
+   "sni_mean": 0.5254,
+   "sni_rank": 7,
+   "n_imputers": 9,
+   "best_other": "MeanMode",
+   "best_other_mean": 0.5621,
+   "median_paired_delta_vs_best": -0.0456,
+   "delta_ci95": [
+    -0.0814,
+    0.0018
+   ],
+   "top3": [
+    "MeanMode:0.5621",
+    "MIWAE:0.5491",
+    "MissForest:0.5464"
+   ]
+  }
+ }
+}

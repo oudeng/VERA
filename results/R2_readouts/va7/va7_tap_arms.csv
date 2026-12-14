@@ -1,0 +1,6 @@
+# code_SNI_commit=5a4b78efeda92f357e6dcbae0fd103aeab3953e6 script=experiments/r2/va7_tap_threads.py generated=2026-12-04T04:28:40+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+arm,file,reference,byte_identical,n_cells,n_cells_differ,max_abs_diff,max_rel_diff,n_cells_rel_denominator
+cpu_t1,P_MIMIC_perturb_cpu_t1.csv,P_MIMIC_seed1_cpu_t2.csv,False,256,238,1.8457457784393227e-15,2.696976521619324e-12,240
+cpu_t8,P_MIMIC_perturb_cpu_t8.csv,P_MIMIC_seed1_cpu_t2.csv,False,256,234,1.4988010832439613e-15,8.200378499328278e-13,240
+cpu_t24,P_MIMIC_perturb_cpu_t24.csv,P_MIMIC_seed1_cpu_t2.csv,False,256,236,1.4988010832439613e-15,7.331143906123443e-13,240
+cuda,P_MIMIC_perturb_cuda.csv,P_MIMIC_seed1_cpu_t2.csv,True,256,0,0.0,0.0,240

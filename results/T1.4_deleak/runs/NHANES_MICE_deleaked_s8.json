@@ -1,0 +1,23 @@
+{
+  "tag": "NHANES_MICE_deleaked_s8",
+  "dataset": "NHANES",
+  "method": "MICE",
+  "mode": "deleaked",
+  "seed": 8,
+  "status": "ok",
+  "runtime_sec": 2.1901018619537354,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.13575857332806224,
+  "cont_RMSE": 22.475794809318437,
+  "cont_MAE": 15.124091199679304,
+  "cont_MB": 0.3789007025350177,
+  "cont_R2": -0.08117898455485548,
+  "cont_Spearman": 0.44690510310013,
+  "cat_Accuracy": 0.5283964114601756,
+  "cat_Macro-F1": 0.5289553440462537,
+  "cat_Cohen_kappa": 0.26607282726504705,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

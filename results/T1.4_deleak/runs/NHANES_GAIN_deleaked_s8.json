@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_GAIN_deleaked_s8",
+  "dataset": "NHANES",
+  "method": "GAIN",
+  "mode": "deleaked",
+  "seed": 8,
+  "status": "ok",
+  "runtime_sec": 69.82293701171875,
+  "use_gpu": false,
+  "cont_NRMSE": 0.19190619766752573,
+  "cont_RMSE": 49.71555598048478,
+  "cont_MAE": 36.75359502777195,
+  "cont_MB": 18.669957736645284,
+  "cont_R2": -2.323321986673085,
+  "cont_Spearman": 0.2912614521030038,
+  "cat_Accuracy": 0.35090088641649786,
+  "cat_Macro-F1": 0.2670239256282279,
+  "cat_Cohen_kappa": 0.03494856371895039,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

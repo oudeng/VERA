@@ -1,0 +1,23 @@
+{
+  "tag": "NHANES_HyperImpute_legacy_s1",
+  "dataset": "NHANES",
+  "method": "HyperImpute",
+  "mode": "legacy",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 1237.5919585227966,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.09349145596073727,
+  "cont_RMSE": 16.469598751272876,
+  "cont_MAE": 11.320466939165115,
+  "cont_MB": 0.10890394813623523,
+  "cont_R2": 0.4526850674616963,
+  "cont_Spearman": 0.6530566005739373,
+  "cat_Accuracy": 0.683758320203222,
+  "cat_Macro-F1": 0.6856397642926013,
+  "cat_Cohen_kappa": 0.4925885799446329,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

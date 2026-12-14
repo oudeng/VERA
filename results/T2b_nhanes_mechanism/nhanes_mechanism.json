@@ -1,0 +1,83 @@
+{
+  "measurement": {
+    "n_adults_unfiltered": 5856,
+    "n_fasting_known": 5410,
+    "prevalence_fasting_unfiltered": 0.5523105360443623,
+    "effect_size": {
+      "fasting_dependent_mean_contrast": 4.329003257875697,
+      "fasting_independent_mean_contrast": 0.14821463400758494,
+      "ratio": 29.207664188235004
+    }
+  },
+  "table": [
+    {
+      "column": "fasting_glucose",
+      "fasting_dependent": true,
+      "missing_if_fasting": 0.19210174029451138,
+      "missing_if_not_fasting": 0.949215524360033,
+      "gap_pp": 75.71137840655216,
+      "logodds_contrast": 4.364456174728673
+    },
+    {
+      "column": "triglycerides",
+      "fasting_dependent": true,
+      "missing_if_fasting": 0.20615796519410978,
+      "missing_if_not_fasting": 0.9500412881915772,
+      "gap_pp": 74.38833229974674,
+      "logodds_contrast": 4.293550341022721
+    },
+    {
+      "column": "hba1c",
+      "fasting_dependent": false,
+      "missing_if_fasting": 0.023761713520749666,
+      "missing_if_not_fasting": 0.03220478943022296,
+      "gap_pp": 0.8443075909473293,
+      "logodds_contrast": 0.31272576881909453
+    },
+    {
+      "column": "hdl_cholesterol",
+      "fasting_dependent": false,
+      "missing_if_fasting": 0.0428380187416332,
+      "missing_if_not_fasting": 0.04376548307184145,
+      "gap_pp": 0.09274643302082525,
+      "logodds_contrast": 0.02238889531346233
+    },
+    {
+      "column": "systolic_bp",
+      "fasting_dependent": false,
+      "missing_if_fasting": 0.04852744310575636,
+      "missing_if_not_fasting": 0.04995871180842279,
+      "gap_pp": 0.14312687026664314,
+      "logodds_contrast": 0.0305728247918009
+    },
+    {
+      "column": "bmi",
+      "fasting_dependent": false,
+      "missing_if_fasting": 0.01673360107095047,
+      "missing_if_not_fasting": 0.017341040462427744,
+      "gap_pp": 0.06074393914772755,
+      "logodds_contrast": 0.03627520292352404
+    },
+    {
+      "column": "waist_circumference",
+      "fasting_dependent": false,
+      "missing_if_fasting": 0.04919678714859438,
+      "missing_if_not_fasting": 0.06771263418662263,
+      "gap_pp": 1.8515847038028248,
+      "logodds_contrast": 0.3391104781900429
+    }
+  ],
+  "complete_case_destruction": {
+    "prevalence_before": 0.5523105360443623,
+    "prevalence_after": 0.9589652096342551,
+    "n_before": 5410,
+    "n_after": 2242,
+    "non_fasting_before": 2422,
+    "non_fasting_after": 92,
+    "driver_sd_before": 0.4972560787147317,
+    "driver_sd_after": 0.19837070435269477,
+    "sd_retained_fraction": 0.39893067745984667,
+    "decile_split_degenerate_after": true,
+    "note": "A driver whose top and bottom deciles are the same rows cannot produce a contrast at all; the achieved value is undefined, not small. See missingness/diagnostics.logodds_contrast."
+  }
+}

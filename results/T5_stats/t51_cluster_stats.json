@@ -1,0 +1,213 @@
+{
+ "rule_doc": "docs/T51_statistical_analysis_rules.md",
+ "boot_seed": 20260828,
+ "n_boot": 10000,
+ "families": {
+  "faithfulness|MIMIC": {
+   "m1": {
+    "observed_stat_mean_of_block_medians": -0.030339999999999995,
+    "effect_pooled_median": -0.03570000000000004,
+    "n_blocks": 5,
+    "n_flips": 32,
+    "p_two_sided": 0.3125,
+    "p_one_sided_neg": 0.15625,
+    "floor_two_sided": 0.0625
+   },
+   "m2_ci95": [
+    -0.14639999999999997,
+    0.025000000000000022
+   ],
+   "aggregates": {
+    "seed_medians": {
+     "1": -0.09105000000000002,
+     "2": -0.023149999999999976,
+     "3": 0.028549999999999992,
+     "5": -0.0035499999999999837,
+     "8": -0.062499999999999986
+    },
+    "n_units": 12,
+    "unit_median_sign_count": {
+     "neg": 9,
+     "pos": 3,
+     "zero": 0
+    }
+   },
+   "old_wilcoxon_p_n60": 0.01673048506402554,
+   "p_holm_primary_family": 0.3125,
+   "branch": "N"
+  },
+  "faithfulness|eICU": {
+   "m1": {
+    "observed_stat_mean_of_block_medians": -0.03609,
+    "effect_pooled_median": -0.035699999999999954,
+    "n_blocks": 5,
+    "n_flips": 32,
+    "p_two_sided": 0.0625,
+    "p_one_sided_neg": 0.03125,
+    "floor_two_sided": 0.0625
+   },
+   "m2_ci95": [
+    -0.10535,
+    0.021400000000000002
+   ],
+   "aggregates": {
+    "seed_medians": {
+     "1": -0.04820000000000002,
+     "2": -0.05714999999999998,
+     "3": -0.023249999999999993,
+     "5": -0.03749999999999999,
+     "8": -0.014350000000000002
+    },
+    "n_units": 12,
+    "unit_median_sign_count": {
+     "neg": 8,
+     "pos": 4,
+     "zero": 0
+    }
+   },
+   "old_wilcoxon_p_n60": 0.06899704234147427,
+   "p_holm_primary_family": 0.125,
+   "branch": "N"
+  },
+  "noprior_faithfulness|eICU": {
+   "m1": {
+    "observed_stat_mean_of_block_medians": -0.3971428571428571,
+    "effect_pooled_median": -0.4124999999999999,
+    "n_blocks": 5,
+    "n_flips": 32,
+    "p_two_sided": 0.0625,
+    "p_one_sided_neg": 0.03125,
+    "floor_two_sided": 0.0625
+   },
+   "m2_ci95": [
+    -0.5607142857142857,
+    -0.21959821428571488
+   ],
+   "aggregates": {
+    "seed_medians": {
+     "1": -0.4214285714285714,
+     "2": -0.19821428571428568,
+     "3": -0.41964285714285704,
+     "5": -0.5267857142857142,
+     "8": -0.4196428571428571
+    },
+    "n_units": 12,
+    "unit_median_sign_count": {
+     "neg": 12,
+     "pos": 0,
+     "zero": 0
+    }
+   },
+   "old_wilcoxon_p_n60": 1.099487212804694e-10,
+   "branch": "N"
+  },
+  "recovery|pilot": {
+   "m1": {
+    "observed_stat_mean_of_block_medians": -0.027101030694302853,
+    "effect_pooled_median": -0.020061728395061706,
+    "n_blocks": 5,
+    "n_flips": 32,
+    "p_two_sided": 0.1875,
+    "p_one_sided_neg": 0.09375,
+    "floor_two_sided": 0.0625
+   },
+   "m2_ci95": [
+    -0.07721712538226289,
+    0.026234567901234684
+   ],
+   "aggregates": {
+    "seed_medians": {
+     "2025": -0.020061728395061706,
+     "2026": -0.032110091743119296,
+     "2027": -0.08179012345679004,
+     "2028": 0.026234567901234684,
+     "2029": -0.0277777777777779
+    },
+    "n_units": 3,
+    "unit_median_sign_count": {
+     "neg": 3,
+     "pos": 0,
+     "zero": 0
+    }
+   },
+   "old_wilcoxon_p_n60": null,
+   "branch": "N"
+  },
+  "noprior_recovery|pilot": {
+   "m1": {
+    "observed_stat_mean_of_block_medians": -0.15366922575479583,
+    "effect_pooled_median": -0.16131498470948002,
+    "n_blocks": 5,
+    "n_flips": 32,
+    "p_two_sided": 0.0625,
+    "p_one_sided_neg": 0.03125,
+    "floor_two_sided": 0.0625
+   },
+   "m2_ci95": [
+    -0.2299382716049383,
+    -0.10887512899896801
+   ],
+   "aggregates": {
+    "seed_medians": {
+     "2025": -0.16820987654320985,
+     "2026": -0.13761467889908252,
+     "2027": -0.21450617283950613,
+     "2028": -0.10887512899896801,
+     "2029": -0.13914027149321262
+    },
+    "n_units": 3,
+    "unit_median_sign_count": {
+     "neg": 3,
+     "pos": 0,
+     "zero": 0
+    }
+   },
+   "old_wilcoxon_p_n60": 0.0006103515625,
+   "branch": "N"
+  }
+ },
+ "leakage_mcnemar_by_condition": {
+  "consequence": {
+   "n_pairs": 6,
+   "a_only": 0,
+   "b_only": 0,
+   "p_two_sided": 1.0
+  },
+  "decoy": {
+   "n_pairs": 6,
+   "a_only": 0,
+   "b_only": 0,
+   "p_two_sided": 1.0
+  },
+  "exact": {
+   "n_pairs": 6,
+   "a_only": 0,
+   "b_only": 0,
+   "p_two_sided": 1.0
+  },
+  "interaction": {
+   "n_pairs": 6,
+   "a_only": 0,
+   "b_only": 3,
+   "p_two_sided": 0.25
+  },
+  "noisy60": {
+   "n_pairs": 6,
+   "a_only": 0,
+   "b_only": 0,
+   "p_two_sided": 1.0
+  },
+  "noisy80": {
+   "n_pairs": 6,
+   "a_only": 0,
+   "b_only": 0,
+   "p_two_sided": 1.0
+  },
+  "noisy95": {
+   "n_pairs": 6,
+   "a_only": 0,
+   "b_only": 0,
+   "p_two_sided": 1.0
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_KNN_legacy_s2",
+  "dataset": "NHANES",
+  "method": "KNN",
+  "mode": "legacy",
+  "seed": 2,
+  "status": "ok",
+  "runtime_sec": 2134.7649652957916,
+  "use_gpu": false,
+  "cont_NRMSE": 0.12795314076399025,
+  "cont_RMSE": 20.473285180690155,
+  "cont_MAE": 13.611064022368959,
+  "cont_MB": -0.8994432072862798,
+  "cont_R2": 0.07710424682174435,
+  "cont_Spearman": 0.37874056685169066,
+  "cat_Accuracy": 0.45422789585945955,
+  "cat_Macro-F1": 0.448551261510439,
+  "cat_Cohen_kappa": 0.17730935371830175,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

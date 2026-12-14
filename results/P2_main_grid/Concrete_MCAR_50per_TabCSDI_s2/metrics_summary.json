@@ -1,0 +1,22 @@
+{
+  "cont_NRMSE": 0.2096118493420745,
+  "cont_RMSE": 57.27401649774303,
+  "cont_MAE": 42.3057366755799,
+  "cont_MB": -10.548885961127846,
+  "cont_R2": 0.1048778026498149,
+  "cont_Spearman": 0.5126901530065874,
+  "n_cont_features": 7,
+  "n_cat_features": 0,
+  "n_features_total": 7,
+  "method": "TabCSDI",
+  "dataset": "Concrete",
+  "mechanism": "MCAR",
+  "rate": 0.5,
+  "seed": 2,
+  "use_gpu": true,
+  "runtime_sec": 50.58931279182434,
+  "mask_md5": "a97502f24b4bcdc5",
+  "training_protocol": "p2c_option_d",
+  "epochs_configured": 200,
+  "early_stopping_disabled": true
+}

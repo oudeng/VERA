@@ -1,0 +1,99 @@
+{
+ "rules": "docs/T53_tap_family_rules.md@89c386d",
+ "input_correction": "docs/T53_input_correction_rules.md (2026-08-29): the abs_spearman and mutual_information variants are computed on the initial completion, not the pre-mask table",
+ "params": {
+  "n_random": 20,
+  "mi_bins": 8,
+  "obs_min_pairs": 30
+ },
+ "datasets": {
+  "MIMIC": {
+   "n_seeds_found": 15,
+   "uniform": {
+    "degenerate": true,
+    "reason": "constant row induces no ranking; Spearman undefined (rules SS 'uniform')"
+   },
+   "abs_spearman": {
+    "n_seeds": 15,
+    "T": -0.012381,
+    "ci95_T": [
+     -0.02631,
+     0.001786
+    ],
+    "p_exact": 0.1282958984375,
+    "floor": 6.103515625e-05
+   },
+   "mutual_information": {
+    "n_seeds": 15,
+    "T": 0.015476,
+    "ci95_T": [
+     -0.00036,
+     0.03119
+    ],
+    "p_exact": 0.0924072265625,
+    "floor": 6.103515625e-05
+   },
+   "observed_only_tap": {
+    "n_seeds": 15,
+    "T": 0.007381,
+    "ci95_T": [
+     -0.004524,
+     0.018929
+    ],
+    "p_exact": 0.25701904296875,
+    "floor": 6.103515625e-05,
+    "n_thin_pairs_zeroed": 0
+   },
+   "random": {
+    "n_replicates": 20,
+    "T_min": -0.379167,
+    "T_median": -0.242738,
+    "T_max": -0.17631
+   }
+  },
+  "eICU": {
+   "n_seeds_found": 15,
+   "uniform": {
+    "degenerate": true,
+    "reason": "constant row induces no ranking; Spearman undefined (rules SS 'uniform')"
+   },
+   "abs_spearman": {
+    "n_seeds": 15,
+    "T": 0.004524,
+    "ci95_T": [
+     -0.009643,
+     0.019643
+    ],
+    "p_exact": 0.58251953125,
+    "floor": 6.103515625e-05
+   },
+   "mutual_information": {
+    "n_seeds": 15,
+    "T": 0.005,
+    "ci95_T": [
+     -0.015357,
+     0.025714
+    ],
+    "p_exact": 0.6527099609375,
+    "floor": 6.103515625e-05
+   },
+   "observed_only_tap": {
+    "n_seeds": 15,
+    "T": 0.02381,
+    "ci95_T": [
+     0.007857,
+     0.040476
+    ],
+    "p_exact": 0.01531982421875,
+    "floor": 6.103515625e-05,
+    "n_thin_pairs_zeroed": 0
+   },
+   "random": {
+    "n_replicates": 20,
+    "T_min": -0.511548,
+    "T_median": -0.366786,
+    "T_max": -0.31131
+   }
+  }
+ }
+}

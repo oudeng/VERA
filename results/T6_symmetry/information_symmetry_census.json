@@ -1,0 +1,380 @@
+{
+ "rules": "docs/T61_information_symmetry_rules.md SS2",
+ "axes": [
+  {
+   "axis": "recovery",
+   "reference": "the external synthetic generating graph G (results/T2.5_pilot ground_truth_G)",
+   "scored_by": "AUROC / AUPRC / P@K / SHD of each object's matrix against G",
+   "reported_in": "main Table 4, ESM Table 22, Fig. 3 recovery cells, t_final.recovery",
+   "objects": [
+    {
+     "name": "SNI-D",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "the host's attention matrix",
+     "file": "experiments/pilot_r21.py",
+     "line": 151,
+     "source_line": "imp.impute(X_missing=missing, X_complete=None, mask_df=mask[missing.columns]) impute_sec = time.time() - t0 ",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "SNI-D-retrained",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "the retrained host's attention matrix",
+     "file": "experiments/t4f_perm_on_sni.py",
+     "line": 152,
+     "source_line": "X_final = imp.impute(X_missing=missing[imp.all_vars], X_complete=None, mask_df=mask[imp.all_vars]) wall = time.time() - t0",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "TAP (P-alone)",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "correlation prior on the initial completion of the masked table",
+     "file": "experiments/prior_attribution.py",
+     "line": 237,
+     "source_line": "P = compute_P(cat, cont, s, missing[list(missing.columns)], None) P = P.reindex(index=list(complete.columns), columns=list(complete.columns))",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "MissForest-importance",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "the fitted forests' feature_importances_",
+     "file": "experiments/pilot_r21.py",
+     "line": 268,
+     "source_line": "fi = np.asarray(model.feature_importances_, dtype=float) audit[\"MissForest-importance\"] += time.time() - t mats[\"MissForest-importance\"].loc[target, others] = fi",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "SHAP-on-MissForest",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "TreeSHAP on the fitted forests, over MissForest's own completed table",
+     "file": "experiments/pilot_r21.py",
+     "line": 276,
+     "source_line": "ex = shap.TreeExplainer(model) sv = ex.shap_values(X, check_additivity=False) sv = np.asarray(sv)",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "Permutation-on-MissForest",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "permutation_importance scored against y = numeric[target], MissForest's OWN completion",
+     "file": "experiments/pilot_r21.py",
+     "line": 281,
+     "source_line": "sv = np.abs(sv).mean(axis=-1) mats[\"SHAP-on-MissForest\"].loc[target, others] = np.abs(sv).mean(axis=0) audit[\"SHAP-on-MissForest\"] += time.time() - t",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "Permutation-on-SNI",
+     "role": "compared",
+     "oracle": true,
+     "source_of_values": "_ablate, whose error signal is NRMSE against the WITHHELD true values of the masked cells",
+     "file": "experiments/t4f_perm_on_sni.py",
+     "line": 106,
+     "source_line": "truth = pd.to_numeric(complete[f], errors=\"coerce\" ).to_numpy(float)[miss] sd = float(truth.std()) or 1.0",
+     "source_says_oracle": true,
+     "claim_verified": true
+    }
+   ],
+   "verdict": "ASYMMETRIC",
+   "privileged_objects": [
+    "Permutation-on-SNI"
+   ],
+   "unprivileged_objects": [
+    "SNI-D",
+    "SNI-D-retrained",
+    "TAP (P-alone)",
+    "MissForest-importance",
+    "SHAP-on-MissForest",
+    "Permutation-on-MissForest"
+   ],
+   "unverified_claims": []
+  },
+  {
+   "axis": "leakage",
+   "reference": "the injected leakage proxies and the random-proxy calibration quantile",
+   "scored_by": "per-object detection of the injected proxy against a calibrated threshold",
+   "reported_in": "main Table 8, Fig. 2, Fig. 3 leakage cells, ESM Table 30, t_final.leakage",
+   "objects": [
+    {
+     "name": "SNI-D",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "the host's attention matrix on the injected table",
+     "file": "experiments/t42_leakage.py",
+     "line": 391,
+     "source_line": "X_final = imp.impute(X_missing=missing_i, X_complete=None, mask_df=mask_i) wall_train = time.time() - tt mats[\"SNI-D\"] = imp.compute_dependency_matrix()",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "TAP (P)",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "compute_P on the masked injected table",
+     "file": "experiments/t42_leakage.py",
+     "line": 377,
+     "source_line": "mats[\"P\"] = compute_P(cat, cont_i, host_seed, missing_i, mask_i) fam, _no_model = run_missforest_family(missing_i, cat, cont_i, host_seed, feats_i)",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "MissForest-importance",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "run_missforest_family on the masked injected table",
+     "file": "experiments/t42_leakage.py",
+     "line": 378,
+     "source_line": "fam, _no_model = run_missforest_family(missing_i, cat, cont_i, host_seed, feats_i) for name, (M, _s1, _s2) in fam.items():",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "SHAP-on-MissForest",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "run_missforest_family on the masked injected table",
+     "file": "experiments/t42_leakage.py",
+     "line": 378,
+     "source_line": "fam, _no_model = run_missforest_family(missing_i, cat, cont_i, host_seed, feats_i) for name, (M, _s1, _s2) in fam.items():",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "Permutation-on-MissForest",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "run_missforest_family on the masked injected table",
+     "file": "experiments/t42_leakage.py",
+     "line": 378,
+     "source_line": "fam, _no_model = run_missforest_family(missing_i, cat, cont_i, host_seed, feats_i) for name, (M, _s1, _s2) in fam.items():",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "Permutation-on-SNI",
+     "role": "compared",
+     "oracle": true,
+     "source_of_values": "the T3.2 ablation algorithm on the injected table, error signal against the WITHHELD true values",
+     "file": "experiments/t42_leakage.py",
+     "line": 413,
+     "source_line": "truth = pd.to_numeric(complete_i[f], errors=\"coerce\" ).to_numpy(float)[miss_idx] sd = float(truth.std()) or 1.0",
+     "source_says_oracle": true,
+     "claim_verified": true
+    }
+   ],
+   "verdict": "ASYMMETRIC",
+   "privileged_objects": [
+    "Permutation-on-SNI"
+   ],
+   "unprivileged_objects": [
+    "SNI-D",
+    "TAP (P)",
+    "MissForest-importance",
+    "SHAP-on-MissForest",
+    "Permutation-on-MissForest"
+   ],
+   "unverified_claims": []
+  },
+  {
+   "axis": "stability",
+   "reference": "cross-seed agreement of each object's own matrix (no external reference)",
+   "scored_by": "pairwise Spearman across seeds",
+   "reported_in": "main Table 5, the host band that t43_verdict reads from perm_on_sni_real_stability.csv, and through it the no-prior mechanism verdict",
+   "objects": [
+    {
+     "name": "SNI-D",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "the host's attention matrix",
+     "file": "experiments/five_way_stability.py",
+     "line": 60,
+     "source_line": "ALL_METHODS = [\"SNI-D\", \"P\"] + MF_METHODS  ",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "TAP (P)",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "compute_P on the masked table",
+     "file": "experiments/five_way_stability.py",
+     "line": 76,
+     "source_line": "compute_P(cat, cont, SEEDS[0], missing, mask_df) pcost.write_text(json.dumps( {\"dataset\": ds, \"method\": \"P\",",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "MissForest family (3 readouts)",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "run_missforest_family on the masked table",
+     "file": "experiments/five_way_stability.py",
+     "line": 89,
+     "source_line": "fam, no_model = run_missforest_family(missing, cat, cont, s, feats) for name, (M, imp_s, aud_s) in fam.items(): M.to_csv(OUT / f\"D_{ds}_seed{s}_{name}.csv\")   # per cell (B79)",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "Permutation-on-SNI",
+     "role": "compared",
+     "oracle": true,
+     "source_of_values": "the real-table A matrices, produced by the truth-reading ablation in faithfulness.py; the cross-seed statistic measures the matrix's STABILITY rather than its accuracy, so the asymmetry bites less here -- but the matrix is oracle-derived and its competitors' are not",
+     "file": "experiments/faithfulness.py",
+     "line": 159,
+     "source_line": "truth = pd.to_numeric(complete[f], errors=\"coerce\").to_numpy(float)[miss] sd = float(truth.std()) or 1.0 model = imp.models[f]",
+     "source_says_oracle": true,
+     "claim_verified": true
+    }
+   ],
+   "verdict": "ASYMMETRIC",
+   "privileged_objects": [
+    "Permutation-on-SNI"
+   ],
+   "unprivileged_objects": [
+    "SNI-D",
+    "TAP (P)",
+    "MissForest family (3 readouts)"
+   ],
+   "unverified_claims": []
+  },
+  {
+   "axis": "faithfulness",
+   "reference": "the ablation matrix A -- host behaviour measured AGAINST THE WITHHELD VALUES, prospectively specified as such in docs/T32_faithfulness_decision_rule.md under '## Ground truth'",
+   "scored_by": "row-wise Spearman of each object's matrix against A",
+   "reported_in": "main Tables 6 and 7, Fig. 3 faithfulness cells, t_final.faithfulness",
+   "objects": [
+    {
+     "name": "A (the reference itself)",
+     "role": "reference",
+     "oracle": true,
+     "source_of_values": "NRMSE over f's masked cells against the complete table -- privileged by design, and legitimate for a reference; what must be disclosed is its SEMANTICS, that it is host behaviour measured with privileged information rather than host behaviour simpliciter",
+     "file": "experiments/faithfulness.py",
+     "line": 159,
+     "source_line": "truth = pd.to_numeric(complete[f], errors=\"coerce\").to_numpy(float)[miss] sd = float(truth.std()) or 1.0 model = imp.models[f]",
+     "source_says_oracle": true,
+     "claim_verified": true
+    },
+    {
+     "name": "SNI-D",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "the host's attention matrix",
+     "file": "experiments/faithfulness.py",
+     "line": 111,
+     "source_line": " t0 = time.time() X_final = imp.impute(X_missing=missing, X_complete=None, mask_df=mask_df)",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "TAP (P)",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "compute_P on the initial completion",
+     "file": "experiments/prior_attribution.py",
+     "line": 209,
+     "source_line": "P = compute_P(cat, cont, s, missing, mask_df) P.to_csv(fp) print(f\"[ok] P_{tag}  rows={len(P)}\", flush=True)",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "MissForest family (3 readouts)",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "run_missforest_family on the masked table",
+     "file": "experiments/five_way_stability.py",
+     "line": 89,
+     "source_line": "fam, no_model = run_missforest_family(missing, cat, cont, s, feats) for name, (M, imp_s, aud_s) in fam.items(): M.to_csv(OUT / f\"D_{ds}_seed{s}_{name}.csv\")   # per cell (B79)",
+     "source_says_oracle": false,
+     "claim_verified": true
+    },
+    {
+     "name": "Permutation-on-SNI",
+     "role": "excluded-by-rule",
+     "oracle": true,
+     "source_of_values": "excluded from this table by docs/T4F_presentation_rule.md because its agreement with A is 1 by construction",
+     "file": "experiments/faithfulness.py",
+     "line": 159,
+     "source_line": "truth = pd.to_numeric(complete[f], errors=\"coerce\").to_numpy(float)[miss] sd = float(truth.std()) or 1.0 model = imp.models[f]",
+     "source_says_oracle": true,
+     "claim_verified": true
+    }
+   ],
+   "verdict": "SYMMETRIC",
+   "privileged_objects": [],
+   "unprivileged_objects": [
+    "SNI-D",
+    "TAP (P)",
+    "MissForest family (3 readouts)"
+   ],
+   "unverified_claims": []
+  },
+  {
+   "axis": "cost",
+   "reference": "wall clock and peak memory; no error signal",
+   "scored_by": "seconds and bytes",
+   "reported_in": "main Table 9, ESM Table 20",
+   "objects": [
+    {
+     "name": "all six objects",
+     "role": "compared",
+     "oracle": false,
+     "source_of_values": "timings of the same construction each object needs; no object's TIMING depends on a withheld value",
+     "file": "experiments/cost_probe.py",
+     "line": 97,
+     "source_line": "if obj == \"P\": t0 = time.monotonic() compute_P(cat, cont, SEED, missing, mask_df)",
+     "source_says_oracle": false,
+     "claim_verified": true
+    }
+   ],
+   "verdict": "SYMMETRIC",
+   "privileged_objects": [],
+   "unprivileged_objects": [
+    "all six objects"
+   ],
+   "unverified_claims": []
+  }
+ ],
+ "recompute_list": [
+  {
+   "axis": "recovery",
+   "object": "Permutation-on-SNI",
+   "reported_in": "main Table 4, ESM Table 22, Fig. 3 recovery cells, t_final.recovery"
+  },
+  {
+   "axis": "leakage",
+   "object": "Permutation-on-SNI",
+   "reported_in": "main Table 8, Fig. 2, Fig. 3 leakage cells, ESM Table 30, t_final.leakage"
+  },
+  {
+   "axis": "stability",
+   "object": "Permutation-on-SNI",
+   "reported_in": "main Table 5, the host band that t43_verdict reads from perm_on_sni_real_stability.csv, and through it the no-prior mechanism verdict"
+  }
+ ],
+ "summary": {
+  "n_axes": 5,
+  "asymmetric": [
+   "recovery",
+   "leakage",
+   "stability"
+  ],
+  "symmetric": [
+   "faithfulness",
+   "cost"
+  ],
+  "unverified_claims": [],
+  "reference_semantics_to_disclose": [
+   "A (the reference itself)"
+  ]
+ }
+}

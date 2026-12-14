@@ -1,0 +1,253 @@
+======================================================================
+GAIN v5 - 开始插补（优化版）
+======================================================================
+
+[1/4] 数据预处理...
+  样本数: 3000
+  特征数: 89 (连续: 8, 分类one-hot: 81)
+  观测比例: 0.710 (缺失比例: 0.290)
+
+[2/4] 构建模型...
+  Generator参数量: 134,489
+  Discriminator参数量: 134,489
+
+[3/4] 训练参数:
+  alpha: 100.0
+  hint_rate: 0.9
+  batch_size: 128
+  iterations: 10000
+  learning_rate: 0.001
+  grad_clip: 1.0
+  warmup_iters: 1000
+  use_layer_norm: False
+
+开始训练...
+  Iter  1000/10000: D=0.0201, G=7.5896 (adv=7.4284, recon=0.001612) grad_G=1.000, grad_D=13.708
+  Iter  2000/10000: D=0.0177, G=9.4827 (adv=9.3996, recon=0.000831) grad_G=1.000, grad_D=14.362
+  Iter  3000/10000: D=0.0198, G=11.2319 (adv=11.0966, recon=0.001353) grad_G=1.000, grad_D=15.198
+  Iter  4000/10000: D=0.0178, G=11.6648 (adv=11.6019, recon=0.000629) grad_G=1.000, grad_D=14.946
+  Iter  5000/10000: D=0.0181, G=12.6936 (adv=12.6044, recon=0.000892) grad_G=1.000, grad_D=15.419
+  Iter  6000/10000: D=0.0217, G=12.7594 (adv=12.7120, recon=0.000474) grad_G=1.000, grad_D=15.093
+  Iter  7000/10000: D=0.0197, G=13.6062 (adv=13.5428, recon=0.000635) grad_G=1.000, grad_D=14.948
+  Iter  8000/10000: D=0.0217, G=13.8632 (adv=13.8157, recon=0.000475) grad_G=1.000, grad_D=13.696
+  Iter  9000/10000: D=0.0261, G=13.7486 (adv=13.7122, recon=0.000365) grad_G=1.000, grad_D=14.224
+  Iter 10000/10000: D=0.0203, G=13.8686 (adv=13.7729, recon=0.000957) grad_G=1.000, grad_D=13.508
+
+[4/4] 生成最终插补结果...
+  最佳重构损失: 0.000219
+  连续变量 'State': 插补了 900 个缺失值
+    范围: [2.3405, 38.9223]
+  连续变量 'PhysicalHealthDays': 插补了 900 个缺失值
+    范围: [0.1084, 17.1330]
+  连续变量 'MentalHealthDays': 插补了 900 个缺失值
+    范围: [0.2269, 16.9542]
+  连续变量 'SleepHours': 插补了 900 个缺失值
+    范围: [2.3377, 16.4768]
+  连续变量 'HeightInMeters': 插补了 900 个缺失值
+    范围: [1.2843, 1.9458]
+  连续变量 'WeightInKilograms': 插补了 900 个缺失值
+    范围: [48.5550, 176.5843]
+  连续变量 'BMI': 插补了 900 个缺失值
+    范围: [16.5297, 57.1055]
+  分类变量 'GeneralHealth': 插补了 900 个缺失值
+    分布: 0.0:8, 1.0:35, 2.0:274, 3.0:272, 4.0:311
+    置信度: mean=0.834, min=0.330, max=1.000
+  分类变量 'LastCheckupTime': 插补了 900 个缺失值
+    分布: 0.0:6, 1.0:1, 2.0:81, 3.0:812
+    置信度: mean=0.848, min=0.422, max=1.000
+  分类变量 'PhysicalActivities': 插补了 900 个缺失值
+    分布: 0.0:149, 1.0:751
+    置信度: mean=0.948, min=0.500, max=1.000
+  分类变量 'RemovedTeeth': 插补了 900 个缺失值
+    分布: 1.0:426, 2.0:60, 3.0:414
+    置信度: mean=0.866, min=0.422, max=1.000
+  分类变量 'HadAngina': 插补了 900 个缺失值
+    分布: 0.0:803, 1.0:97
+    置信度: mean=0.945, min=0.501, max=1.000
+  分类变量 'HadStroke': 插补了 900 个缺失值
+    分布: 0.0:897, 1.0:3
+    置信度: mean=0.954, min=0.500, max=1.000
+  分类变量 'HadAsthma': 插补了 900 个缺失值
+    分布: 0.0:815, 1.0:85
+    置信度: mean=0.970, min=0.506, max=1.000
+  分类变量 'HadSkinCancer': 插补了 900 个缺失值
+    分布: 0.0:814, 1.0:86
+    置信度: mean=0.823, min=0.500, max=1.000
+  分类变量 'HadCOPD': 插补了 900 个缺失值
+    分布: 0.0:861, 1.0:39
+    置信度: mean=0.961, min=0.500, max=1.000
+  分类变量 'HadDepressiveDisorder': 插补了 900 个缺失值
+    分布: 0.0:743, 1.0:157
+    置信度: mean=0.944, min=0.504, max=1.000
+  分类变量 'HadKidneyDisease': 插补了 900 个缺失值
+    分布: 0.0:890, 1.0:10
+    置信度: mean=0.995, min=0.532, max=1.000
+  分类变量 'HadArthritis': 插补了 900 个缺失值
+    分布: 0.0:824, 1.0:76
+    置信度: mean=0.942, min=0.501, max=1.000
+  分类变量 'HadDiabetes': 插补了 900 个缺失值
+    分布: 0.0:202, 1.0:380, 2.0:318
+    置信度: mean=0.880, min=0.368, max=1.000
+  分类变量 'DeafOrHardOfHearing': 插补了 900 个缺失值
+    分布: 0.0:843, 1.0:57
+    置信度: mean=0.986, min=0.504, max=1.000
+  分类变量 'BlindOrVisionDifficulty': 插补了 900 个缺失值
+    分布: 0.0:832, 1.0:68
+    置信度: mean=0.978, min=0.500, max=1.000
+  分类变量 'DifficultyConcentrating': 插补了 900 个缺失值
+    分布: 0.0:600, 1.0:300
+    置信度: mean=0.941, min=0.502, max=1.000
+  分类变量 'DifficultyWalking': 插补了 900 个缺失值
+    分布: 0.0:893, 1.0:7
+    置信度: mean=0.994, min=0.520, max=1.000
+  分类变量 'DifficultyDressingBathing': 插补了 900 个缺失值
+    分布: 0.0:872, 1.0:28
+    置信度: mean=0.960, min=0.500, max=1.000
+  分类变量 'DifficultyErrands': 插补了 900 个缺失值
+    分布: 0.0:899, 1.0:1
+    置信度: mean=0.999, min=0.859, max=1.000
+  分类变量 'SmokerStatus': 插补了 900 个缺失值
+    分布: 0.0:76, 2.0:25, 3.0:799
+    置信度: mean=0.863, min=0.349, max=1.000
+  分类变量 'ECigaretteUsage': 插补了 900 个缺失值
+    分布: 0.0:540, 1.0:344, 2.0:10, 3.0:6
+    置信度: mean=0.837, min=0.457, max=1.000
+  分类变量 'ChestScan': 插补了 900 个缺失值
+    分布: 0.0:528, 1.0:372
+    置信度: mean=0.858, min=0.500, max=1.000
+  分类变量 'RaceEthnicityCategory': 插补了 900 个缺失值
+    分布: 1.0:15, 3.0:19, 4.0:866
+    置信度: mean=0.969, min=0.504, max=1.000
+  分类变量 'AlcoholDrinkers': 插补了 900 个缺失值
+    分布: 0.0:426, 1.0:474
+    置信度: mean=0.919, min=0.501, max=1.000
+  分类变量 'HIVTesting': 插补了 900 个缺失值
+    分布: 0.0:700, 1.0:200
+    置信度: mean=0.818, min=0.500, max=1.000
+  分类变量 'FluVaxLast12': 插补了 900 个缺失值
+    分布: 0.0:338, 1.0:562
+    置信度: mean=0.920, min=0.501, max=1.000
+  分类变量 'PneumoVaxEver': 插补了 900 个缺失值
+    分布: 0.0:697, 1.0:203
+    置信度: mean=0.871, min=0.500, max=1.000
+  分类变量 'TetanusLast10Tdap': 插补了 900 个缺失值
+    分布: 0.0:90, 1.0:538, 2.0:259, 3.0:13
+    置信度: mean=0.893, min=0.407, max=1.000
+  分类变量 'HighRiskLastYear': 插补了 900 个缺失值
+    分布: 0.0:896, 1.0:4
+    置信度: mean=0.998, min=0.626, max=1.000
+  分类变量 'CovidPos': 插补了 900 个缺失值
+    分布: 0.0:46, 1.0:320, 2.0:534
+    置信度: mean=0.812, min=0.352, max=1.000
+======================================================================
+GAIN v5 - 插补完成
+======================================================================
+[ok         ] GAIN/CDC2022             R2=  -0.8191 NRMSE=0.22264   44.7s
+============================================================
+MIWAE v3 - 开始训练
+============================================================
+数据维度: 3000 样本, 89 特征
+连续变量: 8, 分类变量: 31
+观测比例: 0.710
+
+训练参数:
+  K (importance samples): 20
+  latent_dim: 10
+  hidden_dims: [128, 128, 128]
+  batch_size: 64
+  epochs: 500
+  总步数: 23500
+  learning_rate: 0.001
+
+开始训练...
+  Epoch   50/500: neg_MIWAE_bound = 16.8713
+  Epoch  100/500: neg_MIWAE_bound = 16.5561
+  Epoch  150/500: neg_MIWAE_bound = 16.3051
+  Epoch  200/500: neg_MIWAE_bound = 15.9614
+  Epoch  250/500: neg_MIWAE_bound = 15.7155
+  Epoch  300/500: neg_MIWAE_bound = 15.4417
+  Epoch  350/500: neg_MIWAE_bound = 15.1881
+  Epoch  400/500: neg_MIWAE_bound = 14.8265
+  Epoch  450/500: neg_MIWAE_bound = 14.5822
+  Epoch  500/500: neg_MIWAE_bound = 14.4140
+
+开始插补 (L=10000 samples)...
+  连续变量 'State': 插补了 900 个缺失值
+  连续变量 'PhysicalHealthDays': 插补了 900 个缺失值
+  连续变量 'MentalHealthDays': 插补了 900 个缺失值
+  连续变量 'SleepHours': 插补了 900 个缺失值
+  连续变量 'HeightInMeters': 插补了 900 个缺失值
+  连续变量 'WeightInKilograms': 插补了 900 个缺失值
+  连续变量 'BMI': 插补了 900 个缺失值
+  分类变量 'GeneralHealth': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(41), np.float64(1.0): np.int64(129), np.float64(2.0): np.int64(341), np.float64(3.0): np.int64(17), np.float64(4.0): np.int64(372)}
+  分类变量 'LastCheckupTime': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(28), np.float64(1.0): np.int64(23), np.float64(2.0): np.int64(8), np.float64(3.0): np.int64(841)}
+  分类变量 'PhysicalActivities': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(109), np.float64(1.0): np.int64(791)}
+  分类变量 'RemovedTeeth': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(248), np.float64(1.0): np.int64(71), np.float64(2.0): np.int64(31), np.float64(3.0): np.int64(550)}
+  分类变量 'HadAngina': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(881), np.float64(1.0): np.int64(19)}
+  分类变量 'HadStroke': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(891), np.float64(1.0): np.int64(9)}
+  分类变量 'HadAsthma': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(870), np.float64(1.0): np.int64(30)}
+  分类变量 'HadSkinCancer': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(879), np.float64(1.0): np.int64(21)}
+  分类变量 'HadCOPD': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(873), np.float64(1.0): np.int64(27)}
+  分类变量 'HadDepressiveDisorder': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(811), np.float64(1.0): np.int64(89)}
+  分类变量 'HadKidneyDisease': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(881), np.float64(1.0): np.int64(19)}
+  分类变量 'HadArthritis': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(544), np.float64(1.0): np.int64(356)}
+  分类变量 'HadDiabetes': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(792), np.float64(1.0): np.int64(3), np.float64(2.0): np.int64(105)}
+  分类变量 'DeafOrHardOfHearing': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(845), np.float64(1.0): np.int64(55)}
+  分类变量 'BlindOrVisionDifficulty': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(893), np.float64(1.0): np.int64(7)}
+  分类变量 'DifficultyConcentrating': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(865), np.float64(1.0): np.int64(35)}
+  分类变量 'DifficultyWalking': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(772), np.float64(1.0): np.int64(128)}
+  分类变量 'DifficultyDressingBathing': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(874), np.float64(1.0): np.int64(26)}
+  分类变量 'DifficultyErrands': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(843), np.float64(1.0): np.int64(57)}
+  分类变量 'SmokerStatus': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(33), np.float64(1.0): np.int64(5), np.float64(2.0): np.int64(309), np.float64(3.0): np.int64(553)}
+  分类变量 'ECigaretteUsage': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(852), np.float64(1.0): np.int64(40), np.float64(2.0): np.int64(2), np.float64(3.0): np.int64(6)}
+  分类变量 'ChestScan': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(568), np.float64(1.0): np.int64(332)}
+  分类变量 'RaceEthnicityCategory': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(14), np.float64(1.0): np.int64(35), np.float64(3.0): np.int64(9), np.float64(4.0): np.int64(842)}
+  分类变量 'AlcoholDrinkers': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(433), np.float64(1.0): np.int64(467)}
+  分类变量 'HIVTesting': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(774), np.float64(1.0): np.int64(126)}
+  分类变量 'FluVaxLast12': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(478), np.float64(1.0): np.int64(422)}
+  分类变量 'PneumoVaxEver': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(642), np.float64(1.0): np.int64(258)}
+  分类变量 'TetanusLast10Tdap': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(415), np.float64(1.0): np.int64(235), np.float64(2.0): np.int64(243), np.float64(3.0): np.int64(7)}
+  分类变量 'HighRiskLastYear': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(898), np.float64(1.0): np.int64(2)}
+  分类变量 'CovidPos': 插补了 900 个缺失值
+    分布: {np.float64(0.0): np.int64(834), np.float64(1.0): np.int64(3), np.float64(2.0): np.int64(63)}
+============================================================
+MIWAE v3 - 插补完成
+============================================================
+[ok         ] MIWAE/CDC2022            R2=   0.2785 NRMSE=0.15764  338.9s
+[ok         ] MeanMode/CDC2022         R2=  -0.0086 NRMSE=0.17903    0.0s
+[ok         ] KNN/CDC2022              R2=   0.0540 NRMSE=0.17479 7657.9s
+[ok         ] MICE/CDC2022             R2=  -0.2100 NRMSE=0.20306   26.4s
+[ok         ] MissForest/CDC2022       R2=   0.3034 NRMSE=0.15278   26.2s
+[ok         ] HyperImpute/CDC2022      R2=   0.3038 NRMSE=0.15262  718.9s
+
+======================================================================
+7 run(s) completed, 0 crashed, 0 implausible

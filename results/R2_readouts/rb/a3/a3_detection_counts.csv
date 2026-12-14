@@ -1,0 +1,12 @@
+# code_SNI_commit=81429bcd3295e4c791954608c42f4b7265626c47 script=experiments/r2/rb_a3_leakage.py generated=2026-12-04T09:21:18+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+batch,kind,condition,detected,n
+original,inj,exact,6,6
+original,inj,noisy95,6,6
+original,inj,noisy80,6,6
+original,inj,noisy60,6,6
+original,inj,consequence,6,6
+original,inj,decoy,4,6
+original,inj,interaction,2,3
+confirmatory,inj,interaction,3,6
+original,null,all rebuildable,2,39
+confirmatory,null,all rebuildable,0,6

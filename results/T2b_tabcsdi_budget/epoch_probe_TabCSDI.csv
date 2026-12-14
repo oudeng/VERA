@@ -1,0 +1,17 @@
+method,dataset,seed,epochs_cap,epochs_run,cap_was_binding,early_stop_disabled,cont_R2
+TabCSDI,NHANES,1,200,136,False,False,-1.7628
+TabCSDI,NHANES,1,200,201,True,True,-0.7633
+TabCSDI,NHANES,2,200,125,False,False,-9.9757
+TabCSDI,NHANES,2,200,201,True,True,-0.1379
+TabCSDI,NHANES,1,800,52,False,False,-12.9438
+TabCSDI,NHANES,1,800,801,True,True,0.3704
+TabCSDI,NHANES,2,800,84,False,False,-4.7099
+TabCSDI,NHANES,2,800,801,True,True,0.3449
+TabCSDI,Concrete,1,200,68,False,False,-0.0727
+TabCSDI,Concrete,1,200,201,True,True,0.3792
+TabCSDI,Concrete,2,200,66,False,False,-1.0893
+TabCSDI,Concrete,2,200,201,True,True,0.3686
+TabCSDI,Concrete,1,800,68,False,False,-0.1843
+TabCSDI,Concrete,1,800,801,True,True,0.4356
+TabCSDI,Concrete,2,800,66,False,False,-0.8757
+TabCSDI,Concrete,2,800,801,True,True,0.4714

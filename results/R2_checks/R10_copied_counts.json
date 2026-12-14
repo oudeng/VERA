@@ -1,0 +1,208 @@
+{
+ "_doc": "Readout R10: Stays and patients of the MIMIC downstream panel (copy of P9-G1 F13). Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R10",
+ "title": "Stays and patients of the MIMIC downstream panel (copy of P9-G1 F13)",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "stays": {
+   "value": 2849,
+   "source": [
+    "../reports/P9_G1/F13_patients_stays.md"
+   ],
+   "key": "row of distinct stay_id"
+  },
+  "patients": {
+   "value": 2800,
+   "source": [
+    "../reports/P9_G1/F13_patients_stays.md"
+   ],
+   "key": "row of distinct subject_id"
+  },
+  "test_stays": {
+   "value": 570,
+   "source": [
+    "../reports/P9_G1/F13_patients_stays.md"
+   ],
+   "key": "test rows per split"
+  },
+  "overlap_range": {
+   "value": [
+    12,
+    18
+   ],
+   "source": [
+    "../reports/P9_G1/F13_patients_stays.md"
+   ],
+   "key": "min and max over the five splits of test stays whose patient also has a training stay"
+  },
+  "overlap_share_range": {
+   "value": [
+    "2.1",
+    "3.2"
+   ],
+   "source": [
+    "../reports/P9_G1/F13_patients_stays.md"
+   ],
+   "key": "the same over the test size",
+   "printed": [
+    "2.1",
+    "3.2"
+   ],
+   "rounding": "half-up, one decimal, from the counts (a range, ruling H1-16)"
+  }
+ },
+ "assertions": [
+  {
+   "id": "seeds",
+   "statement": "five splits, seeds 1, 2, 3, 5, 8",
+   "holds": true,
+   "detail": [
+    1,
+    2,
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "rows",
+   "statement": "every split has train + test = all stays, and the same test size",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "same_count",
+   "statement": "patients with stays on both sides = test stays of such patients, in every split",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "shares",
+   "statement": "the printed shares equal the counts over the test size (four decimals)",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "stays",
+   "statement": "stays: the approved text prints 2849",
+   "holds": true,
+   "detail": {
+    "got": 2849,
+    "approved": 2849
+   }
+  },
+  {
+   "id": "patients",
+   "statement": "patients: the approved text prints 2800",
+   "holds": true,
+   "detail": {
+    "got": 2800,
+    "approved": 2800
+   }
+  },
+  {
+   "id": "splits",
+   "statement": "splits: the approved text prints 5",
+   "holds": true,
+   "detail": {
+    "got": 5,
+    "approved": 5
+   }
+  },
+  {
+   "id": "range",
+   "statement": "test stays of patients with a training stay: the approved text prints [12, 18]",
+   "holds": true,
+   "detail": {
+    "got": [
+     12,
+     18
+    ],
+    "approved": [
+     12,
+     18
+    ]
+   }
+  },
+  {
+   "id": "test",
+   "statement": "test stays: the approved text prints 570",
+   "holds": true,
+   "detail": {
+    "got": 570,
+    "approved": 570
+   }
+  },
+  {
+   "id": "share",
+   "statement": "the same as a share of the test stays (percent): the approved text prints ['2.1', '3.2']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "2.1",
+     "3.2"
+    ],
+    "approved": [
+     "2.1",
+     "3.2"
+    ]
+   }
+  }
+ ],
+ "anchors": [],
+ "notes": [
+  "Not recomputed: the counts need the extraction output, a row-level table. ../reports/P9_G1/F13_patients_stays.md (sha256 fbe0aaacf2d29dc8bef55a8e07808f4b02e145ba64b36e980f86164bc98abc09) is copied byte for byte; it was written from the output of ../reports/P9_G1/tools/f13_patient_overlap.py. The numbers below are taken from its tables by program."
+ ],
+ "tables": {
+  "splits": [
+   {
+    "seed": 1,
+    "train": 2279,
+    "test": 570,
+    "patients_both": 18,
+    "test_rows_overlap": 18,
+    "share": "0.0316"
+   },
+   {
+    "seed": 2,
+    "train": 2279,
+    "test": 570,
+    "patients_both": 12,
+    "test_rows_overlap": 12,
+    "share": "0.0211"
+   },
+   {
+    "seed": 3,
+    "train": 2279,
+    "test": 570,
+    "patients_both": 17,
+    "test_rows_overlap": 17,
+    "share": "0.0298"
+   },
+   {
+    "seed": 5,
+    "train": 2279,
+    "test": 570,
+    "patients_both": 16,
+    "test_rows_overlap": 16,
+    "share": "0.0281"
+   },
+   {
+    "seed": 8,
+    "train": 2279,
+    "test": 570,
+    "patients_both": 17,
+    "test_rows_overlap": 17,
+    "share": "0.0298"
+   }
+  ]
+ },
+ "inputs": {
+  "../reports/P9_G1/F13_patients_stays.md": "fbe0aaacf2d29dc8bef55a8e07808f4b02e145ba64b36e980f86164bc98abc09",
+  "../reports/P9_G1/tools/f13_patient_overlap.py": "6e68a43221b019fb6edf2b3948b053d4645c368d192477bab9c7860c1ed39e9b"
+ },
+ "aggregates": {}
+}

@@ -1,0 +1,119 @@
+{
+ "_doc": "Readout R6: Runs whose records store the number of outer rounds of SNI. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R6",
+ "title": "Runs whose records store the number of outer rounds of SNI",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "runs_with_rounds": {
+   "value": [
+    20,
+    24
+   ],
+   "source": [
+    "results/T1.3_equivalence/**/*.json",
+    "results/T2.0_gate/**/*.json"
+   ],
+   "key": "records carrying convergence_iterations (sni/metrics.py augment_summary_with_imputer_stats)"
+  }
+ },
+ "assertions": [
+  {
+   "id": "grid",
+   "statement": "no grid record stores the number of rounds",
+   "holds": true,
+   "detail": []
+  },
+  {
+   "id": "n_runs",
+   "statement": "runs of the two check experiments that store the number of rounds: the approved text prints 44",
+   "holds": true,
+   "detail": {
+    "got": 44,
+    "approved": 44
+   }
+  },
+  {
+   "id": "split",
+   "statement": "per experiment (T1.3, T2.0): the approved text prints [20, 24]",
+   "holds": true,
+   "detail": {
+    "got": [
+     20,
+     24
+    ],
+    "approved": [
+     20,
+     24
+    ]
+   }
+  },
+  {
+   "id": "all_three",
+   "statement": "values of convergence_iterations: the approved text prints {'3': 44}",
+   "holds": true,
+   "detail": {
+    "got": {
+     "3": 44
+    },
+    "approved": {
+     "3": 44
+    }
+   }
+  },
+  {
+   "id": "warnings",
+   "statement": "each of them carries the did_not_converge warning (all three rounds ran)",
+   "holds": true,
+   "detail": null
+  }
+ ],
+ "anchors": [],
+ "notes": [
+  "Scope: every JSON file under results/T1.3_equivalence and results/T2.0_gate (the walk of P9-H0 Q5, reports/P9_H0/tools/q5_rounds_scan.py), and the 2,565 grid metrics_summary.json. P9-H0 Q5 scanned every JSON file of code_SNI/results and found the key only in these two experiments."
+ ],
+ "tables": {
+  "per_experiment": {
+   "T1.3_equivalence": {
+    "json_files": 40,
+    "files_with_convergence_iterations": 20,
+    "values": {
+     "3": 20
+    },
+    "did_not_converge_warnings": 20,
+    "other_keys": [],
+    "unparsed": []
+   },
+   "T2.0_gate": {
+    "json_files": 45,
+    "files_with_convergence_iterations": 24,
+    "values": {
+     "3": 24
+    },
+    "did_not_converge_warnings": 24,
+    "other_keys": [],
+    "unparsed": []
+   }
+  }
+ },
+ "inputs": {},
+ "aggregates": {
+  "results/T1.3_equivalence JSON records": {
+   "files": 40,
+   "sha256": "2442dfaa5c068021ef56c56882d86e148331b95f9bf987127ae9b64b79c1ff9e",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  },
+  "results/T2.0_gate JSON records": {
+   "files": 45,
+   "sha256": "0f98ba7f6784ea87ae6d0f1ef10a0ee418bb2d80d51c0847241f235aef883d8c",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  },
+  "grid metrics_summary.json": {
+   "files": 2565,
+   "sha256": "9f7d4073334716b849aea3f7886a50f3fe223159f5fd015a349deff83a3071e0",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_GAIN_legacy_s8",
+  "dataset": "MIMIC",
+  "method": "GAIN",
+  "mode": "legacy",
+  "seed": 8,
+  "status": "ok",
+  "runtime_sec": 115.03949522972107,
+  "use_gpu": false,
+  "cont_NRMSE": 0.245694400901333,
+  "cont_RMSE": 18.624001839643494,
+  "cont_MAE": 14.610482736642313,
+  "cont_MB": -4.192766467461482,
+  "cont_R2": -4.580013634230421,
+  "cont_Spearman": 0.2805084068785319,
+  "cat_Accuracy": 0.27578727772442796,
+  "cat_Macro-F1": 0.14201887898539525,
+  "cat_Cohen_kappa": 0.02474004362474358,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

@@ -1,0 +1,21 @@
+{
+  "cont_NRMSE": 0.2585413693757521,
+  "cont_RMSE": 71.14661317717727,
+  "cont_MAE": 54.239851868525015,
+  "cont_MB": -2.450284307462175,
+  "cont_R2": -0.2881172211302983,
+  "cont_Spearman": 0.3190756450421316,
+  "n_cont_features": 7,
+  "n_cat_features": 0,
+  "n_features_total": 7,
+  "method": "GAIN",
+  "dataset": "Concrete",
+  "mechanism": "MAR",
+  "rate": 0.5,
+  "seed": 2,
+  "use_gpu": false,
+  "runtime_sec": 91.35016560554504,
+  "mask_md5": "fa529e439a69ca48",
+  "training_protocol": "unaffected",
+  "early_stopping_disabled": false
+}

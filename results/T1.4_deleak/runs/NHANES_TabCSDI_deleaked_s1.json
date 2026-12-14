@@ -1,0 +1,23 @@
+{
+  "tag": "NHANES_TabCSDI_deleaked_s1",
+  "dataset": "NHANES",
+  "method": "TabCSDI",
+  "mode": "deleaked",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 1098.601582288742,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.14326548184559035,
+  "cont_RMSE": 61.144431776603085,
+  "cont_MAE": 15.98782012414018,
+  "cont_MB": 4.497064626425692,
+  "cont_R2": -3.88004137649222,
+  "cont_Spearman": 0.6636707021803514,
+  "cat_Accuracy": 0.5768802855397279,
+  "cat_Macro-F1": 0.570224964645761,
+  "cat_Cohen_kappa": 0.31956081239412715,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

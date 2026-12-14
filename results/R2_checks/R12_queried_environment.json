@@ -1,0 +1,310 @@
+{
+ "_doc": "Readout R12: The two entries of the environment table queried after the runs: the HyperImpute version and the operating system. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R12",
+ "title": "The two entries of the environment table queried after the runs: the HyperImpute version and the operating system",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "c8e5d629d90ec04f95f18c2613f6b086d709c3c4"
+ },
+ "facts": {
+  "operating_system": {
+   "value": "Ubuntu 24.04.4 LTS",
+   "source": [
+    "/etc/os-release"
+   ],
+   "key": "the entry PRETTY_NAME",
+   "note": "queried after the runs, on the machine that holds the archived results; not a run-time record"
+  },
+  "hyperimpute_version": {
+   "value": "0.1.17",
+   "source": [
+    "importlib.metadata.version('hyperimpute'), run by the interpreter of the conda environment sni"
+   ],
+   "key": "the version in the metadata of the installed distribution (the package defines no __version__, which is why the run records store 'unknown')",
+   "note": "queried after the runs, on the machine that holds the archived results; not a run-time record"
+  },
+  "platform_now": {
+   "value": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+   "source": [
+    "platform.platform() in the child process"
+   ],
+   "key": "the platform string of this machine now (ruling H1-52)",
+   "note": "kernel release 6.8.0-147-generic now, 6.8.0-137-generic in the records"
+  },
+  "query_date": {
+   "value": "2026-12-10",
+   "source": [
+    "the clock of this machine when this readout ran"
+   ],
+   "key": "local date (JST)"
+  }
+ },
+ "assertions": [
+  {
+   "id": "sni_environment",
+   "statement": "the interpreter that runs this readout is that of the conda environment named sni",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "os_not_empty",
+   "statement": "the operating-system entry is not empty",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "hyperimpute_not_empty",
+   "statement": "the HyperImpute version is not empty",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "snapshot_tracked",
+   "statement": "docs/pause_snapshot_20260731/pip_freeze.txt is tracked and unchanged from HEAD",
+   "holds": true,
+   "detail": {
+    "tracked": true,
+    "unchanged": true
+   }
+  },
+  {
+   "id": "hyperimpute_snapshot",
+   "statement": "the installed HyperImpute version equals the pinned line of docs/pause_snapshot_20260731/pip_freeze.txt (ruling H1-50 point 3)",
+   "holds": true,
+   "detail": {
+    "installed": "0.1.17",
+    "snapshot": "0.1.17",
+    "line": 47
+   }
+  },
+  {
+   "id": "n",
+   "statement": "2,565 run records",
+   "holds": true,
+   "detail": 2565
+  },
+  {
+   "id": "one_value: environment.python",
+   "statement": "environment.python has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "3.10.19": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.platform",
+   "statement": "environment.platform has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "Linux-6.8.0-137-generic-x86_64-with-glibc2.39": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.numpy",
+   "statement": "environment.libraries.numpy has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "2.2.5": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.pandas",
+   "statement": "environment.libraries.pandas has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "2.3.3": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.scipy",
+   "statement": "environment.libraries.scipy has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "1.15.3": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.sklearn",
+   "statement": "environment.libraries.sklearn has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "1.7.2": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.torch",
+   "statement": "environment.libraries.torch has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "2.9.1+cu128": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.statsmodels",
+   "statement": "environment.libraries.statsmodels has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "0.14.6": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.xgboost",
+   "statement": "environment.libraries.xgboost has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "3.1.3": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.shap",
+   "statement": "environment.libraries.shap has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "0.48.0": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.matplotlib",
+   "statement": "environment.libraries.matplotlib has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "3.10.7": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.device.cuda_version",
+   "statement": "environment.device.cuda_version has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "12.8": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.device.torch_version",
+   "statement": "environment.device.torch_version has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "2.9.1+cu128": 2565
+   }
+  },
+  {
+   "id": "one_value: environment.libraries.hyperimpute",
+   "statement": "environment.libraries.hyperimpute has one value in all 2,565 records",
+   "holds": true,
+   "detail": {
+    "unknown": 2565
+   }
+  },
+  {
+   "id": "live_fields",
+   "statement": "the child process gives the 14 fields",
+   "holds": true,
+   "detail": [
+    "environment.device.cuda_version",
+    "environment.device.torch_version",
+    "environment.libraries.hyperimpute",
+    "environment.libraries.matplotlib",
+    "environment.libraries.numpy",
+    "environment.libraries.pandas",
+    "environment.libraries.scipy",
+    "environment.libraries.shap",
+    "environment.libraries.sklearn",
+    "environment.libraries.statsmodels",
+    "environment.libraries.torch",
+    "environment.libraries.xgboost",
+    "environment.platform",
+    "environment.python"
+   ]
+  },
+  {
+   "id": "installed_equal_records",
+   "statement": "the installed versions equal the one value of the 2,565 records in the 13 fields other than the platform string (as R7 reads the records; rulings H1-50 point 3, H1-52)",
+   "holds": true,
+   "detail": {
+    "environment.python": {
+     "records": "3.10.19",
+     "installed": "3.10.19"
+    },
+    "environment.libraries.numpy": {
+     "records": "2.2.5",
+     "installed": "2.2.5"
+    },
+    "environment.libraries.pandas": {
+     "records": "2.3.3",
+     "installed": "2.3.3"
+    },
+    "environment.libraries.scipy": {
+     "records": "1.15.3",
+     "installed": "1.15.3"
+    },
+    "environment.libraries.sklearn": {
+     "records": "1.7.2",
+     "installed": "1.7.2"
+    },
+    "environment.libraries.torch": {
+     "records": "2.9.1+cu128",
+     "installed": "2.9.1+cu128"
+    },
+    "environment.libraries.statsmodels": {
+     "records": "0.14.6",
+     "installed": "0.14.6"
+    },
+    "environment.libraries.xgboost": {
+     "records": "3.1.3",
+     "installed": "3.1.3"
+    },
+    "environment.libraries.shap": {
+     "records": "0.48.0",
+     "installed": "0.48.0"
+    },
+    "environment.libraries.matplotlib": {
+     "records": "3.10.7",
+     "installed": "3.10.7"
+    },
+    "environment.device.cuda_version": {
+     "records": "12.8",
+     "installed": "12.8"
+    },
+    "environment.device.torch_version": {
+     "records": "2.9.1+cu128",
+     "installed": "2.9.1+cu128"
+    },
+    "environment.libraries.hyperimpute": {
+     "records": "unknown",
+     "installed": "unknown"
+    }
+   }
+  },
+  {
+   "id": "platform_kernel_only",
+   "statement": "the platform string of this machine is that of the records except, at most, the kernel release (ruling H1-52)",
+   "holds": true,
+   "detail": {
+    "records": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+    "now": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39"
+   }
+  },
+  {
+   "id": "nothing_personal",
+   "statement": "no host name, user name or home-folder path in what this readout records",
+   "holds": true,
+   "detail": null
+  }
+ ],
+ "anchors": [],
+ "notes": [],
+ "tables": {},
+ "inputs": {
+  "/etc/os-release": "01af466feb100306498c86aa6bad1815e33036019aa34d4362c20f374ea5c829",
+  "child process: the environment fields as common/runconfig.py gives them now": "7a11a0613bf00fb20d08b204f4cc5b7fceb1d2554ab3b1583f49b84432e52036",
+  "common/runconfig.py": "e5e69ac75f148efe39c1baa079eaf3f944a0cdbeb2d0de4a4e2ed5fe9efabd19",
+  "docs/pause_snapshot_20260731/pip_freeze.txt": "de3839cafa03e5d378140da8bbb1f4700a565ccdd8b8b312c37a9ba7ec3d2a61"
+ },
+ "aggregates": {
+  "grid run_config.json": {
+   "files": 2565,
+   "sha256": "9c7d9c757bfb49227ac4ee05e2ec84129cd8281c3d0bf34e25c6f2f79f40f392",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

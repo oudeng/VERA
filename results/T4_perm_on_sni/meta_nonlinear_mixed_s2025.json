@@ -1,0 +1,7 @@
+{
+  "tag": "nonlinear_mixed_s2025",
+  "wall_train_sec": 3667.4,
+  "audit_sec": 51.1,
+  "D_max_abs_diff": 0.02520550810044697,
+  "n_targets": 11
+}

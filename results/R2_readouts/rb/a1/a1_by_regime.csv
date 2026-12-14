@@ -1,0 +1,5 @@
+# code_SNI_commit=81429bcd3295e4c791954608c42f4b7265626c47 script=experiments/r2/rb_a1_recovery.py generated=2026-12-04T09:19:40+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+regime,method,n_seeds,auroc,auroc_printed,auprc,auprc_printed,prec_at_k,prec_at_k_printed,shd,shd_printed
+linear_gaussian,MICE-coef,5,0.9261188519996374,0.926,0.7058118620485707,0.706,0.6202786377708979,0.620,12.4,12.4
+nonlinear_mixed,MICE-coef,5,0.866157483841952,0.866,0.6027956478288097,0.603,0.5313106295149639,0.531,15.6,15.6
+interaction_xor,MICE-coef,5,0.8842592592592592,0.884,0.737379057084682,0.737,0.6333333333333333,0.633,8.8,8.8

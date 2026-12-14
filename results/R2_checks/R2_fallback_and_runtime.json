@@ -1,0 +1,555 @@
+{
+ "_doc": "Readout R2: Fallback runs of HyperImpute and run times over 600 s in the benchmark grid. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R2",
+ "title": "Fallback runs of HyperImpute and run times over 600 s in the benchmark grid",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "hyperimpute_compared": {
+   "value": 285,
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "HyperImpute runs compared with MeanMode"
+  },
+  "fallback_runs": {
+   "value": [
+    "CDC2022_MCAR_30per_HyperImpute_s3",
+    "CDC2022_MCAR_30per_HyperImpute_s5"
+   ],
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "runs whose every cont_*/cat_* metric equals the MeanMode run of the same name and mask (tolerance 1e-12, two NaNs equal)"
+  },
+  "compared": {
+   "value": 2280,
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "grid runs of the eight methods other than MeanMode, each compared with the MeanMode run of the same name and mask (P9-H0b B1)"
+  },
+  "equal_other_than_the_two": {
+   "value": 0,
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "of those, runs of a method other than HyperImpute that equal MeanMode"
+  },
+  "warning_lines": {
+   "value": {
+    "timed_out": 1,
+    "failed": 1
+   },
+   "source": [
+    "results/P2_main_grid/logs/*.log"
+   ],
+   "key": "occurrences of 'HyperImpute timed out after' and of 'HyperImpute failed:'"
+  },
+  "n_over_600_further": {
+   "value": 15,
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "HyperImpute runs with runtime_sec > 600, the two fallback runs excluded"
+  },
+  "longest_further": {
+   "value": 1691.7608227729797,
+   "source": [
+    "results/P2_main_grid/*/metrics_summary.json"
+   ],
+   "key": "max runtime_sec of those runs (NHANES_MAR_10per_HyperImpute_s8)",
+   "printed": "1692",
+   "rounding": "raised to the whole second (ruling H1-13 point 3, H1-14)"
+  }
+ },
+ "assertions": [
+  {
+   "id": "n_records",
+   "statement": "2,565 metrics_summary.json and the same 2,565 run_config.json",
+   "holds": true,
+   "detail": [
+    2565,
+    2565
+   ]
+  },
+  {
+   "id": "per_method",
+   "statement": "nine methods with 285 runs each",
+   "holds": true,
+   "detail": {
+    "GAIN": 285,
+    "HyperImpute": 285,
+    "KNN": 285,
+    "MICE": 285,
+    "MIWAE": 285,
+    "MeanMode": 285,
+    "MissForest": 285,
+    "SNI": 285,
+    "TabCSDI": 285
+   }
+  },
+  {
+   "id": "partners",
+   "statement": "every run has a MeanMode partner on the same mask (mask_md5)",
+   "holds": true,
+   "detail": {
+    "no_partner": [],
+    "mask_differs": []
+   }
+  },
+  {
+   "id": "n_hyperimpute",
+   "statement": "HyperImpute runs in the grid: the approved text prints 285",
+   "holds": true,
+   "detail": {
+    "got": 285,
+    "approved": 285
+   }
+  },
+  {
+   "id": "two_fallbacks",
+   "statement": "HyperImpute runs equal to the mean/mode baseline: the approved text prints ['CDC2022_MCAR_30per_HyperImpute_s3', 'CDC2022_MCAR_30per_HyperImpute_s5']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "CDC2022_MCAR_30per_HyperImpute_s3",
+     "CDC2022_MCAR_30per_HyperImpute_s5"
+    ],
+    "approved": [
+     "CDC2022_MCAR_30per_HyperImpute_s3",
+     "CDC2022_MCAR_30per_HyperImpute_s5"
+    ]
+   }
+  },
+  {
+   "id": "n_compared",
+   "statement": "grid runs compared with the mean/mode baseline: the approved text prints 2280",
+   "holds": true,
+   "detail": {
+    "got": 2280,
+    "approved": 2280
+   }
+  },
+  {
+   "id": "no_other_method",
+   "statement": "runs of the other methods equal to the mean/mode baseline: the approved text prints 0",
+   "holds": true,
+   "detail": {
+    "got": 0,
+    "approved": 0
+   }
+  },
+  {
+   "id": "cell_3",
+   "statement": "CDC2022_MCAR_30per_HyperImpute_s3: CDC2022, MCAR, rate 0.3, seed 3",
+   "holds": true,
+   "detail": [
+    "CDC2022",
+    "MCAR",
+    0.3,
+    3
+   ]
+  },
+  {
+   "id": "cell_5",
+   "statement": "CDC2022_MCAR_30per_HyperImpute_s5: CDC2022, MCAR, rate 0.3, seed 5",
+   "holds": true,
+   "detail": [
+    "CDC2022",
+    "MCAR",
+    0.3,
+    5
+   ]
+  },
+  {
+   "id": "warned_runs",
+   "statement": "the only log blocks with a HyperImpute timeout or failure warning are those of the two runs",
+   "holds": true,
+   "detail": [
+    "CDC2022_MCAR_30per_HyperImpute_s3",
+    "CDC2022_MCAR_30per_HyperImpute_s5"
+   ]
+  },
+  {
+   "id": "seed3_limit",
+   "statement": "seed 3 reached the limit: its block has the timeout warning and the partial fill",
+   "holds": true,
+   "detail": [
+    {
+     "log": "results/P2_main_grid/logs/cpu_shard_0.log:1671-1673",
+     "timed_out": true,
+     "failed": false,
+     "num_class": false,
+     "partial_fill": true,
+     "full_fill": false
+    }
+   ]
+  },
+  {
+   "id": "seed5_error",
+   "statement": "seed 5 failed inside the library: its block has the failure warning (num_class) and the mean/mode fill",
+   "holds": true,
+   "detail": [
+    {
+     "log": "results/P2_main_grid/logs/cpu_shard_1.log:1671-1674",
+     "timed_out": false,
+     "failed": true,
+     "num_class": true,
+     "partial_fill": false,
+     "full_fill": true
+    }
+   ]
+  },
+  {
+   "id": "not_marked",
+   "statement": "the records of the two runs have the same keys as seed 1 of the same cell, and mention a fallback nowhere seed 1 does not",
+   "holds": true,
+   "detail": [
+    {
+     "run": "CDC2022_MCAR_30per_HyperImpute_s3",
+     "record": "metrics_summary.json",
+     "same_keys_as_seed_1": true,
+     "keys_or_text_with_fallback": [],
+     "the_same_in_seed_1": []
+    },
+    {
+     "run": "CDC2022_MCAR_30per_HyperImpute_s3",
+     "record": "run_config.json",
+     "same_keys_as_seed_1": true,
+     "keys_or_text_with_fallback": [],
+     "the_same_in_seed_1": []
+    },
+    {
+     "run": "CDC2022_MCAR_30per_HyperImpute_s5",
+     "record": "metrics_summary.json",
+     "same_keys_as_seed_1": true,
+     "keys_or_text_with_fallback": [],
+     "the_same_in_seed_1": []
+    },
+    {
+     "run": "CDC2022_MCAR_30per_HyperImpute_s5",
+     "record": "run_config.json",
+     "same_keys_as_seed_1": true,
+     "keys_or_text_with_fallback": [],
+     "the_same_in_seed_1": []
+    }
+   ]
+  },
+  {
+   "id": "limit_run_in_list",
+   "statement": "the seed-3 fallback run is among the runs over 600 s",
+   "holds": true,
+   "detail": [
+    "NHANES_MAR_10per_HyperImpute_s8",
+    "NHANES_MAR_10per_HyperImpute_s5",
+    "NHANES_MAR_50per_HyperImpute_s3",
+    "NHANES_MNAR_50per_HyperImpute_s3",
+    "NHANES_MNAR_10per_HyperImpute_s3",
+    "CDC2022_MCAR_30per_HyperImpute_s2",
+    "NHANES_MCAR_10per_HyperImpute_s5",
+    "NHANES_MAR_50per_HyperImpute_s8",
+    "CDC2022_MAR_30per_HyperImpute_s2",
+    "NHANES_MCAR_10per_HyperImpute_s3",
+    "NHANES_MAR_10per_HyperImpute_s3",
+    "NHANES_MCAR_30per_HyperImpute_s2",
+    "NHANES_MCAR_30per_HyperImpute_s5",
+    "NHANES_MCAR_10per_HyperImpute_s8",
+    "NHANES_MCAR_30per_HyperImpute_s1",
+    "CDC2022_MCAR_30per_HyperImpute_s3"
+   ]
+  },
+  {
+   "id": "n_further",
+   "statement": "further HyperImpute runs longer than 600 s that completed: the approved text prints 15",
+   "holds": true,
+   "detail": {
+    "got": 15,
+    "approved": 15
+   }
+  },
+  {
+   "id": "longest",
+   "statement": "the longest of them, in whole seconds: the approved text prints 1692",
+   "holds": true,
+   "detail": {
+    "got": "1692",
+    "approved": "1692"
+   }
+  }
+ ],
+ "anchors": [],
+ "notes": [
+  "runtime_sec is the imputation call alone (run_grid.py); the seconds of the [OK] log lines, listed for information, include loading and scoring."
+ ],
+ "tables": {
+  "per_method": {
+   "GAIN": {
+    "compared": 285,
+    "equal": 0
+   },
+   "HyperImpute": {
+    "compared": 285,
+    "equal": 2
+   },
+   "KNN": {
+    "compared": 285,
+    "equal": 0
+   },
+   "MICE": {
+    "compared": 285,
+    "equal": 0
+   },
+   "MIWAE": {
+    "compared": 285,
+    "equal": 0
+   },
+   "MissForest": {
+    "compared": 285,
+    "equal": 0
+   },
+   "SNI": {
+    "compared": 285,
+    "equal": 0
+   },
+   "TabCSDI": {
+    "compared": 285,
+    "equal": 0
+   }
+  },
+  "fallback_warnings_in_logs": {
+   "CDC2022_MCAR_30per_HyperImpute_s3": [
+    {
+     "log": "results/P2_main_grid/logs/cpu_shard_0.log:1671-1673",
+     "timed_out": true,
+     "failed": false,
+     "num_class": false,
+     "partial_fill": true,
+     "full_fill": false
+    }
+   ],
+   "CDC2022_MCAR_30per_HyperImpute_s5": [
+    {
+     "log": "results/P2_main_grid/logs/cpu_shard_1.log:1671-1674",
+     "timed_out": false,
+     "failed": true,
+     "num_class": true,
+     "partial_fill": false,
+     "full_fill": true
+    }
+   ]
+  },
+  "records_of_the_two_runs": [
+   {
+    "run": "CDC2022_MCAR_30per_HyperImpute_s3",
+    "record": "metrics_summary.json",
+    "same_keys_as_seed_1": true,
+    "keys_or_text_with_fallback": [],
+    "the_same_in_seed_1": []
+   },
+   {
+    "run": "CDC2022_MCAR_30per_HyperImpute_s3",
+    "record": "run_config.json",
+    "same_keys_as_seed_1": true,
+    "keys_or_text_with_fallback": [],
+    "the_same_in_seed_1": []
+   },
+   {
+    "run": "CDC2022_MCAR_30per_HyperImpute_s5",
+    "record": "metrics_summary.json",
+    "same_keys_as_seed_1": true,
+    "keys_or_text_with_fallback": [],
+    "the_same_in_seed_1": []
+   },
+   {
+    "run": "CDC2022_MCAR_30per_HyperImpute_s5",
+    "record": "run_config.json",
+    "same_keys_as_seed_1": true,
+    "keys_or_text_with_fallback": [],
+    "the_same_in_seed_1": []
+   }
+  ],
+  "hyperimpute_over_600_s": [
+   {
+    "run": "NHANES_MAR_10per_HyperImpute_s8",
+    "runtime_sec": 1691.7608227729797,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_10.log:1419",
+      "seconds": 1691.8
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MAR_10per_HyperImpute_s5",
+    "runtime_sec": 1011.2854192256927,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_9.log:1419",
+      "seconds": 1011.3
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MAR_50per_HyperImpute_s3",
+    "runtime_sec": 996.427648305893,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_6.log:1224",
+      "seconds": 996.4
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MNAR_50per_HyperImpute_s3",
+    "runtime_sec": 940.1513657569885,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_9.log:1421",
+      "seconds": 940.2
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MNAR_10per_HyperImpute_s3",
+    "runtime_sec": 932.7238698005676,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_11.log:1420",
+      "seconds": 932.7
+     }
+    ]
+   },
+   {
+    "run": "CDC2022_MCAR_30per_HyperImpute_s2",
+    "runtime_sec": 890.4331867694855,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_11.log:1670",
+      "seconds": 890.4
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MCAR_10per_HyperImpute_s5",
+    "runtime_sec": 867.4314873218536,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_6.log:1222",
+      "seconds": 867.4
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MAR_50per_HyperImpute_s8",
+    "runtime_sec": 763.5233287811279,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_8.log:1224",
+      "seconds": 763.5
+     }
+    ]
+   },
+   {
+    "run": "CDC2022_MAR_30per_HyperImpute_s2",
+    "runtime_sec": 760.4612197875977,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_4.log:1535",
+      "seconds": 760.5
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MCAR_10per_HyperImpute_s3",
+    "runtime_sec": 740.2856273651123,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_5.log:1282",
+      "seconds": 740.3
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MAR_10per_HyperImpute_s3",
+    "runtime_sec": 712.7059559822083,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_8.log:1223",
+      "seconds": 712.7
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MCAR_30per_HyperImpute_s2",
+    "runtime_sec": 712.0034625530243,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_9.log:1418",
+      "seconds": 712.0
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MCAR_30per_HyperImpute_s5",
+    "runtime_sec": 669.5099091529846,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_11.log:1418",
+      "seconds": 669.5
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MCAR_10per_HyperImpute_s8",
+    "runtime_sec": 612.526504278183,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_7.log:1222",
+      "seconds": 612.5
+     }
+    ]
+   },
+   {
+    "run": "NHANES_MCAR_30per_HyperImpute_s1",
+    "runtime_sec": 601.1690771579742,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_8.log:1222",
+      "seconds": 601.2
+     }
+    ]
+   },
+   {
+    "run": "CDC2022_MCAR_30per_HyperImpute_s3",
+    "runtime_sec": 601.1437473297119,
+    "logged": [
+     {
+      "log": "results/P2_main_grid/logs/cpu_shard_0.log:1673",
+      "seconds": 601.1
+     }
+    ]
+   }
+  ]
+ },
+ "inputs": {},
+ "aggregates": {
+  "grid metrics_summary.json": {
+   "files": 2565,
+   "sha256": "9f7d4073334716b849aea3f7886a50f3fe223159f5fd015a349deff83a3071e0",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  },
+  "grid run_config.json": {
+   "files": 2565,
+   "sha256": "9c7d9c757bfb49227ac4ee05e2ec84129cd8281c3d0bf34e25c6f2f79f40f392",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  },
+  "grid shard logs": {
+   "files": 13,
+   "sha256": "7eb00a124dd9878a4c399442de198e4a9cd809dc76adc83c50374e82edba20e3",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

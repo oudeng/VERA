@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_KNN_legacy_s2",
+  "dataset": "MIMIC",
+  "method": "KNN",
+  "mode": "legacy",
+  "seed": 2,
+  "status": "ok",
+  "runtime_sec": 931.4447994232178,
+  "use_gpu": false,
+  "cont_NRMSE": 0.0847081369510244,
+  "cont_RMSE": 5.790781165327221,
+  "cont_MAE": 3.5172796468940906,
+  "cont_MB": -0.017502882679344287,
+  "cont_R2": 0.5372745864438387,
+  "cont_Spearman": 0.7136158795909623,
+  "cat_Accuracy": 0.7549449761029614,
+  "cat_Macro-F1": 0.4091199358388782,
+  "cat_Cohen_kappa": 0.5824195626786884,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

@@ -1,0 +1,382 @@
+{
+ "rules": "docs/T61_information_symmetry_rules.md addendum 2026-08-29b",
+ "algorithm": "t4f_perm_on_sni.stage_real verbatim (pairwise Spearman over the first seed's notna mask, 10 pairs)",
+ "datasets": {
+  "MIMIC": {
+   "control_recomputed_oracle_band_vs_shipped": {
+    "recomputed_mean": 0.454,
+    "shipped_mean": 0.454,
+    "abs_diff": 2e-05
+   },
+   "band_oracle": {
+    "pairs": [
+     {
+      "a": 1,
+      "b": 2,
+      "spearman": 0.479,
+      "top3_jaccard": 0.4917
+     },
+     {
+      "a": 1,
+      "b": 3,
+      "spearman": 0.4832,
+      "top3_jaccard": 0.4833
+     },
+     {
+      "a": 1,
+      "b": 5,
+      "spearman": 0.5234,
+      "top3_jaccard": 0.5083
+     },
+     {
+      "a": 1,
+      "b": 8,
+      "spearman": 0.4959,
+      "top3_jaccard": 0.475
+     },
+     {
+      "a": 2,
+      "b": 3,
+      "spearman": 0.4386,
+      "top3_jaccard": 0.6833
+     },
+     {
+      "a": 2,
+      "b": 5,
+      "spearman": 0.3888,
+      "top3_jaccard": 0.4333
+     },
+     {
+      "a": 2,
+      "b": 8,
+      "spearman": 0.4016,
+      "top3_jaccard": 0.5083
+     },
+     {
+      "a": 3,
+      "b": 5,
+      "spearman": 0.4527,
+      "top3_jaccard": 0.4833
+     },
+     {
+      "a": 3,
+      "b": 8,
+      "spearman": 0.4219,
+      "top3_jaccard": 0.5917
+     },
+     {
+      "a": 5,
+      "b": 8,
+      "spearman": 0.4551,
+      "top3_jaccard": 0.475
+     }
+    ],
+    "n_pairs": 10,
+    "mean": 0.454,
+    "min": 0.3888,
+    "max": 0.5234,
+    "top3_jaccard_mean": 0.5133
+   },
+   "band_noOracle": {
+    "pairs": [
+     {
+      "a": 1,
+      "b": 2,
+      "spearman": 0.812,
+      "top3_jaccard": 0.5583
+     },
+     {
+      "a": 1,
+      "b": 3,
+      "spearman": 0.8129,
+      "top3_jaccard": 0.4833
+     },
+     {
+      "a": 1,
+      "b": 5,
+      "spearman": 0.7799,
+      "top3_jaccard": 0.5333
+     },
+     {
+      "a": 1,
+      "b": 8,
+      "spearman": 0.8406,
+      "top3_jaccard": 0.6167
+     },
+     {
+      "a": 2,
+      "b": 3,
+      "spearman": 0.84,
+      "top3_jaccard": 0.6417
+     },
+     {
+      "a": 2,
+      "b": 5,
+      "spearman": 0.8529,
+      "top3_jaccard": 0.6
+     },
+     {
+      "a": 2,
+      "b": 8,
+      "spearman": 0.8378,
+      "top3_jaccard": 0.575
+     },
+     {
+      "a": 3,
+      "b": 5,
+      "spearman": 0.7972,
+      "top3_jaccard": 0.6417
+     },
+     {
+      "a": 3,
+      "b": 8,
+      "spearman": 0.8016,
+      "top3_jaccard": 0.6417
+     },
+     {
+      "a": 5,
+      "b": 8,
+      "spearman": 0.8198,
+      "top3_jaccard": 0.6
+     }
+    ],
+    "n_pairs": 10,
+    "mean": 0.8195,
+    "min": 0.7799,
+    "max": 0.8529,
+    "top3_jaccard_mean": 0.5892
+   },
+   "delta_mean_noOracle_minus_oracle": 0.3655,
+   "D_prior_stability": 0.9469,
+   "gate_with_oracle_band": {
+    "host_band": 0.454,
+    "D_prior_stability": 0.9469,
+    "T_stab": 0.7005
+   },
+   "gate_with_noOracle_band": {
+    "host_band": 0.8195,
+    "D_prior_stability": 0.9469,
+    "T_stab": 0.8832
+   },
+   "leg_i_still_holds": true,
+   "leg_i_margin": 0.1274,
+   "leg_i_margin_with_oracle_band": 0.4929,
+   "bands_disjoint_from_D": true,
+   "agreement_with_TAP_noOracle": {
+    "per_seed": {
+     "1": 0.3142,
+     "2": 0.4046,
+     "3": 0.3976,
+     "5": 0.4074,
+     "8": 0.3231
+    },
+    "mean": 0.3694,
+    "algorithm": "t4f_perm_on_sni agreement loop, verbatim, on the no-oracle ablation matrices",
+    "inputs": "results/T6_symmetry/A_noOracle_MIMIC_seed*_cpu_t2.csv + results/T2g_prior_attribution/P_MIMIC_seed1_cpu_t2.csv",
+    "retraining": "none -- pure readout of existing matrices"
+   },
+   "verdict_source": "results/T4_noprior/t43_verdict.json",
+   "not_in_scope": "T4.3's committed scope is eICU only; the mechanism ladder was never run on MIMIC and is not re-evaluated here"
+  },
+  "eICU": {
+   "control_recomputed_oracle_band_vs_shipped": {
+    "recomputed_mean": 0.5282,
+    "shipped_mean": 0.5282,
+    "abs_diff": 1e-05
+   },
+   "band_oracle": {
+    "pairs": [
+     {
+      "a": 1,
+      "b": 2,
+      "spearman": 0.5327,
+      "top3_jaccard": 0.5
+     },
+     {
+      "a": 1,
+      "b": 3,
+      "spearman": 0.5523,
+      "top3_jaccard": 0.575
+     },
+     {
+      "a": 1,
+      "b": 5,
+      "spearman": 0.4768,
+      "top3_jaccard": 0.55
+     },
+     {
+      "a": 1,
+      "b": 8,
+      "spearman": 0.519,
+      "top3_jaccard": 0.5417
+     },
+     {
+      "a": 2,
+      "b": 3,
+      "spearman": 0.5506,
+      "top3_jaccard": 0.5
+     },
+     {
+      "a": 2,
+      "b": 5,
+      "spearman": 0.4591,
+      "top3_jaccard": 0.575
+     },
+     {
+      "a": 2,
+      "b": 8,
+      "spearman": 0.4318,
+      "top3_jaccard": 0.4417
+     },
+     {
+      "a": 3,
+      "b": 5,
+      "spearman": 0.607,
+      "top3_jaccard": 0.5667
+     },
+     {
+      "a": 3,
+      "b": 8,
+      "spearman": 0.5496,
+      "top3_jaccard": 0.4833
+     },
+     {
+      "a": 5,
+      "b": 8,
+      "spearman": 0.603,
+      "top3_jaccard": 0.5333
+     }
+    ],
+    "n_pairs": 10,
+    "mean": 0.5282,
+    "min": 0.4318,
+    "max": 0.607,
+    "top3_jaccard_mean": 0.5267
+   },
+   "band_noOracle": {
+    "pairs": [
+     {
+      "a": 1,
+      "b": 2,
+      "spearman": 0.7265,
+      "top3_jaccard": 0.4417
+     },
+     {
+      "a": 1,
+      "b": 3,
+      "spearman": 0.8072,
+      "top3_jaccard": 0.55
+     },
+     {
+      "a": 1,
+      "b": 5,
+      "spearman": 0.7408,
+      "top3_jaccard": 0.5667
+     },
+     {
+      "a": 1,
+      "b": 8,
+      "spearman": 0.7144,
+      "top3_jaccard": 0.5917
+     },
+     {
+      "a": 2,
+      "b": 3,
+      "spearman": 0.7105,
+      "top3_jaccard": 0.55
+     },
+     {
+      "a": 2,
+      "b": 5,
+      "spearman": 0.7554,
+      "top3_jaccard": 0.5583
+     },
+     {
+      "a": 2,
+      "b": 8,
+      "spearman": 0.754,
+      "top3_jaccard": 0.5167
+     },
+     {
+      "a": 3,
+      "b": 5,
+      "spearman": 0.7873,
+      "top3_jaccard": 0.55
+     },
+     {
+      "a": 3,
+      "b": 8,
+      "spearman": 0.7516,
+      "top3_jaccard": 0.5167
+     },
+     {
+      "a": 5,
+      "b": 8,
+      "spearman": 0.7286,
+      "top3_jaccard": 0.6167
+     }
+    ],
+    "n_pairs": 10,
+    "mean": 0.7476,
+    "min": 0.7105,
+    "max": 0.8072,
+    "top3_jaccard_mean": 0.5458
+   },
+   "delta_mean_noOracle_minus_oracle": 0.2194,
+   "D_prior_stability": 0.8907,
+   "gate_with_oracle_band": {
+    "host_band": 0.5282,
+    "D_prior_stability": 0.8907,
+    "T_stab": 0.7095
+   },
+   "gate_with_noOracle_band": {
+    "host_band": 0.7476,
+    "D_prior_stability": 0.8907,
+    "T_stab": 0.8192
+   },
+   "leg_i_still_holds": true,
+   "leg_i_margin": 0.1431,
+   "leg_i_margin_with_oracle_band": 0.3625,
+   "bands_disjoint_from_D": true,
+   "agreement_with_TAP_noOracle": {
+    "per_seed": {
+     "1": 0.4815,
+     "2": 0.4792,
+     "3": 0.4771,
+     "5": 0.4621,
+     "8": 0.4086
+    },
+    "mean": 0.4617,
+    "algorithm": "t4f_perm_on_sni agreement loop, verbatim, on the no-oracle ablation matrices",
+    "inputs": "results/T6_symmetry/A_noOracle_eICU_seed*_cpu_t2.csv + results/T2g_prior_attribution/P_eICU_seed1_cpu_t2.csv",
+    "retraining": "none -- pure readout of existing matrices"
+   },
+   "verdict_source": "results/T4_noprior/t43_verdict.json",
+   "O1": 0.3862,
+   "O2": -0.0179,
+   "O3_tier": "SAME-TYPE",
+   "shipped_T_stab": 0.7094,
+   "shipped_host_band": 0.5282,
+   "shipped_category": "MECH-MIXED",
+   "shipped_deviations": [
+    "O1=0.3862 < T_stab=0.7094"
+   ],
+   "verdict_with_oracle_band": {
+    "T_stab": 0.7095,
+    "category": "MECH-MIXED",
+    "deviations": [
+     "O1=0.3862 < T_stab=0.7095"
+    ]
+   },
+   "verdict_with_noOracle_band": {
+    "T_stab": 0.8192,
+    "category": "MECH-MIXED",
+    "deviations": [
+     "O1=0.3862 < T_stab=0.8192"
+    ]
+   },
+   "category_changed": false,
+   "category_changed_vs_shipped": false
+  }
+ }
+}

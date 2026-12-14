@@ -1,0 +1,2933 @@
+{
+ "_doc": "Readout R11: Stopping rule and epoch budget: the side-by-side runs, the scan, the panel. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R11",
+ "title": "Stopping rule and epoch budget: the side-by-side runs, the scan, the panel",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "4850c187f5d90468489017dd9b9ffd66f347b367"
+ },
+ "facts": {
+  "r2_s1_51": {
+   "value": -12.9438,
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv"
+   ],
+   "key": "cont_R2 (epochs_run 52, early_stop_disabled False)",
+   "printed": "-12.94",
+   "rounding": "half-up, 2 decimals"
+  },
+  "r2_s1_135": {
+   "value": -1.7628,
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv"
+   ],
+   "key": "cont_R2 (epochs_run 136, early_stop_disabled False)",
+   "printed": "-1.76",
+   "rounding": "half-up, 2 decimals"
+  },
+  "r2_s1_200": {
+   "value": -0.7633,
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv"
+   ],
+   "key": "cont_R2 (epochs_run 201, early_stop_disabled True)",
+   "printed": "-0.76",
+   "rounding": "half-up, 2 decimals"
+  },
+  "r2_s1_800": {
+   "value": 0.3704,
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv"
+   ],
+   "key": "cont_R2 (epochs_run 801, early_stop_disabled True)",
+   "printed": "0.370",
+   "rounding": "half-up, 3 decimals"
+  },
+  "r2_s2_83": {
+   "value": -4.7099,
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv"
+   ],
+   "key": "cont_R2 (epochs_run 84, early_stop_disabled False)",
+   "printed": "-4.71",
+   "rounding": "half-up, 2 decimals"
+  },
+  "r2_s2_124": {
+   "value": -9.9757,
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv"
+   ],
+   "key": "cont_R2 (epochs_run 125, early_stop_disabled False)",
+   "printed": "-9.98",
+   "rounding": "half-up, 2 decimals"
+  },
+  "r2_s2_200": {
+   "value": -0.1379,
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv"
+   ],
+   "key": "cont_R2 (epochs_run 201, early_stop_disabled True)",
+   "printed": "-0.14",
+   "rounding": "half-up, 2 decimals"
+  },
+  "r2_s2_800": {
+   "value": 0.3449,
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv"
+   ],
+   "key": "cont_R2 (epochs_run 801, early_stop_disabled True)",
+   "printed": "0.345",
+   "rounding": "half-up, 3 decimals"
+  },
+  "mean_delta": {
+   "value": -0.02187402416708208,
+   "source": [
+    "results/T2d_device/protocol_12pairs.csv"
+   ],
+   "key": "mean of delta",
+   "printed": "-0.0219",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_TabCSDI_NHANES_200": {
+   "value": -0.7632656150044146,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "-0.7633",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_TabCSDI_NHANES_800": {
+   "value": 0.3704439800264056,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.3704",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_TabCSDI_Concrete_200": {
+   "value": 0.37917919395907823,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.3792",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_TabCSDI_Concrete_800": {
+   "value": 0.435639477576855,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.4356",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_TabCSDI_AutoMPG_200": {
+   "value": 0.6802470492439863,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.6802",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_TabCSDI_AutoMPG_800": {
+   "value": 0.7001823141898404,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.7002",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_SNI_NHANES_200": {
+   "value": 0.3483845748029636,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.3484",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_SNI_NHANES_800": {
+   "value": 0.3439533278480066,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.3440",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_SNI_Concrete_200": {
+   "value": -0.1439304876127716,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "-0.1439",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_SNI_Concrete_800": {
+   "value": -0.08800422734427392,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "-0.0880",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_SNI_AutoMPG_200": {
+   "value": 0.6910728414004237,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.6911",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_SNI_AutoMPG_800": {
+   "value": 0.6950766520844196,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "0.6951",
+   "rounding": "half-up, 4 decimals"
+  },
+  "scan_SNI_Concrete_400": {
+   "value": -0.18106697955465462,
+   "source": [
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "cont_R2",
+   "printed": "-0.1811",
+   "rounding": "half-up, 4 decimals"
+  },
+  "mimic_tab_200": {
+   "value": -0.10287465849438418,
+   "source": [
+    "results/P2_main_grid/MIMIC_MAR_30per_TabCSDI_s*/metrics_summary.json"
+   ],
+   "key": "mean cont_R2",
+   "printed": "-0.1029",
+   "rounding": "half-up, 4 decimals"
+  },
+  "mimic_tab_800": {
+   "value": 0.10572872655150485,
+   "source": [
+    "results/T2e_budget_panel/panel_TabCSDI.csv"
+   ],
+   "key": "mean cont_R2",
+   "printed": "0.1057",
+   "rounding": "half-up, 4 decimals"
+  },
+  "mimic_sni_200": {
+   "value": -0.03336609361730132,
+   "source": [
+    "results/P2_main_grid/MIMIC_MAR_30per_SNI_s*/metrics_summary.json"
+   ],
+   "key": "mean cont_R2",
+   "printed": "-0.0334",
+   "rounding": "half-up, 4 decimals"
+  },
+  "recompute_epochs": {
+   "value": {
+    "cap": 200,
+    "patience": "cap + 1",
+    "epoch_loops": "range(self.cfg.epochs)"
+   },
+   "source": [
+    "git show 7dd2cbe:experiments/t42_noOracle_recompute.py",
+    "git show 7dd2cbe:experiments/t42_leakage.py",
+    "git show 7dd2cbe:configs/training_protocol.yaml",
+    "git show 7dd2cbe:sni/imputer.py"
+   ],
+   "key": "the lines in tables.excluded_folder",
+   "note": "The recompute trains SNI through run_case with the epoch cap of the protocol file (200) and the patience set to the cap plus one, so the loss-based early stop cannot fire within 200 epochs. The categorical heads' loop keeps one more exit (sni/imputer.py line 1246: 'if epoch > self.cfg.min_epochs and acc > 0.98:', min_epochs: int = 50), so a categorical head may end before epoch 200; no loop runs past the cap. The SNI runs of the main grid have the same exit (tables.excluded_folder.grid_commits)."
+  },
+  "folder_correspondence": {
+   "value": {
+    "script_output": "results/T6_symmetry/leakage_noOracle/",
+    "folder": "results/T6_symmetry/leakage_recompute_TERMINATED/",
+    "rules_lines": [
+     224,
+     225
+    ],
+    "rules_commit": "4663e251cf4c6a982313b5b3111926244d4c9735 2026-08-29 23:38:49 +0900"
+   },
+   "source": [
+    "git show 7dd2cbe:experiments/t42_noOracle_recompute.py",
+    "git show r2-words:docs/T42_leakage_rules.md",
+    "git log -S <folder name> -- docs/T42_leakage_rules.md"
+   ],
+   "key": "experiments/t42_noOracle_recompute.py line 34; docs/T42_leakage_rules.md lines 224-225; the first commit adding the name",
+   "note": "The script wrote under leakage_noOracle; the rules file, in the commit that records the stop of the recompute, says that its five completed cases are archived in the folder. The change of name is not recorded in these sources: the correspondence is inferred from the names and the commits (ruling H1-41 point 3)."
+  },
+  "epochs_trained": {
+   "value": "recorded count minus one",
+   "source": [
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv",
+    "results/T2b_tabcsdi_budget/knee_scan.csv"
+   ],
+   "key": "epochs_run (TabCSDI) and epochs_per_model (SNI)",
+   "note": "epochs_run counts calls of CosineAnnealingLR.step(): tests/tabcsdi_epoch_probe.py replaces step with a counting version (class _EpochCounter, line 47; counter.n += 1, line 59). The installed torch 2.9.1+cu128 calls step() once when the scheduler is built (lr_scheduler.py line 141 calls _initial_step, defined at line 143), and each training loop calls it once per epoch. In the six training loops of tables.training_loops nothing leaves the epoch before step(), and the early-stopping break comes after it, so a run that stops early has called step() in its last epoch as well: for every run, epochs trained = recorded count - 1. Full runs confirm it: a cap of 200 records 201, a cap of 800 records 801, and the loops are range(epochs)."
+  }
+ },
+ "assertions": [
+  {
+   "id": "probe_rows",
+   "statement": "16 probe rows, all TabCSDI, one per (table, seed, cap, rule)",
+   "holds": true,
+   "detail": 16
+  },
+  {
+   "id": "probe_full",
+   "statement": "full runs (rule disabled) record cap + 1 steps",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "probe_design",
+   "statement": "tables, seeds and caps of the side-by-side runs: the approved text prints [['Concrete', 'NHANES'], [1, 2], [200, 800]]",
+   "holds": true,
+   "detail": {
+    "got": [
+     [
+      "Concrete",
+      "NHANES"
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      200,
+      800
+     ]
+    ],
+    "approved": [
+     [
+      "Concrete",
+      "NHANES"
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      200,
+      800
+     ]
+    ]
+   }
+  },
+  {
+   "id": "eight",
+   "statement": "pairs in which disabling the rule raised TabCSDI's R2, of the pairs: the approved text prints [8, 8]",
+   "holds": true,
+   "detail": {
+    "got": [
+     8,
+     8
+    ],
+    "approved": [
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "id": "four",
+   "statement": "the same at cap 200 (main text: all four): the approved text prints [4, 4]",
+   "holds": true,
+   "detail": {
+    "got": [
+     4,
+     4
+    ],
+    "approved": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "id": "stop_135",
+   "statement": "cap 200, rule on, NHANES seed 1: epochs trained (steps - 1): the approved text prints 135",
+   "holds": true,
+   "detail": {
+    "got": 135,
+    "approved": 135
+   }
+  },
+  {
+   "id": "stop_51",
+   "statement": "cap 800, rule on, NHANES seed 1: epochs trained (steps - 1): the approved text prints 51",
+   "holds": true,
+   "detail": {
+    "got": 51,
+    "approved": 51
+   }
+  },
+  {
+   "id": "epochs_s1",
+   "statement": "NHANES seed 1: epochs trained, in order: the approved text prints [51, 135, 200, 800]",
+   "holds": true,
+   "detail": {
+    "got": [
+     51,
+     135,
+     200,
+     800
+    ],
+    "approved": [
+     51,
+     135,
+     200,
+     800
+    ]
+   }
+  },
+  {
+   "id": "r2_s1_51",
+   "statement": "NHANES seed 1, R2 after 51 epochs: the approved text prints -12.94",
+   "holds": true,
+   "detail": {
+    "value": -12.9438,
+    "rounded": "-12.94",
+    "approved": "-12.94"
+   }
+  },
+  {
+   "id": "r2_s1_135",
+   "statement": "NHANES seed 1, R2 after 135 epochs: the approved text prints -1.76",
+   "holds": true,
+   "detail": {
+    "value": -1.7628,
+    "rounded": "-1.76",
+    "approved": "-1.76"
+   }
+  },
+  {
+   "id": "r2_s1_200",
+   "statement": "NHANES seed 1, R2 after 200 epochs: the approved text prints -0.76",
+   "holds": true,
+   "detail": {
+    "value": -0.7633,
+    "rounded": "-0.76",
+    "approved": "-0.76"
+   }
+  },
+  {
+   "id": "r2_s1_800",
+   "statement": "NHANES seed 1, R2 after 800 epochs: the approved text prints +0.370",
+   "holds": true,
+   "detail": {
+    "value": 0.3704,
+    "rounded": "0.370",
+    "approved": "+0.370"
+   }
+  },
+  {
+   "id": "rises_s1",
+   "statement": "seed 1: R2 rises with the epochs trained",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "epochs_s2",
+   "statement": "NHANES seed 2: epochs trained, in order: the approved text prints [83, 124, 200, 800]",
+   "holds": true,
+   "detail": {
+    "got": [
+     83,
+     124,
+     200,
+     800
+    ],
+    "approved": [
+     83,
+     124,
+     200,
+     800
+    ]
+   }
+  },
+  {
+   "id": "r2_s2_83",
+   "statement": "NHANES seed 2, R2 after 83 epochs: the approved text prints -4.71",
+   "holds": true,
+   "detail": {
+    "value": -4.7099,
+    "rounded": "-4.71",
+    "approved": "-4.71"
+   }
+  },
+  {
+   "id": "r2_s2_124",
+   "statement": "NHANES seed 2, R2 after 124 epochs: the approved text prints -9.98",
+   "holds": true,
+   "detail": {
+    "value": -9.9757,
+    "rounded": "-9.98",
+    "approved": "-9.98"
+   }
+  },
+  {
+   "id": "r2_s2_200",
+   "statement": "NHANES seed 2, R2 after 200 epochs: the approved text prints -0.14",
+   "holds": true,
+   "detail": {
+    "value": -0.1379,
+    "rounded": "-0.14",
+    "approved": "-0.14"
+   }
+  },
+  {
+   "id": "r2_s2_800",
+   "statement": "NHANES seed 2, R2 after 800 epochs: the approved text prints +0.345",
+   "holds": true,
+   "detail": {
+    "value": 0.3449,
+    "rounded": "0.345",
+    "approved": "+0.345"
+   }
+  },
+  {
+   "id": "s2_order",
+   "statement": "seed 2: the two early-stopped runs do not follow that order (more epochs, lower R2)",
+   "holds": true,
+   "detail": [
+    [
+     83,
+     -4.7099
+    ],
+    [
+     124,
+     -9.9757
+    ]
+   ]
+  },
+  {
+   "id": "s2_full",
+   "statement": "seed 2: the two full runs are 200 and 800",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "twelve",
+   "statement": "pairs in which disabling the rule lowered SNI's R2, of the pairs: the approved text prints [9, 12]",
+   "holds": true,
+   "detail": {
+    "got": [
+     9,
+     12
+    ],
+    "approved": [
+     9,
+     12
+    ]
+   }
+  },
+  {
+   "id": "tables4",
+   "statement": "tables of the 12 pairs: the approved text prints 4",
+   "holds": true,
+   "detail": {
+    "got": 4,
+    "approved": 4
+   }
+  },
+  {
+   "id": "seeds123",
+   "statement": "seeds of the 12 pairs: the approved text prints [1, 2, 3]",
+   "holds": true,
+   "detail": {
+    "got": [
+     1,
+     2,
+     3
+    ],
+    "approved": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "mean_delta",
+   "statement": "mean delta R2 of the 12 pairs: the approved text prints -0.0219",
+   "holds": true,
+   "detail": {
+    "value": -0.02187402416708208,
+    "rounded": "-0.0219",
+    "approved": "-0.0219"
+   }
+  },
+  {
+   "id": "arms",
+   "statement": "the 12 pairs are the 24 arms of protocol_pairs.csv",
+   "holds": true,
+   "detail": 24
+  },
+  {
+   "id": "cuda",
+   "statement": "arms run on the GPU (device cuda), of 24: the approved text prints 24",
+   "holds": true,
+   "detail": {
+    "got": 24,
+    "approved": 24
+   }
+  },
+  {
+   "id": "cap200",
+   "statement": "epoch cap of both arms (training_protocol.yaml protocol.epochs.SNI at tag r2-words): the approved text prints 200",
+   "holds": true,
+   "detail": {
+    "got": 200,
+    "approved": 200
+   }
+  },
+  {
+   "id": "anchor: 12 pairs: both arms take the SNI epochs of the protocol",
+   "statement": "tests/device_placement.py contains the line 'epochs = int(proto[\"epochs\"][\"SNI\"])' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    88
+   ]
+  },
+  {
+   "id": "anchor: 12 pairs: MAR 30% mask",
+   "statement": "tests/device_placement.py contains the line '_MAR_30per_mask.npy' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    68
+   ]
+  },
+  {
+   "id": "scan_rows",
+   "statement": "18 scan rows, one per (method, table, cap)",
+   "holds": true,
+   "detail": 18
+  },
+  {
+   "id": "scan_seed",
+   "statement": "seeds of the scan: the approved text prints ['1']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "1"
+    ],
+    "approved": [
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "scan_caps",
+   "statement": "caps of the scan: the approved text prints [200, 400, 800]",
+   "holds": true,
+   "detail": {
+    "got": [
+     200,
+     400,
+     800
+    ],
+    "approved": [
+     200,
+     400,
+     800
+    ]
+   }
+  },
+  {
+   "id": "scan_rule",
+   "statement": "rule in the scan (early_stop_disabled): the approved text prints ['True']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "True"
+    ],
+    "approved": [
+     "True"
+    ]
+   }
+  },
+  {
+   "id": "scan_steps",
+   "statement": "every scan run trained its cap: TabCSDI epochs_run and SNI epochs_per_model are cap + 1",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "scan_tables",
+   "statement": "tables of the scan: the approved text prints ['AutoMPG', 'Concrete', 'NHANES']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "AutoMPG",
+     "Concrete",
+     "NHANES"
+    ],
+    "approved": [
+     "AutoMPG",
+     "Concrete",
+     "NHANES"
+    ]
+   }
+  },
+  {
+   "id": "scan_TabCSDI_NHANES_200",
+   "statement": "scan, TabCSDI on NHANES at 200 epochs: the approved text prints -0.7633",
+   "holds": true,
+   "detail": {
+    "value": -0.7632656150044146,
+    "rounded": "-0.7633",
+    "approved": "-0.7633"
+   }
+  },
+  {
+   "id": "scan_TabCSDI_NHANES_800",
+   "statement": "scan, TabCSDI on NHANES at 800 epochs: the approved text prints 0.3704",
+   "holds": true,
+   "detail": {
+    "value": 0.3704439800264056,
+    "rounded": "0.3704",
+    "approved": "0.3704"
+   }
+  },
+  {
+   "id": "scan_TabCSDI_Concrete_200",
+   "statement": "scan, TabCSDI on Concrete at 200 epochs: the approved text prints 0.3792",
+   "holds": true,
+   "detail": {
+    "value": 0.37917919395907823,
+    "rounded": "0.3792",
+    "approved": "0.3792"
+   }
+  },
+  {
+   "id": "scan_TabCSDI_Concrete_800",
+   "statement": "scan, TabCSDI on Concrete at 800 epochs: the approved text prints 0.4356",
+   "holds": true,
+   "detail": {
+    "value": 0.435639477576855,
+    "rounded": "0.4356",
+    "approved": "0.4356"
+   }
+  },
+  {
+   "id": "scan_TabCSDI_AutoMPG_200",
+   "statement": "scan, TabCSDI on AutoMPG at 200 epochs: the approved text prints 0.6802",
+   "holds": true,
+   "detail": {
+    "value": 0.6802470492439863,
+    "rounded": "0.6802",
+    "approved": "0.6802"
+   }
+  },
+  {
+   "id": "scan_TabCSDI_AutoMPG_800",
+   "statement": "scan, TabCSDI on AutoMPG at 800 epochs: the approved text prints 0.7002",
+   "holds": true,
+   "detail": {
+    "value": 0.7001823141898404,
+    "rounded": "0.7002",
+    "approved": "0.7002"
+   }
+  },
+  {
+   "id": "scan_SNI_NHANES_200",
+   "statement": "scan, SNI on NHANES at 200 epochs: the approved text prints 0.3484",
+   "holds": true,
+   "detail": {
+    "value": 0.3483845748029636,
+    "rounded": "0.3484",
+    "approved": "0.3484"
+   }
+  },
+  {
+   "id": "scan_SNI_NHANES_800",
+   "statement": "scan, SNI on NHANES at 800 epochs: the approved text prints 0.3440",
+   "holds": true,
+   "detail": {
+    "value": 0.3439533278480066,
+    "rounded": "0.3440",
+    "approved": "0.3440"
+   }
+  },
+  {
+   "id": "scan_SNI_Concrete_200",
+   "statement": "scan, SNI on Concrete at 200 epochs: the approved text prints -0.1439",
+   "holds": true,
+   "detail": {
+    "value": -0.1439304876127716,
+    "rounded": "-0.1439",
+    "approved": "-0.1439"
+   }
+  },
+  {
+   "id": "scan_SNI_Concrete_800",
+   "statement": "scan, SNI on Concrete at 800 epochs: the approved text prints -0.0880",
+   "holds": true,
+   "detail": {
+    "value": -0.08800422734427392,
+    "rounded": "-0.0880",
+    "approved": "-0.0880"
+   }
+  },
+  {
+   "id": "scan_SNI_AutoMPG_200",
+   "statement": "scan, SNI on AutoMPG at 200 epochs: the approved text prints 0.6911",
+   "holds": true,
+   "detail": {
+    "value": 0.6910728414004237,
+    "rounded": "0.6911",
+    "approved": "0.6911"
+   }
+  },
+  {
+   "id": "scan_SNI_AutoMPG_800",
+   "statement": "scan, SNI on AutoMPG at 800 epochs: the approved text prints 0.6951",
+   "holds": true,
+   "detail": {
+    "value": 0.6950766520844196,
+    "rounded": "0.6951",
+    "approved": "0.6951"
+   }
+  },
+  {
+   "id": "scan_SNI_Concrete_400",
+   "statement": "scan, SNI on Concrete at 400 epochs: the approved text prints -0.1811",
+   "holds": true,
+   "detail": {
+    "value": -0.18106697955465462,
+    "rounded": "-0.1811",
+    "approved": "-0.1811"
+   }
+  },
+  {
+   "id": "tab_rises",
+   "statement": "TabCSDI rises step by step on all three tables",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "tab_above",
+   "statement": "at 800 epochs TabCSDI is above SNI on all three tables",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "sni_concrete",
+   "statement": "SNI is not monotone on Concrete",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "sni_mono",
+   "statement": "SNI is monotone on NHANES and AutoMPG",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "anchor: probe(): SNI and TabCSDI both ask for the GPU",
+   "statement": "tests/tabcsdi_epoch_probe.py contains the line 'use_gpu=True' exactly 2 time(s)",
+   "holds": true,
+   "detail": [
+    88,
+    117
+   ]
+  },
+  {
+   "id": "anchor: scan: every run goes through probe()",
+   "statement": "tests/budget_sensitivity.py contains the line 'r = probe(' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    66
+   ]
+  },
+  {
+   "id": "anchor: scan: rule disabled",
+   "statement": "tests/budget_sensitivity.py contains the line 'disable_early_stop=True' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    67
+   ]
+  },
+  {
+   "id": "anchor: probe(): MAR 30% mask",
+   "statement": "tests/tabcsdi_epoch_probe.py contains the line 'stem = f\"{dataset}_MAR_30per\"' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    73
+   ]
+  },
+  {
+   "id": "anchor: TabCSDI falls back to the CPU without CUDA",
+   "statement": "baselines/TabCSDI_v1.py contains the line 'self.use_gpu = use_gpu and torch.cuda.is_available()' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    257
+   ]
+  },
+  {
+   "id": "panel_rows",
+   "statement": "35 panel rows, TabCSDI, 800 epochs",
+   "holds": true,
+   "detail": 35
+  },
+  {
+   "id": "anchor: panel: MAR 30% mask",
+   "statement": "experiments/budget_panel.py contains the line '_MAR_30per_mask.npy' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    59
+   ]
+  },
+  {
+   "id": "grid_cells",
+   "statement": "all 140 grid records are MAR at rate 0.3, of the method, table and seed in their name",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "sni_cpu",
+   "statement": "SNI MAR 30% grid runs with use_gpu false (the benchmark runs SNI on the CPU), of 35: the approved text prints 35",
+   "holds": true,
+   "detail": {
+    "got": 35,
+    "approved": 35
+   }
+  },
+  {
+   "id": "p27",
+   "statement": "same-seed pairs on six tables where 800 epochs scored above the grid's 200, of the pairs: the approved text prints [27, 30]",
+   "holds": true,
+   "detail": {
+    "got": [
+     27,
+     30
+    ],
+    "approved": [
+     27,
+     30
+    ]
+   }
+  },
+  {
+   "id": "six_tables",
+   "statement": "tables compared: the approved text prints 6",
+   "holds": true,
+   "detail": {
+    "got": 6,
+    "approved": 6
+   }
+  },
+  {
+   "id": "five_seeds",
+   "statement": "seeds: the approved text prints 5",
+   "holds": true,
+   "detail": {
+    "got": 5,
+    "approved": 5
+   }
+  },
+  {
+   "id": "same_rows",
+   "statement": "on the six tables the panel and the grid use the same rows",
+   "holds": true,
+   "detail": {
+    "NHANES": [
+     [
+      2242
+     ],
+     [
+      2242
+     ]
+    ],
+    "eICU": [
+     [
+      1430
+     ],
+     [
+      1430
+     ]
+    ],
+    "MIMIC": [
+     [
+      2849
+     ],
+     [
+      2849
+     ]
+    ],
+    "Concrete": [
+     [
+      1030
+     ],
+     [
+      1030
+     ]
+    ],
+    "AutoMPG": [
+     [
+      392
+     ],
+     [
+      392
+     ]
+    ],
+    "ComCri": [
+     [
+      1994
+     ],
+     [
+      1994
+     ]
+    ],
+    "CDC2022": [
+     [
+      1000
+     ],
+     [
+      3000
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cdc_rows",
+   "statement": "rows of the 800-epoch CDC2022 runs: the approved text prints [1000]",
+   "holds": true,
+   "detail": {
+    "got": [
+     1000
+    ],
+    "approved": [
+     1000
+    ]
+   }
+  },
+  {
+   "id": "cdc_not_compared",
+   "statement": "the CDC2022 panel rows differ from the grid's",
+   "holds": true,
+   "detail": [
+    [
+     1000
+    ],
+    [
+     3000
+    ]
+   ]
+  },
+  {
+   "id": "mimic_tab_200",
+   "statement": "MIMIC, TabCSDI five-seed mean R2 at 200 epochs (grid): the approved text prints -0.1029",
+   "holds": true,
+   "detail": {
+    "value": -0.10287465849438418,
+    "rounded": "-0.1029",
+    "approved": "-0.1029"
+   }
+  },
+  {
+   "id": "mimic_tab_800",
+   "statement": "MIMIC, TabCSDI five-seed mean R2 at 800 epochs (panel): the approved text prints 0.1057",
+   "holds": true,
+   "detail": {
+    "value": 0.10572872655150485,
+    "rounded": "0.1057",
+    "approved": "0.1057"
+   }
+  },
+  {
+   "id": "mimic_sni_200",
+   "statement": "MIMIC, SNI five-seed mean R2 at 200 epochs (grid): the approved text prints -0.0334",
+   "holds": true,
+   "detail": {
+    "value": -0.03336609361730132,
+    "rounded": "-0.0334",
+    "approved": "-0.0334"
+   }
+  },
+  {
+   "id": "mar30",
+   "statement": "every run quoted uses the MAR 30% masks (the four mask anchors above, and the grid records)",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "only_scan",
+   "statement": "files where SNI (or an unknown method) has an epoch cap above 200: the approved text prints ['results/T2b_tabcsdi_budget/knee_scan.csv']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "results/T2b_tabcsdi_budget/knee_scan.csv"
+    ],
+    "approved": [
+     "results/T2b_tabcsdi_budget/knee_scan.csv"
+    ]
+   }
+  },
+  {
+   "id": "anchor: recompute: every write goes under leakage_noOracle",
+   "statement": "experiments/t42_noOracle_recompute.py at commit 7dd2cbe contains the line 'OUT = CODE_ROOT / \"results\" / \"T6_symmetry\" / \"leakage_noOracle\"' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    34
+   ]
+  },
+  {
+   "id": "anchor: recompute: the training call",
+   "statement": "experiments/t42_noOracle_recompute.py at commit 7dd2cbe contains the line 'w = run_case(tag, ds, seed, kind, cls, rho,' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    72
+   ]
+  },
+  {
+   "id": "anchor: recompute: the call writes under OUT and emits both signals",
+   "statement": "experiments/t42_noOracle_recompute.py at commit 7dd2cbe contains the line 'out_root=_contained(OUT), both_signals=True)' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    73
+   ]
+  },
+  {
+   "id": "recompute_call",
+   "statement": "the recompute script trains only through that call (its next line passes out_root and both_signals) and sets no epoch count of its own",
+   "holds": true,
+   "detail": {
+    "call": [
+     72
+    ],
+    "keywords": [
+     73
+    ]
+   }
+  },
+  {
+   "id": "anchor: run_case: the function",
+   "statement": "experiments/t42_leakage.py at commit 7dd2cbe contains the line 'def run_case(' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    295
+   ]
+  },
+  {
+   "id": "anchor: run_case: reads the protocol file",
+   "statement": "experiments/t42_leakage.py at commit 7dd2cbe contains the line '(CODE_ROOT / \"configs\" / \"training_protocol.yaml\"' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    398
+   ]
+  },
+  {
+   "id": "anchor: run_case: the SNI epoch count is protocol.epochs.SNI",
+   "statement": "experiments/t42_leakage.py at commit 7dd2cbe contains the line 'imp.cfg.epochs = int(proto[\"epochs\"][\"SNI\"])' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    403
+   ]
+  },
+  {
+   "id": "anchor: run_case: the patience is the epoch count plus one",
+   "statement": "experiments/t42_leakage.py at commit 7dd2cbe contains the line 'imp.cfg.early_stopping_patience = imp.cfg.epochs + 1' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    404
+   ]
+  },
+  {
+   "id": "anchor: run_case: the imputer trains after both are set",
+   "statement": "experiments/t42_leakage.py at commit 7dd2cbe contains the line 'X_final = imp.impute(X_missing=missing_i, X_complete=None, mask_df=mask_i)' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    406
+   ]
+  },
+  {
+   "id": "run_case_order",
+   "statement": "inside run_case: the protocol file is read, then the epoch count, then the patience (next line), then the training call",
+   "holds": true,
+   "detail": {
+    "def": [
+     295
+    ],
+    "protocol": [
+     398
+    ],
+    "epochs": [
+     403
+    ],
+    "patience": [
+     404
+    ],
+    "train": [
+     406
+    ],
+    "next_def": 496
+   }
+  },
+  {
+   "id": "run_case_one_assignment",
+   "statement": "t42_leakage.py assigns an epoch count at that line only",
+   "holds": true,
+   "detail": [
+    403
+   ]
+  },
+  {
+   "id": "recompute_cap",
+   "statement": "SNI epoch cap of the recompute (configs/training_protocol.yaml protocol.epochs.SNI at commit 7dd2cbe): the approved text prints 200",
+   "holds": true,
+   "detail": {
+    "got": 200,
+    "approved": 200
+   }
+  },
+  {
+   "id": "recompute_loops",
+   "statement": "sni/imputer.py at commit 7dd2cbe: two epoch loops, both range(self.cfg.epochs); cfg.epochs never reassigned; the categorical loop has an exit on accuracy above 0.98 after min_epochs, a break that leaves the epoch loop",
+   "holds": true,
+   "detail": {
+    "epoch_loops": [
+     864,
+     1166
+    ],
+    "range_cfg_epochs": [
+     864,
+     1166
+    ],
+    "categorical_loop": 1166,
+    "categorical_breaks": [
+     1243,
+     1247
+    ],
+    "accuracy_exit": [
+     1246
+    ],
+    "patience_exits": [
+     963,
+     1242
+    ],
+    "cfg_epochs_assignments": []
+   }
+  },
+  {
+   "id": "grid_sni_records",
+   "statement": "285 SNI run records in the grid",
+   "holds": true,
+   "detail": 285
+  },
+  {
+   "id": "grid_same_exit",
+   "statement": "the sni/imputer.py of every commit the SNI grid records name has the same loops and the same accuracy exit (the records flag a modified working tree, R7; this is the committed file)",
+   "holds": true,
+   "detail": [
+    [
+     "07618767d613376e9c20cb47b56a943153a88241",
+     true
+    ],
+    [
+     "099cbed2a35645a74389bd5e7d73284a05aca2ca",
+     true
+    ],
+    [
+     "33e42e7583f52f428b68ebc9add9a6cb06a0bb52",
+     true
+    ],
+    [
+     "3f71b02c274af3fb2cc19a4c3a78373938dd4a8f",
+     true
+    ],
+    [
+     "60791216acfd4981011df8828cbe300945c01513",
+     true
+    ],
+    [
+     "653578718a054b774883d7a000a9858bb48200bd",
+     true
+    ],
+    [
+     "78f72b3381feafdec3ee2cf88d1d9dbe3e735c2c",
+     true
+    ],
+    [
+     "7cc2b95ff2f8eecc668bbb87324c36da078c9566",
+     true
+    ],
+    [
+     "88d0456ed235fc686acd178d31c05cd63b9cf5c2",
+     true
+    ],
+    [
+     "8d0e0119e88f1ded3cd38400a9e9fb70cc56f4d3",
+     true
+    ],
+    [
+     "8d777206dc9d608a7658ca1d454935b7e8b95956",
+     true
+    ],
+    [
+     "9484f8e22c46c5d4239c40769e91707162b992d3",
+     true
+    ],
+    [
+     "a5eae920afbe78cb1957095a5309fdf536e53a27",
+     true
+    ],
+    [
+     "b6676c9d55be4f603a44dcd7b1e3f8c0b2877812",
+     true
+    ],
+    [
+     "b9ff499b8a8743eea7f2a26e3b3e875623645ab6",
+     true
+    ],
+    [
+     "df30afd5cb072d8786b6126d49519c290f1009b1",
+     true
+    ],
+    [
+     "e171f170d68fad484b406f237815b917610bff51",
+     true
+    ],
+    [
+     "f4113d3cf502eda5d1462273c9103a56717330da",
+     true
+    ],
+    [
+     "f42ed735448f86616596cd610235a2a42d64ce8d",
+     true
+    ],
+    [
+     "ff99cbe18a48e843eadad6aff44a266cd830a524",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "anchor: rules: the five completed cases are archived in the folder",
+   "statement": "docs/T42_leakage_rules.md at tag r2-words contains the line 'The five completed cases are archived at' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    224
+   ]
+  },
+  {
+   "id": "anchor: rules: the folder name",
+   "statement": "docs/T42_leakage_rules.md at tag r2-words contains the line '`results/T6_symmetry/leakage_recompute_TERMINATED/`, marked' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    225
+   ]
+  },
+  {
+   "id": "name_after_name",
+   "statement": "the rules file names the folder on the line after the one on the archived cases",
+   "holds": true,
+   "detail": {
+    "archived": [
+     224
+    ],
+    "name": [
+     225
+    ]
+   }
+  },
+  {
+   "id": "anchor: probe: the counter wraps CosineAnnealingLR.step",
+   "statement": "tests/tabcsdi_epoch_probe.py contains the line 'class _EpochCounter' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    47
+   ]
+  },
+  {
+   "id": "anchor: probe: one count per step() call",
+   "statement": "tests/tabcsdi_epoch_probe.py contains the line 'counter.n += 1' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    59
+   ]
+  },
+  {
+   "id": "anchor: torch: the constructor calls _initial_step",
+   "statement": "torch/optim/lr_scheduler.py contains the line 'self._initial_step()'",
+   "holds": true,
+   "detail": [
+    141
+   ]
+  },
+  {
+   "id": "anchor: torch: _initial_step calls step()",
+   "statement": "torch/optim/lr_scheduler.py contains the line 'def _initial_step' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    143
+   ]
+  },
+  {
+   "id": "torch_version",
+   "statement": "installed torch: the approved text prints 2.9.1",
+   "holds": true,
+   "detail": {
+    "got": "2.9.1",
+    "approved": "2.9.1"
+   }
+  },
+  {
+   "id": "torch_lines",
+   "statement": "lines of the call and of the definition: the approved text prints [True, [143]]",
+   "holds": true,
+   "detail": {
+    "got": [
+     true,
+     [
+      143
+     ]
+    ],
+    "approved": [
+     true,
+     [
+      143
+     ]
+    ]
+   }
+  },
+  {
+   "id": "loop TabCSDI, current",
+   "statement": "TabCSDI, current: loop at 438, step() at 484, nothing leaves the epoch before step(), the early-stopping breaks at [495] come after it",
+   "holds": true,
+   "detail": {
+    "loop": 438,
+    "step": 484,
+    "before": [],
+    "breaks": [
+     495
+    ]
+   }
+  },
+  {
+   "id": "loop SNI continuous, current",
+   "statement": "SNI continuous, current: loop at 864, step() at 954, nothing leaves the epoch before step(), the early-stopping breaks at [964] come after it",
+   "holds": true,
+   "detail": {
+    "loop": 864,
+    "step": 954,
+    "before": [],
+    "breaks": [
+     964
+    ]
+   }
+  },
+  {
+   "id": "loop SNI categorical, current",
+   "statement": "SNI categorical, current: loop at 1166, step() at 1233, nothing leaves the epoch before step(), the early-stopping breaks at [1243, 1247] come after it",
+   "holds": true,
+   "detail": {
+    "loop": 1166,
+    "step": 1233,
+    "before": [],
+    "breaks": [
+     1243,
+     1247
+    ]
+   }
+  },
+  {
+   "id": "loop TabCSDI, commit 7867006",
+   "statement": "TabCSDI, commit 7867006: loop at 438, step() at 484, nothing leaves the epoch before step(), the early-stopping breaks at [495] come after it",
+   "holds": true,
+   "detail": {
+    "loop": 438,
+    "step": 484,
+    "before": [],
+    "breaks": [
+     495
+    ]
+   }
+  },
+  {
+   "id": "loop SNI continuous, commit 7867006",
+   "statement": "SNI continuous, commit 7867006: loop at 847, step() at 937, nothing leaves the epoch before step(), the early-stopping breaks at [947] come after it",
+   "holds": true,
+   "detail": {
+    "loop": 847,
+    "step": 937,
+    "before": [],
+    "breaks": [
+     947
+    ]
+   }
+  },
+  {
+   "id": "loop SNI categorical, commit 7867006",
+   "statement": "SNI categorical, commit 7867006: loop at 1149, step() at 1216, nothing leaves the epoch before step(), the early-stopping breaks at [1226, 1230] come after it",
+   "holds": true,
+   "detail": {
+    "loop": 1149,
+    "step": 1216,
+    "before": [],
+    "breaks": [
+     1226,
+     1230
+    ]
+   }
+  }
+ ],
+ "anchors": [
+  {
+   "label": "12 pairs: both arms take the SNI epochs of the protocol",
+   "file": "tests/device_placement.py",
+   "needle": "epochs = int(proto[\"epochs\"][\"SNI\"])",
+   "lines": [
+    88
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "12 pairs: MAR 30% mask",
+   "file": "tests/device_placement.py",
+   "needle": "_MAR_30per_mask.npy",
+   "lines": [
+    68
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "probe(): SNI and TabCSDI both ask for the GPU",
+   "file": "tests/tabcsdi_epoch_probe.py",
+   "needle": "use_gpu=True",
+   "lines": [
+    88,
+    117
+   ],
+   "expected_count": 2
+  },
+  {
+   "label": "scan: every run goes through probe()",
+   "file": "tests/budget_sensitivity.py",
+   "needle": "r = probe(",
+   "lines": [
+    66
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "scan: rule disabled",
+   "file": "tests/budget_sensitivity.py",
+   "needle": "disable_early_stop=True",
+   "lines": [
+    67
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "probe(): MAR 30% mask",
+   "file": "tests/tabcsdi_epoch_probe.py",
+   "needle": "stem = f\"{dataset}_MAR_30per\"",
+   "lines": [
+    73
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "TabCSDI falls back to the CPU without CUDA",
+   "file": "baselines/TabCSDI_v1.py",
+   "needle": "self.use_gpu = use_gpu and torch.cuda.is_available()",
+   "lines": [
+    257
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "panel: MAR 30% mask",
+   "file": "experiments/budget_panel.py",
+   "needle": "_MAR_30per_mask.npy",
+   "lines": [
+    59
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "recompute: every write goes under leakage_noOracle",
+   "file": "experiments/t42_noOracle_recompute.py at commit 7dd2cbe",
+   "needle": "OUT = CODE_ROOT / \"results\" / \"T6_symmetry\" / \"leakage_noOracle\"",
+   "lines": [
+    34
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "recompute: the training call",
+   "file": "experiments/t42_noOracle_recompute.py at commit 7dd2cbe",
+   "needle": "w = run_case(tag, ds, seed, kind, cls, rho,",
+   "lines": [
+    72
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "recompute: the call writes under OUT and emits both signals",
+   "file": "experiments/t42_noOracle_recompute.py at commit 7dd2cbe",
+   "needle": "out_root=_contained(OUT), both_signals=True)",
+   "lines": [
+    73
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "run_case: the function",
+   "file": "experiments/t42_leakage.py at commit 7dd2cbe",
+   "needle": "def run_case(",
+   "lines": [
+    295
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "run_case: reads the protocol file",
+   "file": "experiments/t42_leakage.py at commit 7dd2cbe",
+   "needle": "(CODE_ROOT / \"configs\" / \"training_protocol.yaml\"",
+   "lines": [
+    398
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "run_case: the SNI epoch count is protocol.epochs.SNI",
+   "file": "experiments/t42_leakage.py at commit 7dd2cbe",
+   "needle": "imp.cfg.epochs = int(proto[\"epochs\"][\"SNI\"])",
+   "lines": [
+    403
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "run_case: the patience is the epoch count plus one",
+   "file": "experiments/t42_leakage.py at commit 7dd2cbe",
+   "needle": "imp.cfg.early_stopping_patience = imp.cfg.epochs + 1",
+   "lines": [
+    404
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "run_case: the imputer trains after both are set",
+   "file": "experiments/t42_leakage.py at commit 7dd2cbe",
+   "needle": "X_final = imp.impute(X_missing=missing_i, X_complete=None, mask_df=mask_i)",
+   "lines": [
+    406
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "rules: the five completed cases are archived in the folder",
+   "file": "docs/T42_leakage_rules.md at tag r2-words",
+   "needle": "The five completed cases are archived at",
+   "lines": [
+    224
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "rules: the folder name",
+   "file": "docs/T42_leakage_rules.md at tag r2-words",
+   "needle": "`results/T6_symmetry/leakage_recompute_TERMINATED/`, marked",
+   "lines": [
+    225
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "probe: the counter wraps CosineAnnealingLR.step",
+   "file": "tests/tabcsdi_epoch_probe.py",
+   "needle": "class _EpochCounter",
+   "lines": [
+    47
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "probe: one count per step() call",
+   "file": "tests/tabcsdi_epoch_probe.py",
+   "needle": "counter.n += 1",
+   "lines": [
+    59
+   ],
+   "expected_count": 1
+  },
+  {
+   "label": "torch: the constructor calls _initial_step",
+   "file": "torch/optim/lr_scheduler.py",
+   "needle": "self._initial_step()",
+   "lines": [
+    141
+   ],
+   "expected_count": null
+  },
+  {
+   "label": "torch: _initial_step calls step()",
+   "file": "torch/optim/lr_scheduler.py",
+   "needle": "def _initial_step",
+   "lines": [
+    143
+   ],
+   "expected_count": 1
+  }
+ ],
+ "notes": [
+  "Scope of the epoch-key scan: every JSON and CSV file under code_SNI/results except results/R2_checks, the folder in tables.epoch_scan.not_listed_not_opened (the five completed cases of the stopped no-oracle leakage recompute: never listed, never opened, ruling H1-40; for it, SNI's epochs come from the code that wrote it, tables.excluded_folder), and the files named like row tables or mask files (skipped unread; their count is in tables.epoch_scan.skipped_by_name); JSON files that do not parse are listed in tables.epoch_scan.json_unparsed. The pre-audit tree is not scanned here (ruling H1-37 point 3)."
+ ],
+ "tables": {
+  "scan_r2": {
+   "TabCSDI|NHANES": [
+    -0.7632656150044146,
+    -0.26344238061042835,
+    0.3704439800264056
+   ],
+   "TabCSDI|Concrete": [
+    0.37917919395907823,
+    0.40354333194750885,
+    0.435639477576855
+   ],
+   "TabCSDI|AutoMPG": [
+    0.6802470492439863,
+    0.6873297152065108,
+    0.7001823141898404
+   ],
+   "SNI|NHANES": [
+    0.3483845748029636,
+    0.3470377966831818,
+    0.3439533278480066
+   ],
+   "SNI|Concrete": [
+    -0.1439304876127716,
+    -0.18106697955465462,
+    -0.08800422734427392
+   ],
+   "SNI|AutoMPG": [
+    0.6910728414004237,
+    0.6949564453015746,
+    0.6950766520844196
+   ]
+  },
+  "panel_vs_grid": [
+   {
+    "table": "NHANES",
+    "seed": 1,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "NHANES",
+    "seed": 2,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "NHANES",
+    "seed": 3,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "NHANES",
+    "seed": 5,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "NHANES",
+    "seed": 8,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "eICU",
+    "seed": 1,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "eICU",
+    "seed": 2,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "eICU",
+    "seed": 3,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "eICU",
+    "seed": 5,
+    "panel_800_above_grid_200": false
+   },
+   {
+    "table": "eICU",
+    "seed": 8,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "MIMIC",
+    "seed": 1,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "MIMIC",
+    "seed": 2,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "MIMIC",
+    "seed": 3,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "MIMIC",
+    "seed": 5,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "MIMIC",
+    "seed": 8,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "Concrete",
+    "seed": 1,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "Concrete",
+    "seed": 2,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "Concrete",
+    "seed": 3,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "Concrete",
+    "seed": 5,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "Concrete",
+    "seed": 8,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "AutoMPG",
+    "seed": 1,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "AutoMPG",
+    "seed": 2,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "AutoMPG",
+    "seed": 3,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "AutoMPG",
+    "seed": 5,
+    "panel_800_above_grid_200": false
+   },
+   {
+    "table": "AutoMPG",
+    "seed": 8,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "ComCri",
+    "seed": 1,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "ComCri",
+    "seed": 2,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "ComCri",
+    "seed": 3,
+    "panel_800_above_grid_200": true
+   },
+   {
+    "table": "ComCri",
+    "seed": 5,
+    "panel_800_above_grid_200": false
+   },
+   {
+    "table": "ComCri",
+    "seed": 8,
+    "panel_800_above_grid_200": true
+   }
+  ],
+  "rows_panel_grid": {
+   "NHANES": [
+    [
+     2242
+    ],
+    [
+     2242
+    ]
+   ],
+   "eICU": [
+    [
+     1430
+    ],
+    [
+     1430
+    ]
+   ],
+   "MIMIC": [
+    [
+     2849
+    ],
+    [
+     2849
+    ]
+   ],
+   "Concrete": [
+    [
+     1030
+    ],
+    [
+     1030
+    ]
+   ],
+   "AutoMPG": [
+    [
+     392
+    ],
+    [
+     392
+    ]
+   ],
+   "ComCri": [
+    [
+     1994
+    ],
+    [
+     1994
+    ]
+   ],
+   "CDC2022": [
+    [
+     1000
+    ],
+    [
+     3000
+    ]
+   ]
+  },
+  "epoch_scan": {
+   "json_files": 6131,
+   "json_unparsed": [],
+   "csv_headers_read": 2526,
+   "skipped_by_name": 2670,
+   "json_keys": {
+    "SNI|epochs_configured": 570,
+    "TabCSDI|epochs_configured": 710,
+    "SNI|epochs": 20,
+    "TabCSDI|epochs": 70,
+    "TabCSDI|epochs_trained_train_block[]": 8,
+    "TabCSDI|epochs_trained_test_block[]": 8,
+    "TabCSDI|min_epochs": 100,
+    "TabCSDI|early_stopping_patience": 60,
+    "TabCSDI|patience": 80,
+    "TabCSDI|epochs_trained": 80
+   },
+   "csv_columns": {
+    "results/T2b_smoke/smoke_gpu_AutoMPG-ComCri-Concrete.csv": {
+     "SNI|epochs_configured": {
+      "200": 3
+     },
+     "TabCSDI|epochs_configured": {
+      "200": 3
+     }
+    },
+    "results/T2b_smoke/smoke_gpu_CDC2022_TabCSDI.csv": {
+     "TabCSDI|epochs_configured": {
+      "200": 1
+     }
+    },
+    "results/T2b_tabcsdi_budget/budget_runs.csv": {
+     "TabCSDI|multiplier": {
+      "1": 3,
+      "2": 3,
+      "4": 3
+     },
+     "TabCSDI|epochs": {
+      "200": 3,
+      "400": 3,
+      "800": 3
+     }
+    },
+    "results/T2b_tabcsdi_budget/budget_runs_VOID_mixed_masks.csv": {
+     "TabCSDI|multiplier": {
+      "1": 6,
+      "2": 6,
+      "4": 6
+     },
+     "TabCSDI|epochs": {
+      "200": 6,
+      "400": 6,
+      "800": 6
+     }
+    },
+    "results/T2b_tabcsdi_budget/budget_summary.csv": {
+     "TabCSDI|multiplier": {
+      "1": 1,
+      "2": 1,
+      "4": 1
+     }
+    },
+    "results/T2b_tabcsdi_budget/budget_summary_VOID_mixed_masks.csv": {
+     "TabCSDI|multiplier": {
+      "1": 2,
+      "2": 2,
+      "4": 2
+     }
+    },
+    "results/T2b_tabcsdi_budget/epoch_probe_SNI.csv": {
+     "SNI|epochs_cap": {
+      "200": 8
+     },
+     "SNI|epochs_run": {
+      "4233": 1,
+      "9045": 2,
+      "4173": 1,
+      "2687": 1,
+      "4824": 2,
+      "3119": 1
+     }
+    },
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv": {
+     "TabCSDI|epochs_cap": {
+      "200": 8,
+      "800": 8
+     },
+     "TabCSDI|epochs_run": {
+      "136": 1,
+      "201": 4,
+      "125": 1,
+      "52": 1,
+      "801": 4,
+      "84": 1,
+      "68": 2,
+      "66": 2
+     }
+    },
+    "results/T2b_tabcsdi_budget/epoch_probe_all.csv": {
+     "TabCSDI|epochs_cap": {
+      "200": 8,
+      "800": 8
+     },
+     "TabCSDI|epochs_run": {
+      "136": 1,
+      "201": 4,
+      "125": 1,
+      "52": 1,
+      "801": 4,
+      "84": 1,
+      "68": 2,
+      "66": 2
+     },
+     "SNI|epochs_cap": {
+      "200": 8
+     },
+     "SNI|epochs_run": {
+      "4233": 1,
+      "9045": 2,
+      "4173": 1,
+      "2687": 1,
+      "4824": 2,
+      "3119": 1
+     }
+    },
+    "results/T2b_tabcsdi_budget/knee_scan.csv": {
+     "SNI|epochs_cap": {
+      "200": 3,
+      "400": 3,
+      "800": 3
+     },
+     "SNI|epochs_run": {
+      "9045": 1,
+      "18045": 1,
+      "36045": 1,
+      "4824": 1,
+      "9624": 1,
+      "19224": 1,
+      "4221": 1,
+      "8421": 1,
+      "16821": 1
+     },
+     "SNI|epochs_per_model": {
+      "201.0": 3,
+      "401.0": 3,
+      "801.0": 3
+     },
+     "TabCSDI|epochs_cap": {
+      "200": 3,
+      "400": 3,
+      "800": 3
+     },
+     "TabCSDI|epochs_run": {
+      "201": 3,
+      "401": 3,
+      "801": 3
+     },
+     "TabCSDI|epochs_per_model": {
+      "": 9
+     }
+    },
+    "results/T2d_device/C1_extra_cpu.csv": {
+     "unknown|epochs_run": {
+      "-1": 2
+     }
+    },
+    "results/T2d_device/C1_single_cpu.csv": {
+     "unknown|epochs_run": {
+      "-1": 3
+     }
+    },
+    "results/T2d_device/C2_conc_concrete.csv": {
+     "unknown|epochs_run": {
+      "-1": 13
+     }
+    },
+    "results/T2d_device/C2_conc_mimic.csv": {
+     "unknown|epochs_run": {
+      "-1": 13
+     }
+    },
+    "results/T2d_device/C3_mimic_cpu_seeds.csv": {
+     "unknown|epochs_run": {
+      "-1": 3
+     }
+    },
+    "results/T2d_device/cdc_scale_n1000.csv": {
+     "unknown|epochs_run": {
+      "-1": 1
+     }
+    },
+    "results/T2d_device/cdc_scale_n1500.csv": {
+     "unknown|epochs_run": {
+      "-1": 1
+     }
+    },
+    "results/T2d_device/cdc_scale_n500.csv": {
+     "unknown|epochs_run": {
+      "-1": 1
+     }
+    },
+    "results/T2d_device/harness_check.csv": {
+     "unknown|epochs_run": {
+      "-1": 1
+     }
+    },
+    "results/T2d_device/protocol_pairs.csv": {
+     "unknown|epochs_run": {
+      "-1": 24
+     }
+    },
+    "results/T2e_budget_panel/panel_TabCSDI.csv": {
+     "TabCSDI|epochs": {
+      "800": 35
+     }
+    }
+   },
+   "beyond_200": [
+    {
+     "file": "results/T2b_tabcsdi_budget/knee_scan.csv",
+     "method": "SNI",
+     "column": "epochs_cap",
+     "values": [
+      "400",
+      "800"
+     ]
+    }
+   ],
+   "csv_files_read": [
+    "results/T2b_smoke/smoke_gpu_AutoMPG-ComCri-Concrete.csv",
+    "results/T2b_smoke/smoke_gpu_CDC2022_TabCSDI.csv",
+    "results/T2b_tabcsdi_budget/budget_runs.csv",
+    "results/T2b_tabcsdi_budget/budget_runs_VOID_mixed_masks.csv",
+    "results/T2b_tabcsdi_budget/budget_summary.csv",
+    "results/T2b_tabcsdi_budget/budget_summary_VOID_mixed_masks.csv",
+    "results/T2b_tabcsdi_budget/epoch_probe_SNI.csv",
+    "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv",
+    "results/T2b_tabcsdi_budget/epoch_probe_all.csv",
+    "results/T2b_tabcsdi_budget/knee_scan.csv",
+    "results/T2d_device/C1_extra_cpu.csv",
+    "results/T2d_device/C1_single_cpu.csv",
+    "results/T2d_device/C2_conc_concrete.csv",
+    "results/T2d_device/C2_conc_mimic.csv",
+    "results/T2d_device/C3_mimic_cpu_seeds.csv",
+    "results/T2d_device/cdc_scale_n1000.csv",
+    "results/T2d_device/cdc_scale_n1500.csv",
+    "results/T2d_device/cdc_scale_n500.csv",
+    "results/T2d_device/harness_check.csv",
+    "results/T2d_device/protocol_pairs.csv",
+    "results/T2e_budget_panel/panel_TabCSDI.csv"
+   ],
+   "not_listed_not_opened": [
+    "results/T6_symmetry/leakage_recompute_TERMINATED/"
+   ]
+  },
+  "excluded_folder": {
+   "folder": "results/T6_symmetry/leakage_recompute_TERMINATED/",
+   "listed_or_opened": false,
+   "written_by": "experiments/t42_noOracle_recompute.py at 7dd2cbe8848d71ffadda6c49e48b96a55e42fe67",
+   "lines": {
+    "output folder": [
+     "experiments/t42_noOracle_recompute.py",
+     [
+      34
+     ]
+    ],
+    "training call": [
+     "experiments/t42_noOracle_recompute.py",
+     [
+      72,
+      73
+     ]
+    ],
+    "epoch count": [
+     "experiments/t42_leakage.py",
+     [
+      403
+     ]
+    ],
+    "patience": [
+     "experiments/t42_leakage.py",
+     [
+      404
+     ]
+    ],
+    "protocol cap": [
+     "configs/training_protocol.yaml",
+     "protocol.epochs.SNI"
+    ],
+    "epoch loops": [
+     "sni/imputer.py",
+     [
+      864,
+      1166
+     ]
+    ],
+    "accuracy exit": [
+     "sni/imputer.py",
+     [
+      1246
+     ]
+    ],
+    "patience exits": [
+     "sni/imputer.py",
+     [
+      963,
+      1242
+     ]
+    ]
+   },
+   "grid_commits": [
+    {
+     "commit": "07618767d613376e9c20cb47b56a943153a88241",
+     "sni_records": 2,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "099cbed2a35645a74389bd5e7d73284a05aca2ca",
+     "sni_records": 12,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "33e42e7583f52f428b68ebc9add9a6cb06a0bb52",
+     "sni_records": 4,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "3f71b02c274af3fb2cc19a4c3a78373938dd4a8f",
+     "sni_records": 3,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "60791216acfd4981011df8828cbe300945c01513",
+     "sni_records": 4,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "653578718a054b774883d7a000a9858bb48200bd",
+     "sni_records": 8,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "78f72b3381feafdec3ee2cf88d1d9dbe3e735c2c",
+     "sni_records": 1,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "7cc2b95ff2f8eecc668bbb87324c36da078c9566",
+     "sni_records": 1,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "88d0456ed235fc686acd178d31c05cd63b9cf5c2",
+     "sni_records": 29,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "8d0e0119e88f1ded3cd38400a9e9fb70cc56f4d3",
+     "sni_records": 3,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "8d777206dc9d608a7658ca1d454935b7e8b95956",
+     "sni_records": 2,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "9484f8e22c46c5d4239c40769e91707162b992d3",
+     "sni_records": 53,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "a5eae920afbe78cb1957095a5309fdf536e53a27",
+     "sni_records": 13,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "b6676c9d55be4f603a44dcd7b1e3f8c0b2877812",
+     "sni_records": 24,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "b9ff499b8a8743eea7f2a26e3b3e875623645ab6",
+     "sni_records": 62,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "df30afd5cb072d8786b6126d49519c290f1009b1",
+     "sni_records": 23,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "e171f170d68fad484b406f237815b917610bff51",
+     "sni_records": 23,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "f4113d3cf502eda5d1462273c9103a56717330da",
+     "sni_records": 3,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "f42ed735448f86616596cd610235a2a42d64ce8d",
+     "sni_records": 10,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    },
+    {
+     "commit": "ff99cbe18a48e843eadad6aff44a266cd830a524",
+     "sni_records": 5,
+     "in_repository": true,
+     "epoch_loops": [
+      847,
+      1149
+     ],
+     "range_cfg_epochs": [
+      847,
+      1149
+     ],
+     "categorical_loop": 1149,
+     "categorical_breaks": [
+      1226,
+      1230
+     ],
+     "accuracy_exit": [
+      1229
+     ],
+     "patience_exits": [
+      946,
+      1225
+     ],
+     "cfg_epochs_assignments": [],
+     "same_exit": true
+    }
+   ]
+  },
+  "training_loops": [
+   {
+    "loop": "TabCSDI, current",
+    "file": "baselines/TabCSDI_v1.py",
+    "loop_line": 438,
+    "loop_text": "for epoch in range(self.epochs):",
+    "step_line": 484,
+    "leaves_the_epoch_before_step": [],
+    "breaks_after_step": [
+     495
+    ]
+   },
+   {
+    "loop": "SNI continuous, current",
+    "file": "sni/imputer.py",
+    "loop_line": 864,
+    "loop_text": "for epoch in range(self.cfg.epochs):",
+    "step_line": 954,
+    "leaves_the_epoch_before_step": [],
+    "breaks_after_step": [
+     964
+    ]
+   },
+   {
+    "loop": "SNI categorical, current",
+    "file": "sni/imputer.py",
+    "loop_line": 1166,
+    "loop_text": "for epoch in range(self.cfg.epochs):",
+    "step_line": 1233,
+    "leaves_the_epoch_before_step": [],
+    "breaks_after_step": [
+     1243,
+     1247
+    ]
+   },
+   {
+    "loop": "TabCSDI, commit 7867006",
+    "file": "baselines/TabCSDI_v1.py at 7867006",
+    "loop_line": 438,
+    "loop_text": "for epoch in range(self.epochs):",
+    "step_line": 484,
+    "leaves_the_epoch_before_step": [],
+    "breaks_after_step": [
+     495
+    ]
+   },
+   {
+    "loop": "SNI continuous, commit 7867006",
+    "file": "sni/imputer.py at 7867006",
+    "loop_line": 847,
+    "loop_text": "for epoch in range(self.cfg.epochs):",
+    "step_line": 937,
+    "leaves_the_epoch_before_step": [],
+    "breaks_after_step": [
+     947
+    ]
+   },
+   {
+    "loop": "SNI categorical, commit 7867006",
+    "file": "sni/imputer.py at 7867006",
+    "loop_line": 1149,
+    "loop_text": "for epoch in range(self.cfg.epochs):",
+    "step_line": 1216,
+    "leaves_the_epoch_before_step": [],
+    "breaks_after_step": [
+     1226,
+     1230
+    ]
+   }
+  ]
+ },
+ "inputs": {
+  "baselines/TabCSDI_v1.py": "92f4b9e55765dea42b82eb6fefccb889a0c1f02fdf705cc02cde3df88395d039",
+  "experiments/budget_panel.py": "d32b431de975cc179cee4a52baf3cab599ea4afdd45e305a76229a360917c2a9",
+  "git show 07618767d613376e9c20cb47b56a943153a88241:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 099cbed2a35645a74389bd5e7d73284a05aca2ca:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 33e42e7583f52f428b68ebc9add9a6cb06a0bb52:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 3f71b02c274af3fb2cc19a4c3a78373938dd4a8f:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 60791216acfd4981011df8828cbe300945c01513:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 653578718a054b774883d7a000a9858bb48200bd:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 7867006:baselines/TabCSDI_v1.py": "14ef836e1019915be372400079e319b9009381c6b850432270cb0bcae5fd21db",
+  "git show 7867006:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 78f72b3381feafdec3ee2cf88d1d9dbe3e735c2c:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 7cc2b95ff2f8eecc668bbb87324c36da078c9566:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 7dd2cbe:configs/training_protocol.yaml": "ce25698670c1b53e354e72bd11d16aba0ba0e87fa93ce807111374f3a6c5b2f4",
+  "git show 7dd2cbe:experiments/t42_leakage.py": "ce63f6e379747cbf2746e41d365c15fa9995c5f3db0fa1705cee0d7e9b78b09d",
+  "git show 7dd2cbe:experiments/t42_noOracle_recompute.py": "1bc3075a26892df25b1c1ce521f5018bae4e44939642bc6d01a9573fa5a2bff7",
+  "git show 7dd2cbe:sni/imputer.py": "78101d6d8c7bd6b1014eedab8a304919df373fba90d5853c4d818bd614873cf8",
+  "git show 88d0456ed235fc686acd178d31c05cd63b9cf5c2:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 8d0e0119e88f1ded3cd38400a9e9fb70cc56f4d3:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 8d777206dc9d608a7658ca1d454935b7e8b95956:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show 9484f8e22c46c5d4239c40769e91707162b992d3:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show a5eae920afbe78cb1957095a5309fdf536e53a27:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show b6676c9d55be4f603a44dcd7b1e3f8c0b2877812:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show b9ff499b8a8743eea7f2a26e3b3e875623645ab6:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show df30afd5cb072d8786b6126d49519c290f1009b1:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show e171f170d68fad484b406f237815b917610bff51:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show f4113d3cf502eda5d1462273c9103a56717330da:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show f42ed735448f86616596cd610235a2a42d64ce8d:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show ff99cbe18a48e843eadad6aff44a266cd830a524:sni/imputer.py": "7a4e6e57da8c64d45b9c9c16dcfae042e245450051bfe6013b831b2ab39d1beb",
+  "git show r2-words:configs/training_protocol.yaml": "4071b44847cae38bb11a9e8c87e35f928186afa36395d6db57a179bc57e6b735",
+  "git show r2-words:docs/T42_leakage_rules.md": "4ed2732d3dc029e7d89157b086dbf1463da7e7704c2ab011f21c8c28ca8806c6",
+  "installed torch: torch/version.py": "3663be2739d58b664874b271ee94290ce4d2c5a8cc17e0b03edd1bbe083481fe",
+  "results/T2b_smoke/smoke_gpu_AutoMPG-ComCri-Concrete.csv": "761a3b8cf5b1a4aadc1a55739d3108f810cc9f010bd93a21a5e6e3db09a33ce7",
+  "results/T2b_smoke/smoke_gpu_CDC2022_TabCSDI.csv": "094a8a8d9a8a4dbfd4fbeca195e8899104c0c1718b9e52e856dba1c7e2b10850",
+  "results/T2b_tabcsdi_budget/budget_runs.csv": "82146380bcf48696610ab1dea58994f31b42aa037ac5cc903824eaaa93fe20bb",
+  "results/T2b_tabcsdi_budget/budget_runs_VOID_mixed_masks.csv": "06c2abce1120698d81c8164adb23a361f92820f49a0775a9155e7ba90e9601ef",
+  "results/T2b_tabcsdi_budget/budget_summary.csv": "c3e713aa10bb4c697a26a77360d93ad8cb87817602ae7c1307057468e231e9d4",
+  "results/T2b_tabcsdi_budget/budget_summary_VOID_mixed_masks.csv": "d043e6ac681efb8d2209819628a1fd3e55faa432b57e951f60db953fbd31c1a7",
+  "results/T2b_tabcsdi_budget/epoch_probe_SNI.csv": "2d9d04b456ee89a89f6f00fb7f4a4780d0b0ad894e6a763f13c2cb7513fae869",
+  "results/T2b_tabcsdi_budget/epoch_probe_TabCSDI.csv": "dfa6f0582d70d68a7770d2b2b0385f64040a50bf8a2334ff1f0a38fce7464cad",
+  "results/T2b_tabcsdi_budget/epoch_probe_all.csv": "ca3db95ebe471f2e51380f12c3207032044e7b4701cf363230c1b65de3f06183",
+  "results/T2b_tabcsdi_budget/knee_scan.csv": "5fdcbf5c3e45e60303c343f3f30ff81c7bf0bac72e4bd994155dfb2a01a2ddc5",
+  "results/T2d_device/C1_extra_cpu.csv": "5d5a7ae685d520485e74b861c44b2582351f546fcec57d13b22f221d4f03c0fd",
+  "results/T2d_device/C1_single_cpu.csv": "b003f0754edc2d6d5dba2ae0931f21693473d296af1bad148a75bc77d3a9268d",
+  "results/T2d_device/C2_conc_concrete.csv": "773281a9fd1c98adce909563717ae894a3ce72363a9f9146db54f816915fc48c",
+  "results/T2d_device/C2_conc_mimic.csv": "cc6d2a1cde368d9d087f51c7324f564567ca317acb54b1b758d2088706003592",
+  "results/T2d_device/C3_mimic_cpu_seeds.csv": "6631374f5380e77bb95ef5a77257d84ccba6c33e9236bbfe6b68e64bc09c36cf",
+  "results/T2d_device/cdc_scale_n1000.csv": "8505ea3462455a0447339bb25042f2be124569c8d6ad281af87f67816469c019",
+  "results/T2d_device/cdc_scale_n1500.csv": "a6a7a57e917fcfc5ba2e25f225a40c98f91dd64db5a8e970675300ec058553f2",
+  "results/T2d_device/cdc_scale_n500.csv": "1797ba2f0bae526c638130be52246403fed2c515f522dbb231878c1a12fe3ae1",
+  "results/T2d_device/harness_check.csv": "ed1649008fca1a41b86809d45c1c7f8da80d9c677b88b9d200c5ead82fbfb1c9",
+  "results/T2d_device/protocol_12pairs.csv": "e843f6ca4a342ed3fbb4cbb3053e7d8a0197954a91235af47f7614b0c296fb73",
+  "results/T2d_device/protocol_pairs.csv": "8df9162e6d05200ada5465a96b188b3d00099dcda86029357db976daf185f2fb",
+  "results/T2e_budget_panel/panel_TabCSDI.csv": "b880d36acb936ba9660dbefde83c33830b36b06a2a5230285665031a5fe7b0d2",
+  "sni/imputer.py": "aba64f38a03c43ec028c97a1564f643e8c0bf103ac70e9c17224eef6999bfdd5",
+  "tests/budget_sensitivity.py": "87044b1436ea46f14a72edd3a2b17a7688244f25f619057ae42dff9170ba007a",
+  "tests/device_placement.py": "d91e0d0319f3457440f08406e667a92f8a2281551ceace6cb68dba5b213547ad",
+  "tests/tabcsdi_epoch_probe.py": "9d9d34a296876d041a301ec0ce349bfd4ea52f2a6cd739e2f70d946560b8fed1",
+  "torch 2.9.1+cu128: torch/optim/lr_scheduler.py": "f0ab0a6ec222e2b9352628c7f68b743d9092a8c007d07eb90e46a0f2322be3ed"
+ },
+ "aggregates": {
+  "grid records, TabCSDI and SNI, MAR 30% (140 files)": {
+   "files": 140,
+   "sha256": "07a44d86556d8ecfe46ae11dab4f23ea401c6aab7e66ffef14f565f880e55df6",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  },
+  "epoch-key scan: JSON files of results/": {
+   "files": 6131,
+   "sha256": "14105e6671f535ea98959b95557db84e021b57e919fe27fef02722aa24ac8713",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  },
+  "grid run_config.json of the SNI runs": {
+   "files": 285,
+   "sha256": "71acf61bfebdab32fbeac6671934e7b07af155cfaefa4c93982e05442192d130",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

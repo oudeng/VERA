@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_MeanMode_legacy_s1",
+  "dataset": "NHANES",
+  "method": "MeanMode",
+  "mode": "legacy",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 0.03528618812561035,
+  "use_gpu": false,
+  "cont_NRMSE": 0.13958076562074032,
+  "cont_RMSE": 20.717094270403337,
+  "cont_MAE": 14.7102154817839,
+  "cont_MB": 0.10645145190260293,
+  "cont_R2": -0.0010563215447858764,
+  "cont_Spearman": 0.0,
+  "cat_Accuracy": 0.3516994115566417,
+  "cat_Macro-F1": 0.19444246632247345,
+  "cat_Cohen_kappa": 0.0,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

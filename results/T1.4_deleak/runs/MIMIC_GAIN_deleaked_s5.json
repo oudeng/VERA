@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_GAIN_deleaked_s5",
+  "dataset": "MIMIC",
+  "method": "GAIN",
+  "mode": "deleaked",
+  "seed": 5,
+  "status": "ok",
+  "runtime_sec": 116.1758439540863,
+  "use_gpu": false,
+  "cont_NRMSE": 0.19166553407354434,
+  "cont_RMSE": 14.9723036415896,
+  "cont_MAE": 12.044226568500294,
+  "cont_MB": 3.989799240486304,
+  "cont_R2": -1.622244918854449,
+  "cont_Spearman": 0.2985989723848799,
+  "cat_Accuracy": 0.24142907601796967,
+  "cat_Macro-F1": 0.17199035242760163,
+  "cat_Cohen_kappa": 0.0567749677945768,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

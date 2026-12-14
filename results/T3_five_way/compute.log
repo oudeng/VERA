@@ -1,0 +1,12 @@
+[ok] P cost MIMIC: 0.45s
+[ok] MIMIC seed 1  impute=19s  no_model=4
+[ok] MIMIC seed 2  impute=19s  no_model=4
+[ok] MIMIC seed 3  impute=15s  no_model=4
+[ok] MIMIC seed 5  impute=16s  no_model=4
+[ok] MIMIC seed 8  impute=16s  no_model=4
+[ok] P cost eICU: 0.18s
+[ok] eICU seed 1  impute=11s  no_model=4
+[ok] eICU seed 2  impute=13s  no_model=4
+[ok] eICU seed 3  impute=13s  no_model=4
+[ok] eICU seed 5  impute=12s  no_model=4
+[ok] eICU seed 8  impute=10s  no_model=4

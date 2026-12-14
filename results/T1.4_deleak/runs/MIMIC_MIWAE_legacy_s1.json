@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_MIWAE_legacy_s1",
+  "dataset": "MIMIC",
+  "method": "MIWAE",
+  "mode": "legacy",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 844.0922827720642,
+  "use_gpu": false,
+  "cont_NRMSE": 0.042465094336569004,
+  "cont_RMSE": 2.5444431263537624,
+  "cont_MAE": 1.7165263078049868,
+  "cont_MB": 0.1486994839702592,
+  "cont_R2": 0.8480656361576361,
+  "cont_Spearman": 0.8762882941162741,
+  "cat_Accuracy": 0.8057275627228275,
+  "cat_Macro-F1": 0.47756490557469744,
+  "cat_Cohen_kappa": 0.674737914664191,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

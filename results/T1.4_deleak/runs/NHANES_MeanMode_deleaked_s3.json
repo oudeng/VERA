@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_MeanMode_deleaked_s3",
+  "dataset": "NHANES",
+  "method": "MeanMode",
+  "mode": "deleaked",
+  "seed": 3,
+  "status": "ok",
+  "runtime_sec": 0.03572797775268555,
+  "use_gpu": false,
+  "cont_NRMSE": 0.13968267207126603,
+  "cont_RMSE": 20.723498634528973,
+  "cont_MAE": 14.717186195367606,
+  "cont_MB": 0.15571248858096112,
+  "cont_R2": -0.002159405400157577,
+  "cont_Spearman": 0.0,
+  "cat_Accuracy": 0.3516994115566417,
+  "cat_Macro-F1": 0.19444246632247345,
+  "cat_Cohen_kappa": 0.0,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

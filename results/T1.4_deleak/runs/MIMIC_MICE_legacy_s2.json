@@ -1,0 +1,23 @@
+{
+  "tag": "MIMIC_MICE_legacy_s2",
+  "dataset": "MIMIC",
+  "method": "MICE",
+  "mode": "legacy",
+  "seed": 2,
+  "status": "ok",
+  "runtime_sec": 10.606786966323853,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.08874944416056624,
+  "cont_RMSE": 5.165048200095892,
+  "cont_MAE": 3.357040328792164,
+  "cont_MB": -0.08092433559782669,
+  "cont_R2": 0.36154100499074876,
+  "cont_Spearman": 0.667642154814199,
+  "cat_Accuracy": 0.5881430952459794,
+  "cat_Macro-F1": 0.3107368748132959,
+  "cat_Cohen_kappa": 0.33188296195507955,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

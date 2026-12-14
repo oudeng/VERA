@@ -1,0 +1,21 @@
+{
+  "cont_NRMSE": 0.1542265184397856,
+  "cont_RMSE": 1540.7650817028737,
+  "cont_MAE": 1083.4577881834837,
+  "cont_MB": 278.2369478555067,
+  "cont_R2": -0.007590809362021343,
+  "cont_Spearman": 0.2562033001168182,
+  "n_cont_features": 12,
+  "n_cat_features": 0,
+  "n_features_total": 12,
+  "method": "MissForest",
+  "dataset": "eICU",
+  "mechanism": "MCAR",
+  "rate": 0.5,
+  "seed": 3,
+  "use_gpu": false,
+  "runtime_sec": 7.876693248748779,
+  "mask_md5": "1ce2b56850a2f7d1",
+  "training_protocol": "unaffected",
+  "early_stopping_disabled": false
+}

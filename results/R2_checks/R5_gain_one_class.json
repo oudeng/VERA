@@ -1,0 +1,157 @@
+{
+ "_doc": "Readout R5: GAIN runs whose output on a categorical column collapsed to a single class. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R5",
+ "title": "GAIN runs whose output on a categorical column collapsed to a single class",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "per_table": {
+   "value": {
+    "AutoMPG": {
+     "gain_runs": 45,
+     "runs_with_a_single_class_line": 5
+    },
+    "CDC2022": {
+     "gain_runs": 15,
+     "runs_with_a_single_class_line": 7
+    },
+    "ComCri": {
+     "gain_runs": 45,
+     "runs_with_a_single_class_line": 3
+    },
+    "Concrete": {
+     "gain_runs": 45,
+     "runs_with_a_single_class_line": 0
+    },
+    "MIMIC": {
+     "gain_runs": 45,
+     "runs_with_a_single_class_line": 0
+    },
+    "NHANES": {
+     "gain_runs": 45,
+     "runs_with_a_single_class_line": 28
+    },
+    "eICU": {
+     "gain_runs": 45,
+     "runs_with_a_single_class_line": 0
+    }
+   },
+   "source": [
+    "results/P2_main_grid/logs/cpu_shard_*.log"
+   ],
+   "key": "GAIN runs; runs with at least one distribution line listing one class (the comma-separated entries after the label, counted per categorical column)"
+  }
+ },
+ "assertions": [
+  {
+   "id": "all_gain",
+   "statement": "the CPU shard logs hold a result line for all 285 GAIN runs",
+   "holds": true,
+   "detail": 285
+  },
+  {
+   "id": "nhanes",
+   "statement": "GAIN runs on NHANES with a single-class column, of its runs: the approved text prints [28, 45]",
+   "holds": true,
+   "detail": {
+    "got": [
+     28,
+     45
+    ],
+    "approved": [
+     28,
+     45
+    ]
+   }
+  }
+ ],
+ "anchors": [],
+ "notes": [],
+ "tables": {
+  "per_table": {
+   "AutoMPG": {
+    "gain_runs": 45,
+    "runs_with_a_single_class_line": 5
+   },
+   "CDC2022": {
+    "gain_runs": 15,
+    "runs_with_a_single_class_line": 7
+   },
+   "ComCri": {
+    "gain_runs": 45,
+    "runs_with_a_single_class_line": 3
+   },
+   "Concrete": {
+    "gain_runs": 45,
+    "runs_with_a_single_class_line": 0
+   },
+   "MIMIC": {
+    "gain_runs": 45,
+    "runs_with_a_single_class_line": 0
+   },
+   "NHANES": {
+    "gain_runs": 45,
+    "runs_with_a_single_class_line": 28
+   },
+   "eICU": {
+    "gain_runs": 45,
+    "runs_with_a_single_class_line": 0
+   }
+  },
+  "single_class_runs": [
+   "AutoMPG_MNAR_10per_GAIN_s2",
+   "AutoMPG_MNAR_10per_GAIN_s8",
+   "AutoMPG_MNAR_30per_GAIN_s5",
+   "AutoMPG_MNAR_50per_GAIN_s1",
+   "AutoMPG_MNAR_50per_GAIN_s2",
+   "CDC2022_MAR_30per_GAIN_s1",
+   "CDC2022_MCAR_30per_GAIN_s1",
+   "CDC2022_REAL_PATTERN_GAIN_s1",
+   "CDC2022_REAL_PATTERN_GAIN_s2",
+   "CDC2022_REAL_PATTERN_GAIN_s3",
+   "CDC2022_REAL_PATTERN_GAIN_s5",
+   "CDC2022_REAL_PATTERN_GAIN_s8",
+   "ComCri_MAR_30per_GAIN_s8",
+   "ComCri_MCAR_50per_GAIN_s5",
+   "ComCri_MNAR_30per_GAIN_s8",
+   "NHANES_MAR_10per_GAIN_s1",
+   "NHANES_MAR_10per_GAIN_s5",
+   "NHANES_MAR_30per_GAIN_s8",
+   "NHANES_MAR_50per_GAIN_s2",
+   "NHANES_MAR_50per_GAIN_s3",
+   "NHANES_MAR_50per_GAIN_s5",
+   "NHANES_MAR_50per_GAIN_s8",
+   "NHANES_MCAR_10per_GAIN_s1",
+   "NHANES_MCAR_10per_GAIN_s2",
+   "NHANES_MCAR_10per_GAIN_s3",
+   "NHANES_MCAR_10per_GAIN_s5",
+   "NHANES_MCAR_10per_GAIN_s8",
+   "NHANES_MCAR_30per_GAIN_s1",
+   "NHANES_MCAR_30per_GAIN_s2",
+   "NHANES_MCAR_30per_GAIN_s8",
+   "NHANES_MCAR_50per_GAIN_s1",
+   "NHANES_MCAR_50per_GAIN_s3",
+   "NHANES_MCAR_50per_GAIN_s8",
+   "NHANES_MNAR_10per_GAIN_s1",
+   "NHANES_MNAR_10per_GAIN_s2",
+   "NHANES_MNAR_10per_GAIN_s3",
+   "NHANES_MNAR_10per_GAIN_s5",
+   "NHANES_MNAR_10per_GAIN_s8",
+   "NHANES_MNAR_30per_GAIN_s2",
+   "NHANES_MNAR_50per_GAIN_s1",
+   "NHANES_MNAR_50per_GAIN_s2",
+   "NHANES_MNAR_50per_GAIN_s5",
+   "NHANES_MNAR_50per_GAIN_s8"
+  ]
+ },
+ "inputs": {},
+ "aggregates": {
+  "grid CPU shard logs": {
+   "files": 12,
+   "sha256": "9b7c2023f01d60961701451c9e8e7bbadb0ec8108462bc8433cf79891e40cb12",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

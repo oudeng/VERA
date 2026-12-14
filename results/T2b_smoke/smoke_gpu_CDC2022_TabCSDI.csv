@@ -1,0 +1,2 @@
+cont_NRMSE,cont_RMSE,cont_MAE,cont_MB,cont_R2,cont_Spearman,cat_Accuracy,cat_Macro-F1,cat_Cohen_kappa,n_cont_features,n_cat_features,n_features_total,method,dataset,seed,runtime_sec,status,problems,r0_context,training_protocol,epochs_configured,early_stopping_disabled
+0.15890998726644143,7.136254046677146,4.588656652423312,-0.560415828698779,0.26976254864967014,0.4621918399062454,0.7578148148148147,0.44499800655541516,0.08065623537686296,7,30,37,TabCSDI,CDC2022,1,2014.931993484497,ok,,,p2c_option_d,200,True

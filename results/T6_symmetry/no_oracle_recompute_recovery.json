@@ -1,0 +1,81 @@
+{
+ "axis": "recovery",
+ "cold_loaded": false,
+ "cells": {
+  "linear_gaussian_s2025": {
+   "train_sec": 673.2,
+   "total_sec": 683.7,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.09611652814217742
+  },
+  "linear_gaussian_s2026": {
+   "train_sec": 746.0,
+   "total_sec": 757.2,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.07067598113352741
+  },
+  "linear_gaussian_s2027": {
+   "train_sec": 631.9,
+   "total_sec": 644.5,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.06755208771614496
+  },
+  "linear_gaussian_s2028": {
+   "train_sec": 627.8,
+   "total_sec": 637.8,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.07100750355864549
+  },
+  "linear_gaussian_s2029": {
+   "train_sec": 626.3,
+   "total_sec": 635.9,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.05131911407704359
+  },
+  "nonlinear_mixed_s2025": {
+   "train_sec": 646.0,
+   "total_sec": 656.7,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.11125916569765071
+  },
+  "nonlinear_mixed_s2026": {
+   "train_sec": 646.7,
+   "total_sec": 656.6,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.06064471472440788
+  },
+  "nonlinear_mixed_s2027": {
+   "train_sec": 642.0,
+   "total_sec": 651.9,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.22006187971350372
+  },
+  "nonlinear_mixed_s2028": {
+   "train_sec": 653.1,
+   "total_sec": 664.4,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.05660842216564255
+  },
+  "nonlinear_mixed_s2029": {
+   "train_sec": 686.5,
+   "total_sec": 698.0,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.12519558613387188
+  },
+  "interaction_xor_s2025": {
+   "train_sec": 627.2,
+   "total_sec": 632.9,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.010782216807946582
+  },
+  "interaction_xor_s2026": {
+   "train_sec": 636.7,
+   "total_sec": 642.1,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.02366107076499413
+  },
+  "interaction_xor_s2027": {
+   "train_sec": 633.2,
+   "total_sec": 638.6,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.016224587307833938
+  },
+  "interaction_xor_s2028": {
+   "train_sec": 648.5,
+   "total_sec": 654.1,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.01620138872940924
+  },
+  "interaction_xor_s2029": {
+   "train_sec": 683.8,
+   "total_sec": 690.1,
+   "fresh_oracle_vs_archived_max_abs_diff": 0.01407288962949238
+  }
+ }
+}

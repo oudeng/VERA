@@ -1,0 +1,107 @@
+{
+ "provenance": {
+  "code_SNI_commit": "5a4b78efeda92f357e6dcbae0fd103aeab3953e6",
+  "script": "experiments/r2/ra6_case.py",
+  "generated": "2026-12-04T04:28:40+09:00",
+  "SNI_NUM_THREADS": "2",
+  "PYTHONHASHSEED": "2025",
+  "python": "3.10.19",
+  "numpy": "2.2.5",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2"
+ },
+ "case": {
+  "tag": "MIMIC_s5_interaction_inj",
+  "batch": "confirmatory",
+  "planned_order_in_batch": 1,
+  "dataset": "MIMIC",
+  "host_seed": 5,
+  "kind": "inj",
+  "condition": "interaction",
+  "target": "hemoglobin_min",
+  "partner": "SpO2_min",
+  "proxy_built_from": "partner: SpO2_min",
+  "construction_generation": "gen3-residualised",
+  "partner_fallback_rejected_names": [],
+  "meta_keys": [
+   "beta_residualisation",
+   "condition",
+   "construction_generation",
+   "dataset",
+   "host_seed",
+   "kind",
+   "n_target_rows",
+   "partner",
+   "partner_fallback_rejected",
+   "proxy_corr_with_target",
+   "sign_split_balance",
+   "tag",
+   "target",
+   "targets_ranked",
+   "wall_total_sec",
+   "wall_train_sec"
+  ],
+  "numeric_meta_keys_present": [
+   "beta_residualisation",
+   "proxy_corr_with_target",
+   "sign_split_balance",
+   "wall_total_sec",
+   "wall_train_sec"
+  ],
+  "scores_json_mtime_JST": "2026-08-27 23:42:10",
+  "log_ok_lines": 1,
+  "log_cached_lines": 0,
+  "log_partner_fallback_lines": 0
+ },
+ "null_run": "MIMIC_s5_interaction_null",
+ "scores_json_meta": {
+  "tag": "MIMIC_s5_interaction_inj",
+  "dataset": "MIMIC",
+  "host_seed": 5,
+  "kind": "inj",
+  "condition": "interaction",
+  "target": "hemoglobin_min",
+  "targets_ranked": [
+   "hemoglobin_min",
+   "creatinine_mg_dL",
+   "lactate_mmol_L"
+  ],
+  "partner": "SpO2_min",
+  "partner_fallback_rejected": [],
+  "construction_generation": "gen3-residualised",
+  "beta_residualisation": -0.258076,
+  "sign_split_balance": 0.1871,
+  "proxy_corr_with_target": 5.698663861315552e-16,
+  "wall_train_sec": 13780.6,
+  "wall_total_sec": 14169.3,
+  "n_target_rows": 12
+ },
+ "t42_leakage_sha256": "996e054032d31c8f3da75cc9fd87f3c5fa70f8055d1bd251e01fd9b33cc08ac6",
+ "construction_code": [
+  {
+   "file": "experiments/t42_leakage.py",
+   "lines": "145-160",
+   "what": "partner ranking (ascending |corr| for interaction)",
+   "text": "  145  def _partners_ranked(complete: pd.DataFrame, cont: list, t: str,\n  146                       mode: str) -> list:\n  147      \"\"\"Continuous partners ranked for the class: ascending |corr| for\n  148      interaction (want ~independent), descending for the discrepancy\n  149      control (want strong).\n  150      A ranked list, not a single pick: real columns can defeat a\n  151      construction's assertions (skew, ties), and the fallback is the next\n  152      candidate, deterministically, with the choice recorded in run meta.\"\"\"\n  153      tv = pd.to_numeric(complete[t], errors=\"coerce\").to_numpy(float)\n  154      cs = {}\n  155      for q in cont:\n  156          if q == t:\n  157              continue\n  158          qv = pd.to_numeric(complete[q], errors=\"coerce\").to_numpy(float)\n  159          cs[q] = abs(_corr(tv, qv))\n  160      return sorted(cs, key=cs.get, reverse=(mode == \"max\"))"
+  },
+  {
+   "file": "experiments/t42_leakage.py",
+   "lines": "163-215",
+   "what": "make_proxy: signature and the interaction branch",
+   "text": "  163  def make_proxy(cls: str, rho, t_vals: np.ndarray, q_vals, rng,\n  164                 info: dict | None = None) -> np.ndarray:\n  165      \"\"\"Build one proxy column; assert the class's defining property.\n  166      `info`, when given, receives construction provenance (P4N \u00a72.2):\n  167      generation tag, residualization beta, split balance.\"\"\"\n  168      zt = _z(t_vals)\n  169      n = len(zt)\n  170      if cls == \"exact\":\n  171          p = t_vals.copy().astype(float)\n  172          assert _corr(p, t_vals) > 0.9999, \"exact duplicate must correlate 1\"\n  173          return p\n  174      if cls == \"noisy\":\n  175          p = rho * zt + np.sqrt(1.0 - rho ** 2) * rng.standard_normal(n)\n  176          c = _corr(p, t_vals)\n  177          assert abs(c - rho) < 0.05, f\"noisy proxy corr {c:.3f} != rho {rho}\"\n  178          return p\n  179      if cls == \"interaction\":\n  180          zq = _z(q_vals)\n  181          # Median split, not sign-at-zero: real clinical columns are skewed,\n  182          # so sign(z_q) is imbalanced and E[z_t^2 sign(z_q)] != 0 even with\n  183          # q independent of t -- exactly how six workers died on 2026-08-25\n  184          # (the assertion below correctly refused the mislabeled proxy; the\n  185          # construction, not the guard, was wrong). A median split balances\n  186          # the +-1 mass regardless of shape, and with q independent of t the\n  187          # expectation factorises, so the parity argument needs no symmetry.\n  188          sgn = np.where(zq > float(np.median(zq)), 1.0, -1.0)\n  189          bal = abs(float(sgn.mean()))\n  190          assert bal < 0.20, f\"partner sign split imbalanced ({bal:.2f}; ties)\"\n  191          p = zt * sgn + 0.15 * rng.standard_normal(n)\n  192          # Linear residualization on t (2026-08-26, MIMIC_s3): the median\n  193          # split balances the sign mass, but clinical columns also couple at\n  194          # the variance level (heteroskedasticity), so E[z_t^2 sgn] can\n  195          # exceed the guard for EVERY partner. Removing the linear-in-t\n  196          # component makes marginal independence hold by construction;\n  197          # joint predictivity survives (p*sgn = z_t(1 - beta*sgn) + noise,\n  198          # |beta| < 1). The guards below verify rather than trust this.\n  199          beta = float(np.polyfit(zt, p, 1)[0])\n  200          p = p - beta * zt\n  201          if info is not None:\n  202              info.update({\"construction_generation\": \"gen3-residualized\",\n  203                           \"beta_residualisation\": round(beta, 6),\n  204                           \"sign_split_balance\": round(bal, 4)})\n  205          c = _corr(p, t_vals)\n  206          assert abs(c) < 0.10, f\"interaction proxy marginally corr {c:.3f}\"\n  207          joint = _corr(p * sgn, t_vals)\n  208          assert joint > 0.5, f\"interaction proxy not jointly predictive {joint:.3f}\"\n  209          # Non-degeneracy: with a t-correlated partner, z_t ~ z_q makes\n  210          # p ~ |z_q| -- a function of the partner alone (a disguised\n  211          # discrepancy control;\n  212          # marginal independence survives by parity and cannot catch this).\n  213          dg = _corr(p, np.abs(zq))\n  214          assert abs(dg) < 0.20, f\"interaction proxy degenerates to |partner| ({dg:.3f})\"\n  215          return p"
+  },
+  {
+   "file": "experiments/t42_leakage.py",
+   "lines": "349-377",
+   "what": "run_case: partner selection with fallback; permutation for the null",
+   "text": "  349          if cls in (\"interaction\", \"decoy\"):\n  350              ranked = _partners_ranked(complete, cont, t,\n  351                                        \"min\" if cls == \"interaction\" else \"max\")\n  352              proxy, last, rejected = None, None, []\n  353              cinfo: dict = {}\n  354              for q in ranked[:5]:\n  355                  qv = pd.to_numeric(complete[q], errors=\"coerce\"\n  356                                     ).to_numpy(float)\n  357                  try:\n  358                      proxy = make_proxy(cls, rho, tv, qv, rng, info=cinfo)\n  359                      meta[\"partner\"] = q\n  360                      break\n  361                  except AssertionError as exc:\n  362                      last = exc\n  363                      rejected.append({\"partner\": q, \"reason\": str(exc)})\n  364                      print(f\"[partner-fallback] {tag}: {q} rejected ({exc})\",\n  365                            flush=True)\n  366              if proxy is None:\n  367                  raise AssertionError(\n  368                      f\"{tag}: no admissible partner among first 5 ({last})\")\n  369              meta[\"partner_fallback_rejected\"] = rejected\n  370              meta.update(cinfo)               # P4N SS2.2: beta + generation\n  371          else:\n  372              meta[\"partner\"] = None\n  373              proxy = make_proxy(cls, rho, tv, None, rng)\n  374          if kind == \"null\":\n  375              nrng = np.random.default_rng(777 * host_seed\n  376                                           + hash(meta[\"condition\"]) % 997)\n  377              proxy = proxy[nrng.permutation(len(proxy))]"
+  },
+  {
+   "file": "experiments/t42_leakage.py",
+   "lines": "832-834",
+   "what": "confirmatory guard: every run carries the gen-3 marker",
+   "text": "  832              if mode == \"confirmatory\":\n  833                  assert gen3, (f\"{tag}: confirmatory run without the gen-3 \"\n  834                                f\"construction marker\")"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "tag": "NHANES_HyperImpute_deleaked_s8",
+  "dataset": "NHANES",
+  "method": "HyperImpute",
+  "mode": "deleaked",
+  "seed": 8,
+  "status": "ok",
+  "runtime_sec": 2337.6909749507904,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.09410597075179655,
+  "cont_RMSE": 16.69783650085326,
+  "cont_MAE": 11.140474076374124,
+  "cont_MB": -0.24109770092530675,
+  "cont_R2": 0.4404571337833899,
+  "cont_Spearman": 0.6486800968740593,
+  "cat_Accuracy": 0.6764290384471098,
+  "cat_Macro-F1": 0.6794705617633394,
+  "cat_Cohen_kappa": 0.4825127817839397,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

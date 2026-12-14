@@ -1,0 +1,95 @@
+{
+ "panel": "A",
+ "task": "in-hospital mortality (binary, C-10)",
+ "boot_seed": 20260827,
+ "cells": {
+  "LR|AUROC": {
+   "sni_mean": 0.7406,
+   "sni_rank": 4,
+   "best_other": "MissForest",
+   "best_other_mean": 0.7492,
+   "median_paired_delta_vs_best": -0.0138,
+   "delta_ci95": [
+    -0.0219,
+    0.0055
+   ]
+  },
+  "LR|AUPRC": {
+   "sni_mean": 0.4089,
+   "sni_rank": 5,
+   "best_other": "MissForest",
+   "best_other_mean": 0.4285,
+   "median_paired_delta_vs_best": -0.0309,
+   "delta_ci95": [
+    -0.0441,
+    0.0197
+   ]
+  },
+  "LR|Accuracy": {
+   "sni_mean": 0.8691,
+   "sni_rank": 5,
+   "best_other": "KNN",
+   "best_other_mean": 0.8726,
+   "median_paired_delta_vs_best": -0.0053,
+   "delta_ci95": [
+    -0.0053,
+    0.0035
+   ]
+  },
+  "LR|F1": {
+   "sni_mean": 0.5752,
+   "sni_rank": 5,
+   "best_other": "MissForest",
+   "best_other_mean": 0.5936,
+   "median_paired_delta_vs_best": -0.0114,
+   "delta_ci95": [
+    -0.0389,
+    -0.0045
+   ]
+  },
+  "XGB|AUROC": {
+   "sni_mean": 0.7487,
+   "sni_rank": 5,
+   "best_other": "MissForest",
+   "best_other_mean": 0.755,
+   "median_paired_delta_vs_best": -0.0074,
+   "delta_ci95": [
+    -0.0228,
+    0.0157
+   ]
+  },
+  "XGB|AUPRC": {
+   "sni_mean": 0.3945,
+   "sni_rank": 4,
+   "best_other": "MeanMode",
+   "best_other_mean": 0.4053,
+   "median_paired_delta_vs_best": 0.0048,
+   "delta_ci95": [
+    -0.0492,
+    0.0193
+   ]
+  },
+  "XGB|Accuracy": {
+   "sni_mean": 0.866,
+   "sni_rank": 2,
+   "best_other": "KNN",
+   "best_other_mean": 0.866,
+   "median_paired_delta_vs_best": -0.0053,
+   "delta_ci95": [
+    -0.0123,
+    0.014
+   ]
+  },
+  "XGB|F1": {
+   "sni_mean": 0.6169,
+   "sni_rank": 1,
+   "best_other": "KNN",
+   "best_other_mean": 0.6143,
+   "median_paired_delta_vs_best": -0.0001,
+   "delta_ci95": [
+    -0.0325,
+    0.034
+   ]
+  }
+ }
+}

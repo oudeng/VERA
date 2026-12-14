@@ -1,0 +1,522 @@
+{
+ "rules": "docs/T53_input_correction_rules.md SS5",
+ "registry": "docs/ground_truth_consumers.json",
+ "n_reads_found": 50,
+ "n_classified": 50,
+ "counts": {
+  "P": 16,
+  "L1": 12,
+  "L2": 6,
+  "L3": 2,
+  "L4": 1,
+  "L5": 4,
+  "SELF": 9,
+  "X": 0
+ },
+ "unregistered": [],
+ "defect_shape": [],
+ "stale_registry_entries": [],
+ "consumers": [
+  {
+   "file": "common/rowspace.py",
+   "line": 135,
+   "text": "tp = Path(table_dir) / f\"{ds}_complete.csv\"",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "pre-flight row-space check that a table and its mask describe the same rows; reads the table for identity only, before any run",
+   "reported_artifact": null,
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/build_eicu_cdc.py",
+   "line": 79,
+   "text": "raw = pd.read_csv(R0_DATA / \"eICU_complete.csv\")",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "builds data/derived/eICU_complete.csv from the R0 extract; this IS the producer of the ground-truth table",
+   "reported_artifact": "data/derived/eICU_complete.csv",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/build_eicu_cdc.py",
+   "line": 80,
+   "text": "rep = {\"source\": str(R0_DATA / \"eICU_complete.csv\"),",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "records the source path in the build report",
+   "reported_artifact": "data/derived/eicu_build_report.json",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/build_eicu_cdc.py",
+   "line": 294,
+   "text": "r = build_eicu(d / \"eICU_complete.csv\", d / \"eicu_build_report.json\")",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "output path of the eICU builder",
+   "reported_artifact": "data/derived/eICU_complete.csv",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/build_eicu_cdc.py",
+   "line": 299,
+   "text": "r = build_cdc(d / \"CDC2022_complete.csv\", d / \"CDC2022_realmissing.csv\",",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "output path of the CDC builder",
+   "reported_artifact": "data/derived/CDC2022_complete.csv",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/build_mimic.py",
+   "line": 201,
+   "text": "ap.add_argument(\"--out\", default=str(root / \"data\" / \"derived\" / \"MIMIC_complete.csv\"))",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "output path of the MIMIC builder",
+   "reported_artifact": "data/derived/MIMIC_complete.csv",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/build_nhanes.py",
+   "line": 252,
+   "text": "ap.add_argument(\"--out\", default=str(root / \"data\" / \"derived\" / \"NHANES_complete.csv\"))",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "output path of the NHANES builder",
+   "reported_artifact": "data/derived/NHANES_complete.csv",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/icu_schema_review.py",
+   "line": 115,
+   "text": "ap.add_argument(\"--mimic\", default=str(ROOT / \"data/derived/MIMIC_complete.csv\"))",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "schema review of the built tables; reports column roles, produces no audit object",
+   "reported_artifact": "results/T2b_schema_review",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/icu_schema_review.py",
+   "line": 116,
+   "text": "ap.add_argument(\"--eicu\", default=str(ROOT / \"data/derived/eICU_complete.csv\"))",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "schema review of the built tables; reports column roles, produces no audit object",
+   "reported_artifact": "results/T2b_schema_review",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/nhanes_mechanism.py",
+   "line": 123,
+   "text": "ap.add_argument(\"--complete\", default=str(ROOT / \"data/derived/NHANES_complete.csv\"))",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "measures the NHANES fasting mechanism on the unfiltered source; a data-layer description, not an audit object",
+   "reported_artifact": "results/T2b_nhanes_mechanism",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/update_datasets_yaml.py",
+   "line": 35,
+   "text": "\"csv\": DERIVED / \"MIMIC_complete.csv\",",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "writes configs/datasets.yaml complete_path entries",
+   "reported_artifact": "configs/datasets.yaml",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/update_datasets_yaml.py",
+   "line": 56,
+   "text": "\"csv\": DERIVED / \"eICU_complete.csv\",",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "writes configs/datasets.yaml complete_path entries",
+   "reported_artifact": "configs/datasets.yaml",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/update_datasets_yaml.py",
+   "line": 76,
+   "text": "\"csv\": DERIVED / \"NHANES_complete.csv\",",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "writes configs/datasets.yaml complete_path entries",
+   "reported_artifact": "configs/datasets.yaml",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/update_datasets_yaml.py",
+   "line": 97,
+   "text": "\"csv\": DERIVED / \"CDC2022_complete.csv\",",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "writes configs/datasets.yaml complete_path entries",
+   "reported_artifact": "configs/datasets.yaml",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/update_datasets_yaml.py",
+   "line": 112,
+   "text": "\"csv\": DERIVED / \"AutoMPG_complete.csv\",",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "writes configs/datasets.yaml complete_path entries",
+   "reported_artifact": "configs/datasets.yaml",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/update_datasets_yaml.py",
+   "line": 125,
+   "text": "\"csv\": DERIVED / \"ComCri_complete.csv\",",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "writes configs/datasets.yaml complete_path entries",
+   "reported_artifact": "configs/datasets.yaml",
+   "self_referential": false
+  },
+  {
+   "file": "data_layer/update_datasets_yaml.py",
+   "line": 135,
+   "text": "\"csv\": DERIVED / \"Concrete_complete.csv\",",
+   "kind": "path_read",
+   "classification": "P",
+   "why": "writes configs/datasets.yaml complete_path entries",
+   "reported_artifact": "configs/datasets.yaml",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/budget_panel.py",
+   "line": 57,
+   "text": "/ f\"{dataset}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "complete[feats].mask(mask_df) builds the masked table for the epoch-budget probe; the imputer receives the masked table",
+   "reported_artifact": "results/T2e_budget_panel",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/cdc_d_vs_n.py",
+   "line": 64,
+   "text": "/ f\"{DATASET}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "complete[feats].mask(mask_df) builds the masked table for the CDC d-vs-n probe",
+   "reported_artifact": "results/T2e_cdc_d_vs_n",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/cost_probe.py",
+   "line": 152,
+   "text": "/ f\"{ds}_complete.csv\")[cat + cont]",
+   "kind": "path_read",
+   "classification": "L2",
+   "why": "the withheld true values are the ablation readout's error target inside _ablate; this probe measures cost, and its numbers are timings, not audit objects",
+   "reported_artifact": "results/A3_cost_context",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/d_stability.py",
+   "line": 82,
+   "text": "/ f\"{dataset}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "complete[feats].mask(mask_df) builds the masked table; the imputer receives the masked table and X_complete=None",
+   "reported_artifact": "results/T2f_d_stability",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/faithfulness.py",
+   "line": 91,
+   "text": "/ f\"{ds}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "complete[feats].mask(mask_df) builds the masked table (L1); the same frame later supplies the withheld true values as the ablation matrix's error target (L2, faithfulness.py:174 truth = complete[f][miss]). The imputer receives the masked table with X_complete=None",
+   "reported_artifact": "results/T3_faithfulness A_*.csv",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/faithfulness.py",
+   "line": 159,
+   "text": "truth = pd.to_numeric(complete[f], errors=\"coerce\").to_numpy(float)[miss]",
+   "kind": "withheld_value_use",
+   "classification": "L2",
+   "why": "the withheld true values are the error target of the BEHAVIOURAL REFERENCE matrix A -- the yardstick every audit object is scored against by row-Spearman, not an object competing with them. A is therefore common to D, TAP and all four post-hoc readouts alike, and no object gains information another lacks. It is nonetheless a genuine use of withheld values in the DEFINITION of the reference (it makes A a prediction-accuracy sensitivity rather than a self-consistency one), which the ESM's data-lineage section states explicitly. Flagged as a candidate defect by an independent adversarial sweep on 2026-08-29; classified L2 here with this reason, and the disagreement is recorded rather than dropped.",
+   "reported_artifact": null,
+   "self_referential": false
+  },
+  {
+   "file": "experiments/faithfulness.py",
+   "line": 231,
+   "text": "/ f\"{ds}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L4",
+   "why": "the T3.2-R1 redundancy pre-check computes feature-level pooled |Pearson| ON THE COMPLETE TABLE, as its prospective specification states verbatim (docs/T32_R1_redundancy_precheck.md line 24). It selects an exclusion set applied SYMMETRICALLY to every audit object, so it confers no advantage on one object over another; it is nonetheless a genuine use of withheld values and is stated as such in the ESM",
+   "reported_artifact": "the redundancy-sensitivity analysis, ESM Table 27",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/pilot_r21.py",
+   "line": 82,
+   "text": "complete = pd.read_csv(SYNTH / f\"{stem}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L2",
+   "why": "the synthetic pilot's complete table supplies scoring truth; the recovery reference is the external generating graph G, and every object in the six-way comparison is scored the same way",
+   "reported_artifact": "results/T2.5_pilot",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/prior_attribution.py",
+   "line": 125,
+   "text": "/ f\"{dataset}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "load_real_case builds missing = complete[feats].mask(mask_df); compute_P then feeds the MASKED table to an imputer with max_iters=0, so TAP_0 sees only the initial completion",
+   "reported_artifact": "results/T2g_prior_attribution P_*.csv",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/run_grid.py",
+   "line": 125,
+   "text": "tpath = table_dir / f\"{dataset}_complete.csv\"",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "the production grid's load_case builds the masked table; every imputer receives it with X_complete=None",
+   "reported_artifact": "results/P2_main_grid",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t42_leakage.py",
+   "line": 315,
+   "text": "/ f\"{ds}_complete.csv\")[list(missing.columns)]",
+   "kind": "path_read",
+   "classification": "L3",
+   "why": "the injected leakage proxy is constructed from the attack target's true values; that is the leakage experiment's premise, and the proxy is fully observed for every audit object alike",
+   "reported_artifact": "results/T4_leakage",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t42_leakage.py",
+   "line": 413,
+   "text": "truth = pd.to_numeric(complete_i[f], errors=\"coerce\"",
+   "kind": "withheld_value_use",
+   "classification": "L3",
+   "why": "the attack target's true values are read to CONSTRUCT the injected proxy and to score the injection; that is the leakage experiment's premise, and the resulting proxy column is fully observed for every audit object alike",
+   "reported_artifact": null,
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t44_downstream.py",
+   "line": 67,
+   "text": "/ f\"{ds}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L5",
+   "why": "reads the downstream outcome label y, which is never masked, never a feature and never an imputer input; the feature table is masked separately",
+   "reported_artifact": "results/T4_downstream",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t4f_perm_on_sni.py",
+   "line": 91,
+   "text": "truth = complete[f].astype(str).to_numpy()[miss]",
+   "kind": "withheld_value_use",
+   "classification": "L2",
+   "why": "the withheld true values are the error target of the BEHAVIOURAL REFERENCE matrix A -- the yardstick every audit object is scored against by row-Spearman, not an object competing with them. A is therefore common to D, TAP and all four post-hoc readouts alike, and no object gains information another lacks. It is nonetheless a genuine use of withheld values in the DEFINITION of the reference (it makes A a prediction-accuracy sensitivity rather than a self-consistency one), which the ESM's data-lineage section states explicitly. Flagged as a candidate defect by an independent adversarial sweep on 2026-08-29; classified L2 here with this reason, and the disagreement is recorded rather than dropped.",
+   "reported_artifact": null,
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t4f_perm_on_sni.py",
+   "line": 106,
+   "text": "truth = pd.to_numeric(complete[f], errors=\"coerce\"",
+   "kind": "withheld_value_use",
+   "classification": "L2",
+   "why": "the withheld true values are the error target of the BEHAVIOURAL REFERENCE matrix A -- the yardstick every audit object is scored against by row-Spearman, not an object competing with them. A is therefore common to D, TAP and all four post-hoc readouts alike, and no object gains information another lacks. It is nonetheless a genuine use of withheld values in the DEFINITION of the reference (it makes A a prediction-accuracy sensitivity rather than a self-consistency one), which the ESM's data-lineage section states explicitly. Flagged as a candidate defect by an independent adversarial sweep on 2026-08-29; classified L2 here with this reason, and the disagreement is recorded rather than dropped.",
+   "reported_artifact": null,
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t4f_perm_on_sni.py",
+   "line": 293,
+   "text": "/ f\"{ds}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "builds mask_df and supplies the withheld true values as the permutation readout's error target (L2, t4f_perm_on_sni.py:91/106); the models are loaded from the archived faithfulness run",
+   "reported_artifact": "results/T4_perm_on_sni",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t4f_perm_on_sni.py",
+   "line": 436,
+   "text": "/ f\"{ds}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "same pattern in the real-table arm: mask_df construction plus the scoring truth for the permutation readout",
+   "reported_artifact": "results/T4_perm_on_sni",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t52_probe2.py",
+   "line": 107,
+   "text": "/ f\"{ds}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "builds mask_df for probe 2 and supplies the scoring truth; probe 2 permutes archived models with zero retraining",
+   "reported_artifact": "results/T5_probe2",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t52_probe2.py",
+   "line": 172,
+   "text": "truth = pd.to_numeric(complete[f], errors=\"coerce\").to_numpy(float)[miss]",
+   "kind": "withheld_value_use",
+   "classification": "L2",
+   "why": "the withheld true values are the error target of the BEHAVIOURAL REFERENCE matrix A -- the yardstick every audit object is scored against by row-Spearman, not an object competing with them. A is therefore common to D, TAP and all four post-hoc readouts alike, and no object gains information another lacks. It is nonetheless a genuine use of withheld values in the DEFINITION of the reference (it makes A a prediction-accuracy sensitivity rather than a self-consistency one), which the ESM's data-lineage section states explicitly. Flagged as a candidate defect by an independent adversarial sweep on 2026-08-29; classified L2 here with this reason, and the disagreement is recorded rather than dropped.",
+   "reported_artifact": null,
+   "self_referential": false
+  },
+  {
+   "file": "experiments/t53_tap_family.py",
+   "line": 57,
+   "text": "/ f\"{ds}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "inside initial_completion_input: builds missing = G[feats].mask(mask_df) and hands it to an imputer with max_iters=0, so the family variants receive the initial completion. THIS LINE IS THE 2026-08-29 CORRECTION; before it, the pre-mask table was fed to two variants directly",
+   "reported_artifact": "results/T5_family",
+   "self_referential": false
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 7,
+   "text": "says the family variants read data/derived_shuffled/{ds}_complete.csv, \"the",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 184,
+   "text": "G_full = pd.read_csv(TABLES / f\"{ds}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 245,
+   "text": "\"\"\"T6.0 A1: who writes *_complete.csv, and when relative to masking.\"\"\"",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 260,
+   "text": "\"order\": \"build -> data/derived_shuffled/{ds}_complete.csv -> mask \"",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 405,
+   "text": "\"`complete = pd.read_csv(.../{ds}_complete.csv)` fed \"",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 417,
+   "text": "\"source\": \"data/derived_shuffled/{ds}_complete.csv, the pre-mask \"",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 460,
+   "text": "gp = TABLES / f\"{ds}_complete.csv\"",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 550,
+   "text": "\"complete_ground_truth_path\": f\"data/derived_shuffled/{ds}_complete.csv\",",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "experiments/tap_lineage_audit.py",
+   "line": 552,
+   "text": "f\"data/derived_shuffled/{ds}_complete.csv\"),",
+   "kind": "path_read",
+   "classification": "SELF",
+   "why": "the lineage audit necessarily names and reads the ground-truth table in order to test every consumer against it; declared, not hidden",
+   "reported_artifact": "results/T6_lineage/",
+   "self_referential": true
+  },
+  {
+   "file": "missingness/real_pattern.py",
+   "line": 119,
+   "text": "complete = pd.read_csv(Path(a.table_dir) / f\"{a.dataset}_complete.csv\")",
+   "kind": "path_read",
+   "classification": "L1",
+   "why": "the real-pattern mask generator reads the complete table in order to apply a donor missingness pattern to it",
+   "reported_artifact": "data/masks/real_pattern",
+   "self_referential": false
+  },
+  {
+   "file": "reporting/audit_target_roles.py",
+   "line": 54,
+   "text": "/ f\"{ds}_complete.csv\", nrows=1).columns)",
+   "kind": "path_read",
+   "classification": "L5",
+   "why": "reads the column NAMES only (nrows=1) to audit variable roles",
+   "reported_artifact": "reporting/out/sec_esm_target_roles.tex",
+   "self_referential": false
+  },
+  {
+   "file": "sni/dataio.py",
+   "line": 17,
+   "text": "the corresponding *_complete.csv table.",
+   "kind": "path_read",
+   "classification": "L5",
+   "why": "docstring",
+   "reported_artifact": null,
+   "self_referential": false
+  },
+  {
+   "file": "sni/dataio.py",
+   "line": 84,
+   "text": "\"\"\"Infer target dtypes from *_complete.csv + variable lists.",
+   "kind": "path_read",
+   "classification": "L5",
+   "why": "infers target dtypes from the table's column dtypes; reads no cell value into any model",
+   "reported_artifact": null,
+   "self_referential": false
+  }
+ ],
+ "pass": true
+}

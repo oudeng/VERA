@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_KNN_deleaked_s1",
+  "dataset": "MIMIC",
+  "method": "KNN",
+  "mode": "deleaked",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 1034.6501426696777,
+  "use_gpu": false,
+  "cont_NRMSE": 0.08472186041470238,
+  "cont_RMSE": 5.791303865456672,
+  "cont_MAE": 3.5180649416941883,
+  "cont_MB": -0.016504302307514762,
+  "cont_R2": 0.5370830135593821,
+  "cont_Spearman": 0.7135578207185955,
+  "cat_Accuracy": 0.7549449761029614,
+  "cat_Macro-F1": 0.4091199358388782,
+  "cat_Cohen_kappa": 0.5824195626786884,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

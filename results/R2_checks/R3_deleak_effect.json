@@ -1,0 +1,583 @@
+{
+ "_doc": "Readout R3: Effect of the uniform interface in the paired de-leak study (MIMIC and NHANES, MAR 30%). Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R3",
+ "title": "Effect of the uniform interface in the paired de-leak study (MIMIC and NHANES, MAR 30%)",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "n_runs_ok": {
+   "value": 132,
+   "source": [
+    "results/T1.4_deleak/per_run.csv"
+   ],
+   "key": "rows with status ok"
+  },
+  "n_logs": {
+   "value": 142,
+   "source": [
+    "results/T1.4_deleak/**/*.log|out|err"
+   ],
+   "key": "log files of the study"
+  },
+  "equal_to_same_mode_meanmode": {
+   "value": [
+    [
+     "NHANES",
+     "HyperImpute",
+     "deleaked",
+     2
+    ]
+   ],
+   "source": [
+    "results/T1.4_deleak/per_run.csv"
+   ],
+   "key": "runs equal to the MeanMode run of the same table, mode and seed on every cont_*/cat_* column (tolerance 1e-12, two empty cells equal)"
+  },
+  "l5_vs_legacy_meanmode_max_abs_diff": {
+   "value": 0.049261036678361,
+   "source": [
+    "results/T1.4_deleak/per_run.csv"
+   ],
+   "key": "max |difference| over the cont_*/cat_* columns between legacy seed 5 and the legacy MeanMode run of seed 5 (a fact only, ruling H1-39 point 2)"
+  },
+  "fallback_runtime_sec": {
+   "value": {
+    "NHANES|HyperImpute|deleaked|2": 1800.1371150016785,
+    "NHANES|HyperImpute|legacy|5": 1800.274596452713
+   },
+   "source": [
+    "results/T1.4_deleak/per_run.csv"
+   ],
+   "key": "runtime_sec of the two runs (recorded, not asserted: ruling H1-39 point 3)"
+  },
+  "six_max_abs": {
+   "value": 1.780618993467219,
+   "source": [
+    "results/T1.4_deleak/per_run.csv"
+   ],
+   "key": "max |NRMSE_delta_pct = 100 (deleaked - legacy) / |legacy| of the seed means| over the six (NHANES, MICE)",
+   "printed": "1.8",
+   "rounding": "upper bound, one decimal (ruling H1-13)"
+  },
+  "gain_max_abs": {
+   "value": 4.130956703004927,
+   "source": [
+    "results/T1.4_deleak/per_run.csv"
+   ],
+   "key": "max |NRMSE_delta_pct = 100 (deleaked - legacy) / |legacy| of the seed means| for GAIN (MIMIC)",
+   "printed": "4.2",
+   "rounding": "upper bound, one decimal (ruling H1-13)"
+  },
+  "tabcsdi": {
+   "value": [
+    -38.10576596531943,
+    -72.57565666949033
+   ],
+   "source": [
+    "results/T1.4_deleak/per_run.csv"
+   ],
+   "key": "NRMSE_delta_pct = 100 (deleaked - legacy) / |legacy| of the seed means, TabCSDI, MIMIC then NHANES",
+   "printed": [
+    "-38",
+    "-73"
+   ],
+   "rounding": "half-up, whole percent"
+  },
+  "hyperimpute_nhanes": {
+   "value": [
+    -0.5635607864494959,
+    -0.06501791159170327
+   ],
+   "source": [
+    "results/T1.4_deleak/per_run.csv"
+   ],
+   "key": "NRMSE_delta_pct = 100 (deleaked - legacy) / |legacy| of the seed means, NHANES HyperImpute: all runs; seeds 2 and 5 removed in both modes",
+   "printed": [
+    "-0.56",
+    "-0.07"
+   ],
+   "rounding": "half-up, two decimals"
+  }
+ },
+ "assertions": [
+  {
+   "id": "reproduce",
+   "statement": "the seed means and delta_pct (aggregate_impact.py) reproduce impact_table.csv",
+   "holds": true,
+   "detail": {
+    "rows": 16,
+    "values": 240,
+    "max_abs_diff": 1.8127860323957634e-14,
+    "unmatched": []
+   }
+  },
+  {
+   "id": "design",
+   "statement": "two tables, the eight baselines on each",
+   "holds": true,
+   "detail": [
+    [
+     "MIMIC",
+     "GAIN"
+    ],
+    [
+     "MIMIC",
+     "HyperImpute"
+    ],
+    [
+     "MIMIC",
+     "KNN"
+    ],
+    [
+     "MIMIC",
+     "MICE"
+    ],
+    [
+     "MIMIC",
+     "MIWAE"
+    ],
+    [
+     "MIMIC",
+     "MeanMode"
+    ],
+    [
+     "MIMIC",
+     "MissForest"
+    ],
+    [
+     "MIMIC",
+     "TabCSDI"
+    ],
+    [
+     "NHANES",
+     "GAIN"
+    ],
+    [
+     "NHANES",
+     "HyperImpute"
+    ],
+    [
+     "NHANES",
+     "KNN"
+    ],
+    [
+     "NHANES",
+     "MICE"
+    ],
+    [
+     "NHANES",
+     "MIWAE"
+    ],
+    [
+     "NHANES",
+     "MeanMode"
+    ],
+    [
+     "NHANES",
+     "MissForest"
+    ],
+    [
+     "NHANES",
+     "TabCSDI"
+    ]
+   ]
+  },
+  {
+   "id": "seeds",
+   "statement": "seeds of KNN and of TabCSDI on the two tables (MIMIC, NHANES): the approved text prints [[2, 2], [1, 1]]",
+   "holds": true,
+   "detail": {
+    "got": [
+     [
+      2,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "approved": [
+     [
+      2,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "anchor: time limit of the study",
+   "statement": "results/T1.4_deleak/run_impact_study.py contains the line '\"HyperImpute\": {\"timeout\": 1800}' exactly 1 time(s)",
+   "holds": true,
+   "detail": [
+    86
+   ]
+  },
+  {
+   "id": "fallback_runs_from_logs",
+   "statement": "the runs whose log carries a timeout or failure warning (any log of the study, run logs and stage logs): the approved text prints [('NHANES', 'HyperImpute', 'deleaked', 2), ('NHANES', 'HyperImpute', 'legacy', 5)]",
+   "holds": true,
+   "detail": {
+    "got": [
+     [
+      "NHANES",
+      "HyperImpute",
+      "deleaked",
+      2
+     ],
+     [
+      "NHANES",
+      "HyperImpute",
+      "legacy",
+      5
+     ]
+    ],
+    "approved": [
+     [
+      "NHANES",
+      "HyperImpute",
+      "deleaked",
+      2
+     ],
+     [
+      "NHANES",
+      "HyperImpute",
+      "legacy",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "logs_1800",
+   "statement": "each of the two logs carries the warning that HyperImpute timed out after 1,800 s and returned the mean/mode fallback",
+   "holds": true,
+   "detail": {
+    "results/T1.4_deleak/logs/NHANES_HyperImpute_deleaked_s2.log": [
+     {
+      "line": 1,
+      "timed_out_after_s": 1800,
+      "fallback": true,
+      "failed": false
+     }
+    ],
+    "results/T1.4_deleak/logs/NHANES_HyperImpute_legacy_s5.log": [
+     {
+      "line": 1,
+      "timed_out_after_s": 1800,
+      "fallback": true,
+      "failed": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "unique",
+   "statement": "one row per (table, method, mode, seed)",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "d2_content",
+   "statement": "de-leaked seed 2 equals the MeanMode run of the same mode and seed, metric for metric",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "l5_content",
+   "statement": "legacy seed 5 equals the MeanMode run of the de-leaked mode and the same seed, metric for metric (the wrapper fills with the observed mean/mode, which is what de-leaked MeanMode does)",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "six",
+   "statement": "six of the eight baselines remain without TabCSDI and GAIN",
+   "holds": true,
+   "detail": [
+    "HyperImpute",
+    "KNN",
+    "MICE",
+    "MIWAE",
+    "MeanMode",
+    "MissForest"
+   ]
+  },
+  {
+   "id": "six",
+   "statement": "at most ... for six of the eight baselines (percent): the approved text prints 1.8",
+   "holds": true,
+   "detail": {
+    "got": "1.8",
+    "approved": "1.8"
+   }
+  },
+  {
+   "id": "six_where",
+   "statement": "attained by (appendix C): the approved text prints ['NHANES', 'MICE']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "NHANES",
+     "MICE"
+    ],
+    "approved": [
+     "NHANES",
+     "MICE"
+    ]
+   }
+  },
+  {
+   "id": "gain",
+   "statement": "at most ... for GAIN (percent): the approved text prints 4.2",
+   "holds": true,
+   "detail": {
+    "got": "4.2",
+    "approved": "4.2"
+   }
+  },
+  {
+   "id": "gain_where",
+   "statement": "attained on (appendix C): the approved text prints MIMIC",
+   "holds": true,
+   "detail": {
+    "got": "MIMIC",
+    "approved": "MIMIC"
+   }
+  },
+  {
+   "id": "tabcsdi_printed",
+   "statement": "TabCSDI with one seed (percent): the approved text prints ['-38', '-73']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "-38",
+     "-73"
+    ],
+    "approved": [
+     "-38",
+     "-73"
+    ]
+   }
+  },
+  {
+   "id": "tabcsdi_seeds",
+   "statement": "seeds of TabCSDI in the study: the approved text prints 1",
+   "holds": true,
+   "detail": {
+    "got": 1,
+    "approved": 1
+   }
+  },
+  {
+   "id": "knn_seeds",
+   "statement": "seeds of KNN in the study: the approved text prints 2",
+   "holds": true,
+   "detail": {
+    "got": 2,
+    "approved": 2
+   }
+  },
+  {
+   "id": "hyperimpute_printed",
+   "statement": "NHANES HyperImpute, with the two runs and without (percent): the approved text prints ['-0.56', '-0.07']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "-0.56",
+     "-0.07"
+    ],
+    "approved": [
+     "-0.56",
+     "-0.07"
+    ]
+   }
+  }
+ ],
+ "anchors": [
+  {
+   "label": "time limit of the study",
+   "file": "results/T1.4_deleak/run_impact_study.py",
+   "needle": "\"HyperImpute\": {\"timeout\": 1800}",
+   "lines": [
+    86
+   ],
+   "expected_count": 1
+  }
+ ],
+ "notes": [],
+ "tables": {
+  "n_seeds": {
+   "MIMIC|MeanMode": 5,
+   "MIMIC|KNN": 2,
+   "MIMIC|MICE": 5,
+   "MIMIC|MissForest": 5,
+   "MIMIC|GAIN": 5,
+   "MIMIC|MIWAE": 5,
+   "MIMIC|HyperImpute": 5,
+   "MIMIC|TabCSDI": 1,
+   "NHANES|MeanMode": 5,
+   "NHANES|KNN": 2,
+   "NHANES|MICE": 5,
+   "NHANES|MissForest": 5,
+   "NHANES|GAIN": 5,
+   "NHANES|MIWAE": 5,
+   "NHANES|HyperImpute": 5,
+   "NHANES|TabCSDI": 1
+  },
+  "timeout_or_failure_warnings": {
+   "results/T1.4_deleak/logs/NHANES_HyperImpute_deleaked_s2.log": [
+    {
+     "line": 1,
+     "timed_out_after_s": 1800,
+     "fallback": true,
+     "failed": false
+    }
+   ],
+   "results/T1.4_deleak/logs/NHANES_HyperImpute_legacy_s5.log": [
+    {
+     "line": 1,
+     "timed_out_after_s": 1800,
+     "fallback": true,
+     "failed": false
+    }
+   ]
+  },
+  "other_lines_with_the_p9h0b_b2_words": [
+   {
+    "file": "results/T1.4_deleak/stage_cheap.log",
+    "line": 2,
+    "words": [
+     "failed"
+    ],
+    "failed_count": 0,
+    "shape": "[TN.N] ok=N skipped=N failed=N"
+   },
+   {
+    "file": "results/T1.4_deleak/stage_hyper_nhanes.log",
+    "line": 14,
+    "words": [
+     "timeout"
+    ],
+    "failed_count": null,
+    "shape": "error_job.get_result(self.timeout)"
+   },
+   {
+    "file": "results/T1.4_deleak/stage_hyper_nhanes2.log",
+    "line": 2,
+    "words": [
+     "failed"
+    ],
+    "failed_count": 0,
+    "shape": "[TN.N] ok=N skipped=N failed=N"
+   },
+   {
+    "file": "results/T1.4_deleak/stage_knn.log",
+    "line": 2,
+    "words": [
+     "failed"
+    ],
+    "failed_count": 0,
+    "shape": "[TN.N] ok=N skipped=N failed=N"
+   },
+   {
+    "file": "results/T1.4_deleak/stage_mice_hs0.log",
+    "line": 2,
+    "words": [
+     "failed"
+    ],
+    "failed_count": 0,
+    "shape": "[TN.N] ok=N skipped=N failed=N"
+   },
+   {
+    "file": "results/T1.4_deleak/stage_miwae.log",
+    "line": 2,
+    "words": [
+     "failed"
+    ],
+    "failed_count": 0,
+    "shape": "[TN.N] ok=N skipped=N failed=N"
+   },
+   {
+    "file": "results/T1.4_deleak/stage_tabcsdi_cpu.log",
+    "line": 2,
+    "words": [
+     "failed"
+    ],
+    "failed_count": 0,
+    "shape": "[TN.N] ok=N skipped=N failed=N"
+   }
+  ],
+  "nrmse_delta_pct_now": {
+   "MIMIC|MeanMode": 1.203890077077063,
+   "MIMIC|KNN": 0.01620088007119392,
+   "MIMIC|MICE": -1.392067570792434,
+   "MIMIC|MissForest": 0.0,
+   "MIMIC|GAIN": 4.130956703004927,
+   "MIMIC|MIWAE": 0.0,
+   "MIMIC|HyperImpute": -0.7666404375973304,
+   "MIMIC|TabCSDI": -38.10576596531943,
+   "NHANES|MeanMode": 0.07300894938677031,
+   "NHANES|KNN": 0.24627543135228822,
+   "NHANES|MICE": 1.780618993467219,
+   "NHANES|MissForest": 0.0,
+   "NHANES|GAIN": 0.10811151328155591,
+   "NHANES|MIWAE": 0.0,
+   "NHANES|HyperImpute": -0.5635607864494959,
+   "NHANES|TabCSDI": -72.57565666949033
+  },
+  "nrmse_delta_pct_without_the_two": {
+   "MIMIC|MeanMode": 1.203890077077063,
+   "MIMIC|KNN": 0.01620088007119392,
+   "MIMIC|MICE": -1.392067570792434,
+   "MIMIC|MissForest": 0.0,
+   "MIMIC|GAIN": 4.130956703004927,
+   "MIMIC|MIWAE": 0.0,
+   "MIMIC|HyperImpute": -0.7666404375973304,
+   "MIMIC|TabCSDI": -38.10576596531943,
+   "NHANES|MeanMode": 0.07300894938677031,
+   "NHANES|KNN": 0.24627543135228822,
+   "NHANES|MICE": 1.780618993467219,
+   "NHANES|MissForest": 0.0,
+   "NHANES|GAIN": 0.10811151328155591,
+   "NHANES|MIWAE": 0.0,
+   "NHANES|HyperImpute": -0.06501791159170327,
+   "NHANES|TabCSDI": -72.57565666949033
+  },
+  "n_seeds_without_the_two": {
+   "MIMIC|MeanMode": 5,
+   "MIMIC|KNN": 2,
+   "MIMIC|MICE": 5,
+   "MIMIC|MissForest": 5,
+   "MIMIC|GAIN": 5,
+   "MIMIC|MIWAE": 5,
+   "MIMIC|HyperImpute": 5,
+   "MIMIC|TabCSDI": 1,
+   "NHANES|MeanMode": 5,
+   "NHANES|KNN": 2,
+   "NHANES|MICE": 5,
+   "NHANES|MissForest": 5,
+   "NHANES|GAIN": 5,
+   "NHANES|MIWAE": 5,
+   "NHANES|HyperImpute": 3,
+   "NHANES|TabCSDI": 1
+  }
+ },
+ "inputs": {
+  "results/T1.4_deleak/impact_table.csv": "d3e1aa1e215f404db025b3471c5a2c00c9cba59412bad972d3ada073a2d5ca06",
+  "results/T1.4_deleak/per_run.csv": "7666d7cd69854edb94c518aa90e9ea84fd486d21b4cd4dca6ffb0050282fe7a4",
+  "results/T1.4_deleak/run_impact_study.py": "f563a63b06370cf8e549225a086e3b11155d3e60f40ccc0445bae98f2aa7fe30"
+ },
+ "aggregates": {
+  "results/T1.4_deleak logs (*.log, *.out, *.err, every folder)": {
+   "files": 142,
+   "sha256": "b243147624d0a58c0d39870f0fd74a746ea75dc0489972aa9b690642163ac93e",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

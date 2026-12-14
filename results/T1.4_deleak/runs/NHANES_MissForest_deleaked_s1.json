@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_MissForest_deleaked_s1",
+  "dataset": "NHANES",
+  "method": "MissForest",
+  "mode": "deleaked",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 11.342779159545898,
+  "use_gpu": false,
+  "cont_NRMSE": 0.09160440016964418,
+  "cont_RMSE": 15.48059461433534,
+  "cont_MAE": 10.164451888624601,
+  "cont_MB": -0.25047447050630484,
+  "cont_R2": 0.488230551965533,
+  "cont_Spearman": 0.6877514568363106,
+  "cat_Accuracy": 0.6963299998928154,
+  "cat_Macro-F1": 0.6956426638291482,
+  "cat_Cohen_kappa": 0.495472174027605,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

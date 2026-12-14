@@ -1,0 +1,118 @@
+{
+ "regimes": [
+  "linear_gaussian",
+  "nonlinear_mixed",
+  "interaction_xor"
+ ],
+ "seeds": [
+  2025,
+  2026,
+  2027,
+  2028,
+  2029
+ ],
+ "n_cells": 15,
+ "per_variant_own_rows": {
+  "archived": {
+   "probe_mean_auroc": 0.9203511055060918,
+   "strongest_external": "Permutation-on-MissForest",
+   "strongest_external_mean_auroc": 0.9115783007548331,
+   "probe_minus_external": 0.008772804751258634,
+   "probe_at_least_external": true,
+   "all_object_means": {
+    "MissForest-importance": 0.887771,
+    "P-alone": 0.79712,
+    "Permutation-on-MissForest": 0.911578,
+    "Permutation-on-SNI": 0.920351,
+    "SHAP-on-MissForest": 0.902372,
+    "SNI-D": 0.771264
+   }
+  },
+  "refit_oracle": {
+   "probe_mean_auroc": 0.9223225628908488,
+   "strongest_external": "Permutation-on-MissForest",
+   "strongest_external_mean_auroc": 0.9115783007548331,
+   "probe_minus_external": 0.010744262136015648,
+   "probe_at_least_external": true,
+   "all_object_means": {
+    "MissForest-importance": 0.887771,
+    "P-alone": 0.79712,
+    "Permutation-on-MissForest": 0.911578,
+    "Permutation-on-SNI": 0.922323,
+    "SHAP-on-MissForest": 0.902372,
+    "SNI-D": 0.771264
+   }
+  },
+  "refit_no_oracle": {
+   "probe_mean_auroc": 0.9165562946496814,
+   "strongest_external": "Permutation-on-MissForest",
+   "strongest_external_mean_auroc": 0.9115783007548331,
+   "probe_minus_external": 0.004977993894848209,
+   "probe_at_least_external": true,
+   "all_object_means": {
+    "MissForest-importance": 0.887771,
+    "P-alone": 0.79712,
+    "Permutation-on-MissForest": 0.911578,
+    "Permutation-on-SNI": 0.916556,
+    "SHAP-on-MissForest": 0.902372,
+    "SNI-D": 0.771264
+   }
+  }
+ },
+ "joint_rows": {
+  "strongest_external": "Permutation-on-MissForest",
+  "strongest_external_mean_auroc": 0.9115783007548331,
+  "means": {
+   "MissForest-importance": 0.887771,
+   "P-alone": 0.79712,
+   "Permutation-on-MissForest": 0.911578,
+   "Permutation-on-SNI[archived]": 0.920351,
+   "Permutation-on-SNI[refit_no_oracle]": 0.916556,
+   "Permutation-on-SNI[refit_oracle]": 0.922323,
+   "SHAP-on-MissForest": 0.902372,
+   "SNI-D": 0.771264
+  },
+  "probe_minus_external": {
+   "archived": 0.008772804751258634,
+   "refit_oracle": 0.010744262136015537,
+   "refit_no_oracle": 0.004977993894848209
+  },
+  "probe_at_least_external": {
+   "archived": true,
+   "refit_oracle": true,
+   "refit_no_oracle": true
+  }
+ },
+ "paired_no_oracle_vs_strongest_external": {
+  "comparator": "Permutation-on-MissForest",
+  "T_mean_of_seed_medians": 0.003873598369011244,
+  "ci95_T_seedboot": [
+   -0.0022680937818552183,
+   0.007407407407407441
+  ],
+  "exact_sign_enumeration": {
+   "observed_stat_mean_of_block_medians": 0.003873598369011244,
+   "effect_pooled_median": 0.006172839506172867,
+   "n_blocks": 5,
+   "n_flips": 32,
+   "p_two_sided": 0.375,
+   "p_one_sided_neg": 0.84375,
+   "floor_two_sided": 0.0625
+  },
+  "per_regime_median": {
+   "linear_gaussian": 0.05471698113207546,
+   "nonlinear_mixed": -0.025229357798165153,
+   "interaction_xor": 0.006172839506172867
+  },
+  "cells_favouring_probe": 10,
+  "cells_total": 15
+ },
+ "branch": {
+  "rule": "docs/T61_information_symmetry_rules.md addendum 2026-08-29c",
+  "own_rows_says": true,
+  "joint_rows_says": true,
+  "the_two_disagree": false,
+  "leg_iii": "STANDS",
+  "note": "both versions agree"
+ }
+}

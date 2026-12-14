@@ -1,0 +1,37 @@
+{
+ "dataset": "eICU",
+ "object": "SNI",
+ "seed": 1,
+ "mask": "MAR_30per",
+ "n_rows": 1430,
+ "n_features": 16,
+ "wall_train_impute_sec": 1614.25,
+ "wall_D_readout_sec": 0.0,
+ "wall_total_sec": 1614.25,
+ "environment": {
+  "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900K",
+  "mem_total_gb": 129.3,
+  "nproc_online": 32,
+  "threads_pinned": 1,
+  "cpu_topology": [
+   "CPU(s):                                  32",
+   "Model name:                              13th Gen Intel(R) Core(TM) i9-13900K",
+   "Thread(s) per core:                      2",
+   "Core(s) per socket:                      24"
+  ],
+  "cpu_note": "heterogeneous P/E cores: a lone single-thread process is scheduled on a performance core at full boost, so these walls are the P-core best case (observed contended-vs-lone ratio up to ~3.7x on this machine); cross-machine comparability is part of the SS6.4 contextualisation text",
+  "code_SNI_commit": "86ae84795fd005dc6db283295725131820560420-dirty",
+  "libraries": {
+   "numpy": "2.2.5",
+   "pandas": "2.3.3",
+   "scipy": "1.15.3",
+   "sklearn": "1.7.2",
+   "torch": "2.9.1+cu128",
+   "statsmodels": "0.14.6",
+   "xgboost": "3.1.3",
+   "shap": "0.48.0",
+   "hyperimpute": "unknown",
+   "matplotlib": "3.10.7"
+  }
+ }
+}

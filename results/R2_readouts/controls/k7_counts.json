@@ -1,0 +1,24 @@
+{
+ "provenance": {
+  "code_SNI_commit": "2b3fa4137938ceae0928bbeaf40e7bbce9f2dbbb",
+  "script": "experiments/r2/controls.py",
+  "generated": "2026-12-04T04:22:41+09:00",
+  "SNI_NUM_THREADS": "2",
+  "PYTHONHASHSEED": "2025",
+  "python": "3.10.19",
+  "numpy": "2.2.5",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2"
+ },
+ "planned_main_grid_SNI_runs": 285,
+ "SNI_run_dirs": 285,
+ "dependency_matrix_files": 285,
+ "lambda_per_head_files": 285,
+ "dirs_equal_planned": true,
+ "D_set_equal_planned": true,
+ "lambda_set_equal_planned": true,
+ "leakage_run_dirs": 138,
+ "metadata_tags": 138,
+ "leakage_set_equal_metadata": true
+}

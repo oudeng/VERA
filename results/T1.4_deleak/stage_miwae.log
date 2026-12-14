@@ -1,0 +1,2 @@
+[T1.4] 20 runs; methods=['MIWAE']; n_jobs=8
+[T1.4] ok=20 skipped=0 failed=0

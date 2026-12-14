@@ -1,0 +1,44 @@
+<private>/envs/sni/lib/python3.10/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+R0 reference bands available for 48 (method, dataset) pairs
+[ok         ] SNI/MIMIC                R2=   0.0889 NRMSE=0.12317 1952.0s
+<private>/envs/sni/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ok         ] TabCSDI/MIMIC            R2=  -0.0339 NRMSE=0.12790  319.6s
+[ok         ] SNI/eICU                 R2=  -0.0310 NRMSE=0.15929  980.4s
+<private>/envs/sni/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ok         ] TabCSDI/eICU             R2=  -0.6335 NRMSE=0.18020  160.9s
+[ok         ] SNI/NHANES               R2=   0.3484 NRMSE=0.08688 1895.7s
+<private>/envs/sni/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ok         ] TabCSDI/NHANES           R2=  -0.7633 NRMSE=0.12003  292.1s
+<private>/envs/sni/lib/python3.10/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+R0 reference bands available for 48 (method, dataset) pairs
+[ok         ] SNI/AutoMPG              R2=   0.6911 NRMSE=0.12518 21969.2s
+<private>/envs/sni/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ok         ] TabCSDI/AutoMPG          R2=   0.6802 NRMSE=0.12010   36.9s
+[ok         ] SNI/ComCri               R2=   0.6466 NRMSE=0.12488  834.5s
+<private>/envs/sni/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ok         ] TabCSDI/ComCri           R2=   0.7086 NRMSE=0.11289  294.8s
+[ok         ] SNI/Concrete             R2=  -0.1439 NRMSE=0.24706  123.5s
+<private>/envs/sni/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+[ok         ] TabCSDI/Concrete         R2=   0.3792 NRMSE=0.18065   75.0s
+wrote <workspace>/code_SNI/results/T2b_smoke/smoke_gpu_AutoMPG-ComCri-Concrete.csv (6 rows)
+
+======================================================================
+6 run(s) completed, 0 crashed, 0 implausible
+<private>/envs/sni/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+<private>/envs/sni/lib/python3.10/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+R0 reference bands available for 48 (method, dataset) pairs
+[ok         ] TabCSDI/CDC2022          R2=   0.2698 NRMSE=0.15891 2014.9s
+wrote <workspace>/code_SNI/results/T2b_smoke/smoke_gpu_CDC2022_TabCSDI.csv (1 rows)
+
+======================================================================
+1 run(s) completed, 0 crashed, 0 implausible

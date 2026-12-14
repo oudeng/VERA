@@ -1,0 +1,172 @@
+{
+ "provenance": {
+  "code_SNI_commit": "81429bcd3295e4c791954608c42f4b7265626c47",
+  "script": "experiments/r2/rb_controls.py",
+  "generated": "2026-12-04T09:19:02+09:00",
+  "SNI_NUM_THREADS": "2",
+  "PYTHONHASHSEED": "2025",
+  "python": "3.10.19",
+  "numpy": "2.2.5",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2"
+ },
+ "results": {
+  "ROWS": {
+   "pass": true,
+   "n_cells": 15,
+   "n_sets_equal": 15,
+   "n_counts_match": 15
+  },
+  "K1": {
+   "pass": true,
+   "cell": "linear_gaussian / 2025",
+   "seed": 2025,
+   "tables": {
+    "same_columns": true,
+    "same_shape": true,
+    "cont_cells_unequal": 0,
+    "cat_cells_unequal": 0,
+    "equal": true
+   },
+   "sequences_equal": true,
+   "sequences_detail": "55 steps equal",
+   "n_steps": 55,
+   "step_kinds": [
+    "clf",
+    "pmm"
+   ],
+   "n_cells": 24000
+  },
+  "K2": {
+   "pass": true,
+   "printed_recomputed": {
+    "T": "-0.027",
+    "ci_lo": "-0.059",
+    "ci_hi": "+0.004",
+    "p_exact": "0.188"
+   },
+   "printed_published": {
+    "T": "-0.027",
+    "ci_lo": "-0.059",
+    "ci_hi": "+0.004",
+    "p_exact": "0.188"
+   },
+   "printed_equal": true,
+   "exact_equal_T_ci_p": true,
+   "rewrite_blocks_equal_fam_recovery": true,
+   "n_blocks": 5,
+   "units_per_block": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "t_final_sha256_before": "fc262297547abcf793b5de9dbf525f81ae16a3d60a6c808c71ba0072894dac4c",
+   "t_final_sha256_after": "fc262297547abcf793b5de9dbf525f81ae16a3d60a6c808c71ba0072894dac4c"
+  },
+  "K3": {
+   "pass": true,
+   "pairs_ok": true,
+   "tap_rho_ok": true,
+   "max_pair_absdiff": 0.0,
+   "max_rho_absdiff": 0.0
+  },
+  "K5": {
+   "pass": true,
+   "original_rows": 504,
+   "original_archived_rows": 504,
+   "original_mismatches": [],
+   "n_original_mismatches": 0,
+   "confirmatory_rows": 72,
+   "confirmatory_archived_rows": 72,
+   "confirmatory_all_gen3": true,
+   "confirmatory_mismatches": [],
+   "n_confirmatory_mismatches": 0,
+   "n_thresholds": 164,
+   "va9_calibration_tags": [
+    "MIMIC_s3_calib6",
+    "eICU_s1_calib3",
+    "eICU_s1_calib4",
+    "eICU_s1_calib6",
+    "eICU_s2_calib0",
+    "eICU_s2_calib1",
+    "eICU_s2_calib3",
+    "eICU_s2_calib4",
+    "eICU_s3_calib0",
+    "eICU_s3_calib1",
+    "eICU_s3_calib6"
+   ]
+  },
+  "K5b": {
+   "pass": true,
+   "calibration_runs_written": 42,
+   "scratch_tree": "<private>/q95_base_K5b",
+   "child_thresholds": 34,
+   "reference_thresholds": 34,
+   "equal_to_calib_q95_OUT_plan": true,
+   "csv_sni_d_rows_checked": 96,
+   "csv_mismatches": [],
+   "method": "OBJECTS rebound to ['SNI-D'] in a separate process (rb_q95_rebound.py); t42_leakage.py unchanged"
+  },
+  "K6": {
+   "pass": true,
+   "tests": [
+    {
+     "test": "K6.1 y = 2*x1 + noise: x1 has the largest weight in y's row (x1 0.9930, x2 0.0070)",
+     "pass": true
+    },
+    {
+     "test": "K6.2 x1 times 10: M unchanged (max |diff| 2.60e-14, NaN pattern equal True)",
+     "pass": true
+    },
+    {
+     "test": "K6.3 one observed class: the row is undefined (all NaN) and counted",
+     "pass": true
+    },
+    {
+     "test": "K6.4 columns without missing values have no row (all NaN), not counted as visited",
+     "pass": true
+    }
+   ]
+  },
+  "R7": {
+   "report_only": true,
+   "MIMIC": {
+    "bytes_equal": true,
+    "mask_md5_equal_run_config": true,
+    "same_columns": true,
+    "same_shape": true,
+    "pythonhashseed_run_config": "2025",
+    "n_cont_cells": 39886,
+    "n_cont_cells_unequal": 0,
+    "max_abs_diff_cont": 0.0,
+    "n_cat_cells": 5698,
+    "n_cat_cells_unequal": 0
+   },
+   "eICU": {
+    "bytes_equal": true,
+    "mask_md5_equal_run_config": true,
+    "same_columns": true,
+    "same_shape": true,
+    "pythonhashseed_run_config": "2025",
+    "n_cont_cells": 20020,
+    "n_cont_cells_unequal": 0,
+    "max_abs_diff_cont": 0.0,
+    "n_cat_cells": 2860,
+    "n_cat_cells_unequal": 0
+   }
+  }
+ },
+ "gating": [
+  "ROWS",
+  "K1",
+  "K2",
+  "K3",
+  "K5",
+  "K5b",
+  "K6"
+ ],
+ "all_pass": true
+}

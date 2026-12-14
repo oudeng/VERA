@@ -1,0 +1,26 @@
+{
+ "panel": "B",
+ "dataset": "NHANES",
+ "task": "metabolic classification (6-class)",
+ "imputer": "TabCSDI",
+ "seed": 5,
+ "protocol_resolved": "fold_independent",
+ "n_train": 1793,
+ "n_test": 449,
+ "impute_wall_sec": 209.4,
+ "total_wall_sec": 209.9,
+ "metrics": {
+  "LR": {
+   "AUROC": 0.7789828526671569,
+   "AUPRC": 0.368185176472483,
+   "Accuracy": 0.40979955456570155,
+   "F1": 0.3509175517710554
+  },
+  "XGB": {
+   "AUROC": 0.8716600503360157,
+   "AUPRC": 0.5454845276700978,
+   "Accuracy": 0.5746102449888641,
+   "F1": 0.5273253431045873
+  }
+ }
+}

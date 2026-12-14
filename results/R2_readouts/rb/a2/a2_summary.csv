@@ -1,0 +1,6 @@
+# code_SNI_commit=81429bcd3295e4c791954608c42f4b7265626c47 script=experiments/r2/rb_a2_stability.py generated=2026-12-04T09:20:13+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+dataset,object,n_rows,rows,stability_mean,stability_min,top3_jaccard_mean,rho_with_P_mean,n_pairs
+MIMIC,MICE-coef,12,MAP_mmHg;lactate_mmol_L;creatinine_mg_dL;vasopressor_dose;SBP_min;DBP_min;HR_max;RespRate_max;SpO2_min;hemoglobin_min;sodium_min;urine_output_min,0.8436,0.8008,0.6628,0.6093,10
+MIMIC,SNI-D on MICE-coef's rows,12,MAP_mmHg;lactate_mmol_L;creatinine_mg_dL;vasopressor_dose;SBP_min;DBP_min;HR_max;RespRate_max;SpO2_min;hemoglobin_min;sodium_min;urine_output_min,0.935,0.9217,0.8328,0.7676,10
+eICU,MICE-coef,12,map_mmhg;lactate_mmol_l;creatinine_mg_dl;vasopressor_dose;sbp_min;dbp_min;hr_max;resprate_max;spo2_min;hemoglobin_min;sodium_min;urine_output_min,0.8652,0.8366,0.72,0.7236,10
+eICU,SNI-D on MICE-coef's rows,12,map_mmhg;lactate_mmol_l;creatinine_mg_dl;vasopressor_dose;sbp_min;dbp_min;hr_max;resprate_max;spo2_min;hemoglobin_min;sodium_min;urine_output_min,0.8927,0.8744,0.7886,0.7624,10

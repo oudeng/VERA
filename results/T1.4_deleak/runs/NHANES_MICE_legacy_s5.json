@@ -1,0 +1,23 @@
+{
+  "tag": "NHANES_MICE_legacy_s5",
+  "dataset": "NHANES",
+  "method": "MICE",
+  "mode": "legacy",
+  "seed": 5,
+  "status": "ok",
+  "runtime_sec": 2.251962661743164,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.13574162567122103,
+  "cont_RMSE": 23.317207829405923,
+  "cont_MAE": 15.246814225647302,
+  "cont_MB": -0.9090946490571008,
+  "cont_R2": -0.11868211234139456,
+  "cont_Spearman": 0.43190358759862557,
+  "cat_Accuracy": 0.5445191163703014,
+  "cat_Macro-F1": 0.5437678317288238,
+  "cat_Cohen_kappa": 0.2889978877423321,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

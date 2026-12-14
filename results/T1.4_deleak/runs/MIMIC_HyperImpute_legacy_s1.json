@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_HyperImpute_legacy_s1",
+  "dataset": "MIMIC",
+  "method": "HyperImpute",
+  "mode": "legacy",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 422.99140334129333,
+  "use_gpu": false,
+  "cont_NRMSE": 0.053219344087250854,
+  "cont_RMSE": 3.4381379142279616,
+  "cont_MAE": 2.2407490363218714,
+  "cont_MB": -0.003980042779712179,
+  "cont_R2": 0.7884607439973981,
+  "cont_Spearman": 0.836197636196776,
+  "cat_Accuracy": 0.6956935660121196,
+  "cat_Macro-F1": 0.3779929224734553,
+  "cat_Cohen_kappa": 0.5014374443385052,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

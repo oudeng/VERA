@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_MeanMode_legacy_s2",
+  "dataset": "MIMIC",
+  "method": "MeanMode",
+  "mode": "legacy",
+  "seed": 2,
+  "status": "ok",
+  "runtime_sec": 0.04919266700744629,
+  "use_gpu": false,
+  "cont_NRMSE": 0.1292770337801304,
+  "cont_RMSE": 9.089199388480399,
+  "cont_MAE": 6.721670479427477,
+  "cont_MB": 0.9750210739786773,
+  "cont_R2": -0.02696608616119948,
+  "cont_Spearman": 0.0,
+  "cat_Accuracy": 0.5062170932812344,
+  "cat_Macro-F1": 0.09951350900442632,
+  "cat_Cohen_kappa": 0.0,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

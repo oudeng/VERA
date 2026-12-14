@@ -1,0 +1,7 @@
+{
+  "tag": "interaction_xor_s2026",
+  "wall_train_sec": 3140.2,
+  "audit_sec": 26.7,
+  "D_max_abs_diff": 0.06144622652475157,
+  "n_targets": 6
+}

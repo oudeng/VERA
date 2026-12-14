@@ -1,0 +1,4 @@
+condition,n_hyperimpute,cuda_hidden_from_cpu_workers,tabcsdi_wall_sec,tabcsdi_impute_sec,gpu_mem_before_mib,gpu_mem_peak_mib,gpu_job_ok
+A_alone,0,False,330.6,328.92,3,3,True
+B_with_12_hyperimpute,12,False,961.2,958.92,5297,3,True
+C_with_12_hyperimpute_cuda_hidden,12,True,345.1,342.49,3,3,True

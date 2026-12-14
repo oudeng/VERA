@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_MissForest_legacy_s8",
+  "dataset": "NHANES",
+  "method": "MissForest",
+  "mode": "legacy",
+  "seed": 8,
+  "status": "ok",
+  "runtime_sec": 25.021552085876465,
+  "use_gpu": false,
+  "cont_NRMSE": 0.09167748269814871,
+  "cont_RMSE": 15.55273042224851,
+  "cont_MAE": 10.255903297993552,
+  "cont_MB": -0.23954748392078207,
+  "cont_R2": 0.4865527983997195,
+  "cont_Spearman": 0.6887770371688537,
+  "cat_Accuracy": 0.6919375756991114,
+  "cat_Macro-F1": 0.6903467312402287,
+  "cat_Cohen_kappa": 0.48845201123320564,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

@@ -1,0 +1,1122 @@
+{
+ "rules": "docs/T60_tap_lineage_audit_rules.md@ffb8e4f",
+ "code_commit": "6c97d824ae744ad99306a6b975a2da7c4769e63b",
+ "condition": "MAR@30%",
+ "archived_tap_seed": 1,
+ "initial_completion_rule": {
+  "function": "sni/imputer.py::SNIImputer._initial_stat_impute",
+  "rule": "sklearn IterativeImputer (MICE), max_iter=5, sample_posterior=False, initial_strategy='mean', random_state=cfg.seed; categoricals integer-encoded before and decoded after",
+  "fitted_on": "the masked feature table passed to impute(), all rows; there is no train/test split at this stage, because the faithfulness axis operates on one table",
+  "target_column_can_enter": false,
+  "target_column_evidence": "the feature list is schema.categorical_vars + schema.continuous_vars, which excludes the downstream target (audited separately over all 2,565 grid runs: 0 violations)",
+  "source": "    def _initial_stat_impute(self, X_missing: pd.DataFrame) -> pd.DataFrame:\n        \"\"\"\n        Initial statistical imputation via MICE.\n        \"\"\"\n        X = X_missing.copy()\n\n        inv_maps: Dict[str, Dict[int, object]] = {}\n        for col in self.cat_vars:\n            if col not in X.columns:\n                continue\n            enc, inv_map = _encode_categorical_for_mice(X[col])\n            X[col] = enc\n            inv_maps[col] = inv_map\n\n        X_num = X.apply(pd.to_numeric, errors=\"coerce\").values.astype(float)\n\n        imputer = IterativeImputer(\n            random_state=self.cfg.seed,\n            max_iter=5,              # Reduced from 10\n            sample_posterior=False,\n            initial_strategy=\"mean\",\n        )\n        with warnings.catch_warnings():\n            warnings.filterwarnings(\"ignore\", category=ConvergenceWarning)\n            X_imp = imputer.fit_transform(X_num)\n        X_imp_df = pd.DataFrame(X_imp, columns=X.columns, index=X.index)\n\n        for col in self.cat_vars:\n            inv_map = inv_maps.get(col, {})\n            decoded = _decode_categorical_from_mice(X_imp_df[col].values, inv_map)\n            X_imp_df[col] = decoded\n\n        return X_imp_df\n"
+ },
+ "file_identity": {
+  "writers_of_complete_csv": [
+   "./data_layer/build_nhanes.py:243:    complete.to_csv(out_csv, index=False)",
+   "./data_layer/build_eicu_cdc.py:280:    codes.to_csv(out_complete, index=False)"
+  ],
+  "producer_family": "data_layer/build_*.py -- the benchmark-table builders; they write the complete-case extraction BEFORE any mask exists",
+  "masking_step": "missingness/ generators write data/masks/clinical_v1_shuffled/{ds}/*.csv and the companion *_mask.npy, reading the complete table as their input",
+  "order": "build -> data/derived_shuffled/{ds}_complete.csv -> mask generation -> data/masks/.../{ds}_{mech}_{rate}per.csv",
+  "sha256": {
+   "data/derived_shuffled/MIMIC_complete.csv": "411216d80af102a61afe51c4492387e22c0f82b26b99bd1dc897db2ba416690e",
+   "data/masks/clinical_v1_shuffled/MIMIC/MIMIC_MAR_30per.csv": "ac194987e5a69c0da123e5146ce533384c3ad3f9ad2275bb1344ada5466101b5",
+   "data/masks/clinical_v1_shuffled/MIMIC/MIMIC_MAR_30per_mask.npy": "58dc3369cba9f6ecf23b45206e02c3f1f4d93cbbd1de1ba00c5bd4140fd24146",
+   "data/derived_shuffled/eICU_complete.csv": "2f1ac251a42320d06dc723d693b23660ef2525aca8c680c3a1799265ef92db97",
+   "data/masks/clinical_v1_shuffled/eICU/eICU_MAR_30per.csv": "61a181509bca994d3ef1f2754901a52595dd543d8f6031804e9dedac6b0c1841",
+   "data/masks/clinical_v1_shuffled/eICU/eICU_MAR_30per_mask.npy": "51416c508b36ff121ac0f46ca2f5710dad6c4d89a6a81bde8b8ae36e73e42c9c",
+   "data/derived_shuffled/NHANES_complete.csv": "105725895db8dc2d0547927569e42bccdc4542429fe209763516ab09f178c355",
+   "data/masks/clinical_v1_shuffled/NHANES/NHANES_MAR_30per.csv": "677f6f5bbcdf7c060d6fbad5419853fe67e4fbc87ebf8f8689ac8af534030966",
+   "data/masks/clinical_v1_shuffled/NHANES/NHANES_MAR_30per_mask.npy": "1aa4c6f701a6c58847ab020feff6e988a2cea2ab85f1e47e2e8a1a1737b5a739",
+   "data/derived_shuffled/CDC2022_complete.csv": "bf4b82083d3159a8d06d8e60a528633f3e1627da0732c71a1a25339b3f168146",
+   "data/masks/clinical_v1_shuffled/CDC2022/CDC2022_MAR_30per.csv": "7aac7ac6005fef72b7fef2e892e0b9285d84485c302618fa780d6e757ae55b77",
+   "data/masks/clinical_v1_shuffled/CDC2022/CDC2022_MAR_30per_mask.npy": "688bb7df2319f52bf70a89fe5259b69ee08923ec4a9e2125b37c2f62477d9f30",
+   "data/derived_shuffled/AutoMPG_complete.csv": "4533cfab469a78899f6709cede84ed6b24c00dbcb64ca10b96e4af8759efc0ac",
+   "data/masks/clinical_v1_shuffled/AutoMPG/AutoMPG_MAR_30per.csv": "a9c87f41ed746243394a1189208f121d86567de72938fb638117856c2316257a",
+   "data/masks/clinical_v1_shuffled/AutoMPG/AutoMPG_MAR_30per_mask.npy": "23e47977388da75e8a82375ec70ea4e04974662457e57741c90c674e3dd86885",
+   "data/derived_shuffled/ComCri_complete.csv": "f24eac9ca3c91ea856d5fb120a100847ad3665bccd945f6b9cbcb05ee1fa701b",
+   "data/masks/clinical_v1_shuffled/ComCri/ComCri_MAR_30per.csv": "13ba7be44b64c5f20ccbe93c383a34542beb76e7ef7c46d9225f2b8c759c63bd",
+   "data/masks/clinical_v1_shuffled/ComCri/ComCri_MAR_30per_mask.npy": "c7ae939fa075ed2a4f1f2a0107e988e54b3f4fd26f3ef7fe9ca364a71563f86e",
+   "data/derived_shuffled/Concrete_complete.csv": "8fd3633bf17d06463a535222c0b121ff33580cff414d04d3d768f55606028289",
+   "data/masks/clinical_v1_shuffled/Concrete/Concrete_MAR_30per.csv": "17d39e30994201426dbfe2f4d7565abd043da24181308694e117073dd519a637",
+   "data/masks/clinical_v1_shuffled/Concrete/Concrete_MAR_30per_mask.npy": "3090e5982310372f2a7506a232bf62be5d2b82ad8eb321c6861f77f3e996ab95"
+  }
+ },
+ "datasets": {
+  "MIMIC": {
+   "n_rows": 2849,
+   "n_features": 16,
+   "n_masked_cells": 10260,
+   "masked_table_rebuild_matches_disk": false,
+   "masked_table_values_identical": true,
+   "masked_table_dtype_only_differences": [
+    {
+     "column": "age_years",
+     "rebuilt": "int64",
+     "on_disk": "float64",
+     "masked_cells": 0
+    },
+    {
+     "column": "charlson_index",
+     "rebuilt": "int64",
+     "on_disk": "float64",
+     "masked_cells": 0
+    }
+   ],
+   "masked_table_cell_differences": [],
+   "masked_table_digest_rebuilt": "53aa6b4cd057c07dbd9b8e2f6f4343da5236d7fcd437e25d65cd4b66558e5c0b",
+   "masked_table_digest_on_disk": "4d6dd1dd97287a0ec29cb3666e4fbd7f7c1b7ae0779f6064c04b54a71c4a668b",
+   "archived_tap_reproduction": {
+    "archived_matrix": "results/T2g_prior_attribution/P_MIMIC_seed1_cpu_t2.csv",
+    "present": true,
+    "sha256": "4669e1e04f9553a2492843e620a38044cd98f404e7ff7cff32d53845ed7aaddc",
+    "from_initial_completion": {
+     "max_abs_diff_vs_archived": 1.4988010832439613e-15,
+     "bit_identical": false
+    },
+    "from_complete_table": {
+     "max_abs_diff_vs_archived": 0.10975501342298105,
+     "bit_identical": false
+    },
+    "criterion": "one candidate within 1e-9 (CSV round-trip precision) and the other beyond 1e-2; both raw distances are reported; confirmatory, not part of the verdict rule",
+    "reproduces_from": "initial_completion",
+    "unambiguous": true,
+    "separation_orders_of_magnitude": 13.9
+   },
+   "tap0_input_is_sni_round1_input": true,
+   "family_inputs_match_tap0": {
+    "family_abs_spearman": true,
+    "family_mutual_information": true
+   },
+   "consumers": {
+    "sni_impute_argument": {
+     "chain": "primary",
+     "expected": "CLEAN-MASKED",
+     "source": "experiments/faithfulness.py:99 `missing = complete[feats].mask(mask_df)`; passed as impute(X_missing=missing, X_complete=None)",
+     "verdict": "CLEAN-MASKED",
+     "counts": {
+      "equals_fill_only": 0,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 10260
+     },
+     "n_masked_cells": 10260,
+     "examples": {
+      "equals_fill_only": [],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": [
+       {
+        "column": "MAP_mmHg",
+        "row": 4,
+        "X": null,
+        "F": 73.91001089,
+        "G": 69
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 11,
+        "X": null,
+        "F": 54.52800241,
+        "G": 30
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 12,
+        "X": null,
+        "F": 51.7734351,
+        "G": 63
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 15,
+        "X": null,
+        "F": 58.56629044,
+        "G": 59
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 20,
+        "X": null,
+        "F": 59.55381747,
+        "G": 64
+       }
+      ]
+     },
+     "frame_digest": "53aa6b4cd057c07dbd9b8e2f6f4343da5236d7fcd437e25d65cd4b66558e5c0b",
+     "masked_coordinate_digest": "32ef4c0f21ebf9ed93ec603173d6f76b9d2b971ca546add05c6741dcfaa39847",
+     "reconstructed": true
+    },
+    "sni_round1_input": {
+     "chain": "primary",
+     "expected": "CLEAN-COMPLETION",
+     "source": "sni/imputer.py:305 `X_current = self._initial_stat_impute(X_missing)` -- the table the first EM round trains on",
+     "verdict": "CLEAN-COMPLETION",
+     "counts": {
+      "equals_fill_only": 10260,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 10260,
+     "examples": {
+      "equals_fill_only": [
+       {
+        "column": "MAP_mmHg",
+        "row": 4,
+        "X": 73.91001089,
+        "F": 73.91001089,
+        "G": 69
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 11,
+        "X": 54.52800241,
+        "F": 54.52800241,
+        "G": 30
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 12,
+        "X": 51.7734351,
+        "F": 51.7734351,
+        "G": 63
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 15,
+        "X": 58.56629044,
+        "F": 58.56629044,
+        "G": 59
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 20,
+        "X": 59.55381747,
+        "F": 59.55381747,
+        "G": 64
+       }
+      ],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "2eec7277fc082cf73ed226fb9d59cee5cb2b2bb44d989df7a8e5c8b7119fdf31",
+     "masked_coordinate_digest": "0d6e4590388dec32b8615ff4d2e6aba84ffc9d57f4cb0289435bc8182348c0dd",
+     "reconstructed": true
+    },
+    "archived_tap0_input": {
+     "chain": "primary",
+     "expected": "CLEAN-COMPLETION",
+     "source": "experiments/prior_attribution.py:105-107 `imp.cfg.max_iters = 0; X0 = imp.impute(X_missing=missing, ...); imp._compute_correlation_prior(X0)`",
+     "verdict": "CLEAN-COMPLETION",
+     "counts": {
+      "equals_fill_only": 10260,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 10260,
+     "examples": {
+      "equals_fill_only": [
+       {
+        "column": "MAP_mmHg",
+        "row": 4,
+        "X": 73.91001089,
+        "F": 73.91001089,
+        "G": 69
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 11,
+        "X": 54.52800241,
+        "F": 54.52800241,
+        "G": 30
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 12,
+        "X": 51.7734351,
+        "F": 51.7734351,
+        "G": 63
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 15,
+        "X": 58.56629044,
+        "F": 58.56629044,
+        "G": 59
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 20,
+        "X": 59.55381747,
+        "F": 59.55381747,
+        "G": 64
+       }
+      ],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "2eec7277fc082cf73ed226fb9d59cee5cb2b2bb44d989df7a8e5c8b7119fdf31",
+     "masked_coordinate_digest": "0d6e4590388dec32b8615ff4d2e6aba84ffc9d57f4cb0289435bc8182348c0dd",
+     "reconstructed": true
+    },
+    "family_abs_spearman": {
+     "chain": "sensitivity",
+     "expected": "CLEAN-COMPLETION",
+     "source": "experiments/t53_tap_family.py `fair = initial_completion_input(ds)` -> `_pool_matrix(fair, cat, cont, 'spearman')` (corrected 2026-08-29; see docs/T53_input_correction_rules.md)",
+     "verdict": "CLEAN-COMPLETION",
+     "counts": {
+      "equals_fill_only": 10260,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 10260,
+     "examples": {
+      "equals_fill_only": [
+       {
+        "column": "MAP_mmHg",
+        "row": 4,
+        "X": 73.91001089,
+        "F": 73.91001089,
+        "G": 69
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 11,
+        "X": 54.52800241,
+        "F": 54.52800241,
+        "G": 30
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 12,
+        "X": 51.7734351,
+        "F": 51.7734351,
+        "G": 63
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 15,
+        "X": 58.56629044,
+        "F": 58.56629044,
+        "G": 59
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 20,
+        "X": 59.55381747,
+        "F": 59.55381747,
+        "G": 64
+       }
+      ],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "2eec7277fc082cf73ed226fb9d59cee5cb2b2bb44d989df7a8e5c8b7119fdf31",
+     "masked_coordinate_digest": "0d6e4590388dec32b8615ff4d2e6aba84ffc9d57f4cb0289435bc8182348c0dd",
+     "reconstructed": false
+    },
+    "family_mutual_information": {
+     "chain": "sensitivity",
+     "expected": "CLEAN-COMPLETION",
+     "source": "experiments/t53_tap_family.py `fair = initial_completion_input(ds)` -> `_mi_matrix(fair, cat, cont)` (corrected 2026-08-29; see docs/T53_input_correction_rules.md)",
+     "verdict": "CLEAN-COMPLETION",
+     "counts": {
+      "equals_fill_only": 10260,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 10260,
+     "examples": {
+      "equals_fill_only": [
+       {
+        "column": "MAP_mmHg",
+        "row": 4,
+        "X": 73.91001089,
+        "F": 73.91001089,
+        "G": 69
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 11,
+        "X": 54.52800241,
+        "F": 54.52800241,
+        "G": 30
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 12,
+        "X": 51.7734351,
+        "F": 51.7734351,
+        "G": 63
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 15,
+        "X": 58.56629044,
+        "F": 58.56629044,
+        "G": 59
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 20,
+        "X": 59.55381747,
+        "F": 59.55381747,
+        "G": 64
+       }
+      ],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "2eec7277fc082cf73ed226fb9d59cee5cb2b2bb44d989df7a8e5c8b7119fdf31",
+     "masked_coordinate_digest": "0d6e4590388dec32b8615ff4d2e6aba84ffc9d57f4cb0289435bc8182348c0dd",
+     "reconstructed": false
+    },
+    "family_superseded_input": {
+     "chain": "superseded",
+     "expected": "LEAKING -- kept in the record so the defect that was corrected stays visible",
+     "source": "experiments/t53_tap_family.py BEFORE 2026-08-29: `complete = pd.read_csv(.../{ds}_complete.csv)` fed directly to both variants",
+     "verdict": "LEAKING",
+     "counts": {
+      "equals_fill_only": 0,
+      "equals_truth_only": 10260,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 10260,
+     "examples": {
+      "equals_fill_only": [],
+      "equals_truth_only": [
+       {
+        "column": "MAP_mmHg",
+        "row": 4,
+        "X": 69,
+        "F": 73.91001089,
+        "G": 69
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 11,
+        "X": 30,
+        "F": 54.52800241,
+        "G": 30
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 12,
+        "X": 63,
+        "F": 51.7734351,
+        "G": 63
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 15,
+        "X": 59,
+        "F": 58.56629044,
+        "G": 59
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 20,
+        "X": 64,
+        "F": 59.55381747,
+        "G": 64
+       }
+      ],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "e892b2b88caee66f6b1b9d5b2cf322059f0eb04bfd4d80922148425ca623a53c",
+     "masked_coordinate_digest": "fb69e32f60cb00818e279e1e3dff38db034cedd2971236d23659b3f134ea34b7",
+     "reconstructed": false
+    },
+    "family_observed_only": {
+     "chain": "sensitivity",
+     "expected": "CLEAN-MASKED",
+     "source": "experiments/t53_tap_family.py:107-108 `X = pd.read_csv(data/masks/clinical_v1_shuffled/{ds}/{ds}_MAR_30per.csv)`",
+     "verdict": "CLEAN-MASKED",
+     "counts": {
+      "equals_fill_only": 0,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 10260
+     },
+     "n_masked_cells": 10260,
+     "examples": {
+      "equals_fill_only": [],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": [
+       {
+        "column": "MAP_mmHg",
+        "row": 4,
+        "X": null,
+        "F": 73.91001089,
+        "G": 69
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 11,
+        "X": null,
+        "F": 54.52800241,
+        "G": 30
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 12,
+        "X": null,
+        "F": 51.7734351,
+        "G": 63
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 15,
+        "X": null,
+        "F": 58.56629044,
+        "G": 59
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 20,
+        "X": null,
+        "F": 59.55381747,
+        "G": 64
+       }
+      ]
+     },
+     "frame_digest": "4d6dd1dd97287a0ec29cb3666e4fbd7f7c1b7ae0779f6064c04b54a71c4a668b",
+     "masked_coordinate_digest": "32ef4c0f21ebf9ed93ec603173d6f76b9d2b971ca546add05c6741dcfaa39847",
+     "reconstructed": false
+    },
+    "complete_table_itself": {
+     "chain": "reference",
+     "expected": "LEAKING by definition -- this is the control that proves the test can see a leak",
+     "source": "data/derived_shuffled/{ds}_complete.csv, the pre-mask benchmark table",
+     "verdict": "LEAKING",
+     "counts": {
+      "equals_fill_only": 0,
+      "equals_truth_only": 10260,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 10260,
+     "examples": {
+      "equals_fill_only": [],
+      "equals_truth_only": [
+       {
+        "column": "MAP_mmHg",
+        "row": 4,
+        "X": 69,
+        "F": 73.91001089,
+        "G": 69
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 11,
+        "X": 30,
+        "F": 54.52800241,
+        "G": 30
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 12,
+        "X": 63,
+        "F": 51.7734351,
+        "G": 63
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 15,
+        "X": 59,
+        "F": 58.56629044,
+        "G": 59
+       },
+       {
+        "column": "MAP_mmHg",
+        "row": 20,
+        "X": 64,
+        "F": 59.55381747,
+        "G": 64
+       }
+      ],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "e892b2b88caee66f6b1b9d5b2cf322059f0eb04bfd4d80922148425ca623a53c",
+     "masked_coordinate_digest": "fb69e32f60cb00818e279e1e3dff38db034cedd2971236d23659b3f134ea34b7",
+     "reconstructed": false
+    }
+   }
+  },
+  "eICU": {
+   "n_rows": 1430,
+   "n_features": 16,
+   "n_masked_cells": 5148,
+   "masked_table_rebuild_matches_disk": false,
+   "masked_table_values_identical": true,
+   "masked_table_dtype_only_differences": [
+    {
+     "column": "mechanical_ventilation_std",
+     "rebuilt": "float64",
+     "on_disk": "int64",
+     "masked_cells": 0
+    },
+    {
+     "column": "gender_std",
+     "rebuilt": "float64",
+     "on_disk": "int64",
+     "masked_cells": 0
+    },
+    {
+     "column": "age_years",
+     "rebuilt": "int64",
+     "on_disk": "float64",
+     "masked_cells": 0
+    }
+   ],
+   "masked_table_cell_differences": [],
+   "masked_table_digest_rebuilt": "fa5d59b99839bf3a8cfb8d93246a7fe0451c6f82fca03426d614f04a8b27d0e2",
+   "masked_table_digest_on_disk": "da721016fc2832180d9fe45ebb95c81a93b03a35e40f559cf2b76e1a3c17c9f2",
+   "archived_tap_reproduction": {
+    "archived_matrix": "results/T2g_prior_attribution/P_eICU_seed1_cpu_t2.csv",
+    "present": true,
+    "sha256": "1c57ca56ba2ba2d24a3862e30ef360ad08ec5b342034810764f9fd4a98022156",
+    "from_initial_completion": {
+     "max_abs_diff_vs_archived": 3.0968630437833156e-13,
+     "bit_identical": false
+    },
+    "from_complete_table": {
+     "max_abs_diff_vs_archived": 0.09179181170089752,
+     "bit_identical": false
+    },
+    "criterion": "one candidate within 1e-9 (CSV round-trip precision) and the other beyond 1e-2; both raw distances are reported; confirmatory, not part of the verdict rule",
+    "reproduces_from": "initial_completion",
+    "unambiguous": true,
+    "separation_orders_of_magnitude": 11.5
+   },
+   "tap0_input_is_sni_round1_input": true,
+   "family_inputs_match_tap0": {
+    "family_abs_spearman": true,
+    "family_mutual_information": true
+   },
+   "consumers": {
+    "sni_impute_argument": {
+     "chain": "primary",
+     "expected": "CLEAN-MASKED",
+     "source": "experiments/faithfulness.py:99 `missing = complete[feats].mask(mask_df)`; passed as impute(X_missing=missing, X_complete=None)",
+     "verdict": "CLEAN-MASKED",
+     "counts": {
+      "equals_fill_only": 0,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 5148
+     },
+     "n_masked_cells": 5148,
+     "examples": {
+      "equals_fill_only": [],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": [
+       {
+        "column": "map_mmhg",
+        "row": 1,
+        "X": null,
+        "F": 42.20155577,
+        "G": 45
+       },
+       {
+        "column": "map_mmhg",
+        "row": 3,
+        "X": null,
+        "F": 53.42047794,
+        "G": 51
+       },
+       {
+        "column": "map_mmhg",
+        "row": 13,
+        "X": null,
+        "F": 41.87807791,
+        "G": 54
+       },
+       {
+        "column": "map_mmhg",
+        "row": 15,
+        "X": null,
+        "F": 50.23589844,
+        "G": 30
+       },
+       {
+        "column": "map_mmhg",
+        "row": 21,
+        "X": null,
+        "F": 38.41059293,
+        "G": 39
+       }
+      ]
+     },
+     "frame_digest": "fa5d59b99839bf3a8cfb8d93246a7fe0451c6f82fca03426d614f04a8b27d0e2",
+     "masked_coordinate_digest": "fed0fdfe2935be0d19ff5f83691a23600086ab2d55d3457f1d236f086a638fb9",
+     "reconstructed": true
+    },
+    "sni_round1_input": {
+     "chain": "primary",
+     "expected": "CLEAN-COMPLETION",
+     "source": "sni/imputer.py:305 `X_current = self._initial_stat_impute(X_missing)` -- the table the first EM round trains on",
+     "verdict": "CLEAN-COMPLETION",
+     "counts": {
+      "equals_fill_only": 5148,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 5148,
+     "examples": {
+      "equals_fill_only": [
+       {
+        "column": "map_mmhg",
+        "row": 1,
+        "X": 42.20155577,
+        "F": 42.20155577,
+        "G": 45
+       },
+       {
+        "column": "map_mmhg",
+        "row": 3,
+        "X": 53.42047794,
+        "F": 53.42047794,
+        "G": 51
+       },
+       {
+        "column": "map_mmhg",
+        "row": 13,
+        "X": 41.87807791,
+        "F": 41.87807791,
+        "G": 54
+       },
+       {
+        "column": "map_mmhg",
+        "row": 15,
+        "X": 50.23589844,
+        "F": 50.23589844,
+        "G": 30
+       },
+       {
+        "column": "map_mmhg",
+        "row": 21,
+        "X": 38.41059293,
+        "F": 38.41059293,
+        "G": 39
+       }
+      ],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "9e4d39c4a106f72ca67488d9efb3ec3c4292993bfb7fa6bf2842859015129e2f",
+     "masked_coordinate_digest": "086ba560d700f62a2c739497e60a9e68ec32823c1c687c7c684a6a20764548c7",
+     "reconstructed": true
+    },
+    "archived_tap0_input": {
+     "chain": "primary",
+     "expected": "CLEAN-COMPLETION",
+     "source": "experiments/prior_attribution.py:105-107 `imp.cfg.max_iters = 0; X0 = imp.impute(X_missing=missing, ...); imp._compute_correlation_prior(X0)`",
+     "verdict": "CLEAN-COMPLETION",
+     "counts": {
+      "equals_fill_only": 5148,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 5148,
+     "examples": {
+      "equals_fill_only": [
+       {
+        "column": "map_mmhg",
+        "row": 1,
+        "X": 42.20155577,
+        "F": 42.20155577,
+        "G": 45
+       },
+       {
+        "column": "map_mmhg",
+        "row": 3,
+        "X": 53.42047794,
+        "F": 53.42047794,
+        "G": 51
+       },
+       {
+        "column": "map_mmhg",
+        "row": 13,
+        "X": 41.87807791,
+        "F": 41.87807791,
+        "G": 54
+       },
+       {
+        "column": "map_mmhg",
+        "row": 15,
+        "X": 50.23589844,
+        "F": 50.23589844,
+        "G": 30
+       },
+       {
+        "column": "map_mmhg",
+        "row": 21,
+        "X": 38.41059293,
+        "F": 38.41059293,
+        "G": 39
+       }
+      ],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "9e4d39c4a106f72ca67488d9efb3ec3c4292993bfb7fa6bf2842859015129e2f",
+     "masked_coordinate_digest": "086ba560d700f62a2c739497e60a9e68ec32823c1c687c7c684a6a20764548c7",
+     "reconstructed": true
+    },
+    "family_abs_spearman": {
+     "chain": "sensitivity",
+     "expected": "CLEAN-COMPLETION",
+     "source": "experiments/t53_tap_family.py `fair = initial_completion_input(ds)` -> `_pool_matrix(fair, cat, cont, 'spearman')` (corrected 2026-08-29; see docs/T53_input_correction_rules.md)",
+     "verdict": "CLEAN-COMPLETION",
+     "counts": {
+      "equals_fill_only": 5148,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 5148,
+     "examples": {
+      "equals_fill_only": [
+       {
+        "column": "map_mmhg",
+        "row": 1,
+        "X": 42.20155577,
+        "F": 42.20155577,
+        "G": 45
+       },
+       {
+        "column": "map_mmhg",
+        "row": 3,
+        "X": 53.42047794,
+        "F": 53.42047794,
+        "G": 51
+       },
+       {
+        "column": "map_mmhg",
+        "row": 13,
+        "X": 41.87807791,
+        "F": 41.87807791,
+        "G": 54
+       },
+       {
+        "column": "map_mmhg",
+        "row": 15,
+        "X": 50.23589844,
+        "F": 50.23589844,
+        "G": 30
+       },
+       {
+        "column": "map_mmhg",
+        "row": 21,
+        "X": 38.41059293,
+        "F": 38.41059293,
+        "G": 39
+       }
+      ],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "9e4d39c4a106f72ca67488d9efb3ec3c4292993bfb7fa6bf2842859015129e2f",
+     "masked_coordinate_digest": "086ba560d700f62a2c739497e60a9e68ec32823c1c687c7c684a6a20764548c7",
+     "reconstructed": false
+    },
+    "family_mutual_information": {
+     "chain": "sensitivity",
+     "expected": "CLEAN-COMPLETION",
+     "source": "experiments/t53_tap_family.py `fair = initial_completion_input(ds)` -> `_mi_matrix(fair, cat, cont)` (corrected 2026-08-29; see docs/T53_input_correction_rules.md)",
+     "verdict": "CLEAN-COMPLETION",
+     "counts": {
+      "equals_fill_only": 5148,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 5148,
+     "examples": {
+      "equals_fill_only": [
+       {
+        "column": "map_mmhg",
+        "row": 1,
+        "X": 42.20155577,
+        "F": 42.20155577,
+        "G": 45
+       },
+       {
+        "column": "map_mmhg",
+        "row": 3,
+        "X": 53.42047794,
+        "F": 53.42047794,
+        "G": 51
+       },
+       {
+        "column": "map_mmhg",
+        "row": 13,
+        "X": 41.87807791,
+        "F": 41.87807791,
+        "G": 54
+       },
+       {
+        "column": "map_mmhg",
+        "row": 15,
+        "X": 50.23589844,
+        "F": 50.23589844,
+        "G": 30
+       },
+       {
+        "column": "map_mmhg",
+        "row": 21,
+        "X": 38.41059293,
+        "F": 38.41059293,
+        "G": 39
+       }
+      ],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "9e4d39c4a106f72ca67488d9efb3ec3c4292993bfb7fa6bf2842859015129e2f",
+     "masked_coordinate_digest": "086ba560d700f62a2c739497e60a9e68ec32823c1c687c7c684a6a20764548c7",
+     "reconstructed": false
+    },
+    "family_superseded_input": {
+     "chain": "superseded",
+     "expected": "LEAKING -- kept in the record so the defect that was corrected stays visible",
+     "source": "experiments/t53_tap_family.py BEFORE 2026-08-29: `complete = pd.read_csv(.../{ds}_complete.csv)` fed directly to both variants",
+     "verdict": "LEAKING",
+     "counts": {
+      "equals_fill_only": 0,
+      "equals_truth_only": 5148,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 5148,
+     "examples": {
+      "equals_fill_only": [],
+      "equals_truth_only": [
+       {
+        "column": "map_mmhg",
+        "row": 1,
+        "X": 45,
+        "F": 42.20155577,
+        "G": 45
+       },
+       {
+        "column": "map_mmhg",
+        "row": 3,
+        "X": 51,
+        "F": 53.42047794,
+        "G": 51
+       },
+       {
+        "column": "map_mmhg",
+        "row": 13,
+        "X": 54,
+        "F": 41.87807791,
+        "G": 54
+       },
+       {
+        "column": "map_mmhg",
+        "row": 15,
+        "X": 30,
+        "F": 50.23589844,
+        "G": 30
+       },
+       {
+        "column": "map_mmhg",
+        "row": 21,
+        "X": 39,
+        "F": 38.41059293,
+        "G": 39
+       }
+      ],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "c06f2f24a37e437b4764ceb1d84b3af86236c98e8bab42b4294be805ec26ed78",
+     "masked_coordinate_digest": "70e5b4e728d6aace1c9ad428d8d758939218e6aef365329c36d1ff157f4f0973",
+     "reconstructed": false
+    },
+    "family_observed_only": {
+     "chain": "sensitivity",
+     "expected": "CLEAN-MASKED",
+     "source": "experiments/t53_tap_family.py:107-108 `X = pd.read_csv(data/masks/clinical_v1_shuffled/{ds}/{ds}_MAR_30per.csv)`",
+     "verdict": "CLEAN-MASKED",
+     "counts": {
+      "equals_fill_only": 0,
+      "equals_truth_only": 0,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 5148
+     },
+     "n_masked_cells": 5148,
+     "examples": {
+      "equals_fill_only": [],
+      "equals_truth_only": [],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": [
+       {
+        "column": "map_mmhg",
+        "row": 1,
+        "X": null,
+        "F": 42.20155577,
+        "G": 45
+       },
+       {
+        "column": "map_mmhg",
+        "row": 3,
+        "X": null,
+        "F": 53.42047794,
+        "G": 51
+       },
+       {
+        "column": "map_mmhg",
+        "row": 13,
+        "X": null,
+        "F": 41.87807791,
+        "G": 54
+       },
+       {
+        "column": "map_mmhg",
+        "row": 15,
+        "X": null,
+        "F": 50.23589844,
+        "G": 30
+       },
+       {
+        "column": "map_mmhg",
+        "row": 21,
+        "X": null,
+        "F": 38.41059293,
+        "G": 39
+       }
+      ]
+     },
+     "frame_digest": "da721016fc2832180d9fe45ebb95c81a93b03a35e40f559cf2b76e1a3c17c9f2",
+     "masked_coordinate_digest": "fed0fdfe2935be0d19ff5f83691a23600086ab2d55d3457f1d236f086a638fb9",
+     "reconstructed": false
+    },
+    "complete_table_itself": {
+     "chain": "reference",
+     "expected": "LEAKING by definition -- this is the control that proves the test can see a leak",
+     "source": "data/derived_shuffled/{ds}_complete.csv, the pre-mask benchmark table",
+     "verdict": "LEAKING",
+     "counts": {
+      "equals_fill_only": 0,
+      "equals_truth_only": 5148,
+      "equals_both": 0,
+      "equals_neither": 0,
+      "missing": 0
+     },
+     "n_masked_cells": 5148,
+     "examples": {
+      "equals_fill_only": [],
+      "equals_truth_only": [
+       {
+        "column": "map_mmhg",
+        "row": 1,
+        "X": 45,
+        "F": 42.20155577,
+        "G": 45
+       },
+       {
+        "column": "map_mmhg",
+        "row": 3,
+        "X": 51,
+        "F": 53.42047794,
+        "G": 51
+       },
+       {
+        "column": "map_mmhg",
+        "row": 13,
+        "X": 54,
+        "F": 41.87807791,
+        "G": 54
+       },
+       {
+        "column": "map_mmhg",
+        "row": 15,
+        "X": 30,
+        "F": 50.23589844,
+        "G": 30
+       },
+       {
+        "column": "map_mmhg",
+        "row": 21,
+        "X": 39,
+        "F": 38.41059293,
+        "G": 39
+       }
+      ],
+      "equals_both": [],
+      "equals_neither": [],
+      "missing": []
+     },
+     "frame_digest": "c06f2f24a37e437b4764ceb1d84b3af86236c98e8bab42b4294be805ec26ed78",
+     "masked_coordinate_digest": "70e5b4e728d6aace1c9ad428d8d758939218e6aef365329c36d1ff157f4f0973",
+     "reconstructed": false
+    }
+   }
+  }
+ },
+ "limits": "Establishes what the code paths and archived artifacts on disk today consume and contain. Tables that are not on-disk artifacts are RECONSTRUCTED by executing the same deterministic code path, and are labelled as such.",
+ "decision": {
+  "outcome": "PASS",
+  "primary_chain_failures": [],
+  "sensitivity_layer_failures": [],
+  "notes": [
+   "MIMIC: rebuilt masked table is cell-for-cell identical to the CSV on disk; the digests differ only in the dtype label of ['age_years', 'charlson_index'] after a CSV round-trip",
+   "MIMIC: the ARCHIVED TAP matrix on disk reproduces from the initial completion to 1.5e-15 and from the pre-mask table only to 0.110 -- a separation of 13.9 orders of magnitude, so the archived artifact was made from the initial completion",
+   "eICU: rebuilt masked table is cell-for-cell identical to the CSV on disk; the digests differ only in the dtype label of ['mechanical_ventilation_std', 'gender_std', 'age_years'] after a CSV round-trip",
+   "eICU: the ARCHIVED TAP matrix on disk reproduces from the initial completion to 3.1e-13 and from the pre-mask table only to 0.092 -- a separation of 11.5 orders of magnitude, so the archived artifact was made from the initial completion"
+  ]
+ }
+}

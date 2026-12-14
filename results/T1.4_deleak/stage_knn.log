@@ -1,0 +1,2 @@
+[T1.4] 8 runs; methods=['KNN']; n_jobs=8
+[T1.4] ok=8 skipped=0 failed=0

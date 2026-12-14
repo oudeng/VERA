@@ -1,0 +1,149 @@
+{
+ "rules": "docs/T53_input_correction_rules.md",
+ "what_changed": "the table the abs_spearman and mutual_information variants are computed on: the pre-mask ground-truth table before, the initial completion of the masked table after -- the same table the archived TAP_0 used. Nothing else changed: no variant definition, no seed, no discretisation, no threshold.",
+ "verification": "results/T6_lineage/data_lineage_audit.json -- the corrected inputs classify CLEAN-COMPLETION on every masked coordinate and their masked-coordinate digest equals the archived TAP_0 input's",
+ "superseded_artifacts": {
+  "tapfam_summary.json": {
+   "path": "results/T5_family/superseded_20260829_wrong_input/tapfam_summary.json",
+   "md5": "1908ea372045292637117e21bb2df9c3"
+  },
+  "tapfam_cells.csv": {
+   "path": "results/T5_family/superseded_20260829_wrong_input/tapfam_cells.csv",
+   "md5": "32fa97c8af8681c8af9e8336956493dd"
+  }
+ },
+ "corrected_artifacts": {
+  "tapfam_summary.json": {
+   "path": "results/T5_family/tapfam_summary.json",
+   "md5": "c1d0aee524a6e75e13ab42c22cb84107"
+  },
+  "tapfam_cells.csv": {
+   "path": "results/T5_family/tapfam_cells.csv",
+   "md5": "4e33f0cefb2ee195ac598da49e2fad73"
+  }
+ },
+ "datasets": {
+  "MIMIC": {
+   "abs_spearman": {
+    "superseded": {
+     "T": -0.02619,
+     "ci95_T": [
+      -0.05286,
+      -0.002024
+     ],
+     "p_exact": 0.06689453125,
+     "n_seeds": 15
+    },
+    "corrected": {
+     "T": -0.012381,
+     "ci95_T": [
+      -0.02631,
+      0.001786
+     ],
+     "p_exact": 0.1282958984375,
+     "n_seeds": 15
+    },
+    "delta_T_corrected_minus_superseded": 0.013809,
+    "sign_changed": false
+   },
+   "mutual_information": {
+    "superseded": {
+     "T": -0.001071,
+     "ci95_T": [
+      -0.028929,
+      0.024405
+     ],
+     "p_exact": 0.9422607421875,
+     "n_seeds": 15
+    },
+    "corrected": {
+     "T": 0.015476,
+     "ci95_T": [
+      -0.00036,
+      0.03119
+     ],
+     "p_exact": 0.0924072265625,
+     "n_seeds": 15
+    },
+    "delta_T_corrected_minus_superseded": 0.016547,
+    "sign_changed": true
+   },
+   "observed_only_tap": {
+    "unchanged_by_construction": true,
+    "identical": true
+   },
+   "uniform": {
+    "unchanged_by_construction": true,
+    "identical": true
+   },
+   "random": {
+    "unchanged_by_construction": true,
+    "identical": true
+   }
+  },
+  "eICU": {
+   "abs_spearman": {
+    "superseded": {
+     "T": 0.006786,
+     "ci95_T": [
+      -0.016071,
+      0.031548
+     ],
+     "p_exact": 0.6072998046875,
+     "n_seeds": 15
+    },
+    "corrected": {
+     "T": 0.004524,
+     "ci95_T": [
+      -0.009643,
+      0.019643
+     ],
+     "p_exact": 0.58251953125,
+     "n_seeds": 15
+    },
+    "delta_T_corrected_minus_superseded": -0.002262,
+    "sign_changed": false
+   },
+   "mutual_information": {
+    "superseded": {
+     "T": -0.035119,
+     "ci95_T": [
+      -0.057262,
+      -0.013929
+     ],
+     "p_exact": 0.0096435546875,
+     "n_seeds": 15
+    },
+    "corrected": {
+     "T": 0.005,
+     "ci95_T": [
+      -0.015357,
+      0.025714
+     ],
+     "p_exact": 0.6527099609375,
+     "n_seeds": 15
+    },
+    "delta_T_corrected_minus_superseded": 0.040119,
+    "sign_changed": true
+   },
+   "observed_only_tap": {
+    "unchanged_by_construction": true,
+    "identical": true
+   },
+   "uniform": {
+    "unchanged_by_construction": true,
+    "identical": true
+   },
+   "random": {
+    "unchanged_by_construction": true,
+    "identical": true
+   }
+  }
+ },
+ "direction_summary": {
+  "n_corrected_cells": 4,
+  "n_moved_up": 3,
+  "n_moved_down": 1,
+  "statement": "The contaminated inputs gave these two variants information the comparison baseline did not have. The REALISED effect of removing it was not one-directional: 3 of 4 corrected readouts moved up and 1 moved down. The asymmetry was in the information, not in a uniform advantage in the outcome, and both directions are reported."
+ }
+}

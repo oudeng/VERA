@@ -1,0 +1,144 @@
+{
+  "a_best": 0.911578300754833,
+  "a_sni": 0.7712644308263962,
+  "axis_d_favours_sni": true,
+  "best_post_hoc": "Permutation-on-MissForest",
+  "constants": {
+    "ALPHA": 0.05,
+    "COST_FRACTION": 0.5,
+    "GO_MARGIN": -0.02,
+    "STABILITY_FLOOR": 0.5
+  },
+  "cost_ratio": 25.742732707968248,
+  "delta": -0.14031386992843686,
+  "exit_code": 1,
+  "mean_auroc": {
+    "MissForest-importance": 0.8877710852067788,
+    "Permutation-on-MissForest": 0.911578300754833,
+    "SHAP-on-MissForest": 0.9023724724785676,
+    "SNI-D": 0.7712644308263962
+  },
+  "n_cells_expected": 15,
+  "n_cells_per_method": 15,
+  "n_paired": 15,
+  "paired_cells": [
+    {
+      "best": 0.9938271604938272,
+      "diff": -0.13888888888888895,
+      "regime": "interaction_xor",
+      "seed": 2025,
+      "sni": 0.8549382716049383
+    },
+    {
+      "best": 0.9953703703703703,
+      "diff": -0.17901234567901225,
+      "regime": "interaction_xor",
+      "seed": 2026,
+      "sni": 0.8163580246913581
+    },
+    {
+      "best": 0.992283950617284,
+      "diff": -0.21759259259259267,
+      "regime": "interaction_xor",
+      "seed": 2027,
+      "sni": 0.7746913580246914
+    },
+    {
+      "best": 0.9938271604938272,
+      "diff": -0.13888888888888895,
+      "regime": "interaction_xor",
+      "seed": 2028,
+      "sni": 0.8549382716049383
+    },
+    {
+      "best": 0.992283950617284,
+      "diff": -0.14043209876543228,
+      "regime": "interaction_xor",
+      "seed": 2029,
+      "sni": 0.8518518518518517
+    },
+    {
+      "best": 0.8371069182389937,
+      "diff": -0.042138364779874204,
+      "regime": "linear_gaussian",
+      "seed": 2025,
+      "sni": 0.7949685534591195
+    },
+    {
+      "best": 0.9434250764525992,
+      "diff": -0.1483180428134555,
+      "regime": "linear_gaussian",
+      "seed": 2026,
+      "sni": 0.7951070336391437
+    },
+    {
+      "best": 0.8353973168214655,
+      "diff": -0.24871001031991746,
+      "regime": "linear_gaussian",
+      "seed": 2027,
+      "sni": 0.586687306501548
+    },
+    {
+      "best": 0.7925696594427244,
+      "diff": -0.049535603715170295,
+      "regime": "linear_gaussian",
+      "seed": 2028,
+      "sni": 0.7430340557275541
+    },
+    {
+      "best": 0.8054298642533936,
+      "diff": -0.08936651583710398,
+      "regime": "linear_gaussian",
+      "seed": 2029,
+      "sni": 0.7160633484162896
+    },
+    {
+      "best": 0.8679245283018868,
+      "diff": -0.169182389937107,
+      "regime": "nonlinear_mixed",
+      "seed": 2025,
+      "sni": 0.6987421383647798
+    },
+    {
+      "best": 0.970948012232416,
+      "diff": -0.08868501529052009,
+      "regime": "nonlinear_mixed",
+      "seed": 2026,
+      "sni": 0.8822629969418959
+    },
+    {
+      "best": 0.912280701754386,
+      "diff": -0.12074303405572773,
+      "regime": "nonlinear_mixed",
+      "seed": 2027,
+      "sni": 0.7915376676986583
+    },
+    {
+      "best": 0.8524251805985552,
+      "diff": -0.1228070175438597,
+      "regime": "nonlinear_mixed",
+      "seed": 2028,
+      "sni": 0.7296181630546955
+    },
+    {
+      "best": 0.8885746606334841,
+      "diff": -0.21040723981900444,
+      "regime": "nonlinear_mixed",
+      "seed": 2029,
+      "sni": 0.6781674208144797
+    }
+  ],
+  "returned_at": "independent stability condition",
+  "stability_median_rho": 0.15333180278941627,
+  "stability_per_regime_median_rho": {
+    "interaction_xor": 0.5782455792499986,
+    "linear_gaussian": 0.07561321763812723,
+    "nonlinear_mixed": 0.09218483404903652
+  },
+  "total_sec_best": 25.869333333333334,
+  "total_sec_sni": 665.9473333333333,
+  "verdict": "NO-GO (independent)",
+  "verdict_line": "VERDICT: NO-GO (independent) — SNI-D's median cross-seed ρ 0.1533 < 0.5. An audit tool that does not reproduce across seeds cannot be published as one, whatever it scores on recovery. This overrides the axis-A reading.",
+  "wilcoxon_p": 0.0006533107814151376,
+  "written_by": "experiments/pilot_verdict.py --write-quantities"
+}

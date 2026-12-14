@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_MissForest_deleaked_s1",
+  "dataset": "MIMIC",
+  "method": "MissForest",
+  "mode": "deleaked",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 4.7438483238220215,
+  "use_gpu": false,
+  "cont_NRMSE": 0.04373049853455877,
+  "cont_RMSE": 2.706513945579687,
+  "cont_MAE": 1.6183776664111804,
+  "cont_MB": 0.04702601247389598,
+  "cont_R2": 0.8545254526198347,
+  "cont_Spearman": 0.8830538858009788,
+  "cat_Accuracy": 0.8312388931200813,
+  "cat_Macro-F1": 0.5317236147294736,
+  "cat_Cohen_kappa": 0.7150516641444125,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

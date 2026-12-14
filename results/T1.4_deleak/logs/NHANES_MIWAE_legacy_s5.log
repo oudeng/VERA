@@ -1,0 +1,46 @@
+============================================================
+MIWAE v3 - 开始训练
+============================================================
+数据维度: 2274 样本, 18 特征
+连续变量: 10, 分类变量: 2
+观测比例: 0.699
+
+训练参数:
+  K (importance samples): 20
+  latent_dim: 10
+  hidden_dims: [128, 128, 128]
+  batch_size: 64
+  epochs: 500
+  总步数: 18000
+  learning_rate: 0.001
+
+开始训练...
+  Epoch   50/500: neg_MIWAE_bound = 7.8542
+  Epoch  100/500: neg_MIWAE_bound = 7.5343
+  Epoch  150/500: neg_MIWAE_bound = 7.3606
+  Epoch  200/500: neg_MIWAE_bound = 7.2121
+  Epoch  250/500: neg_MIWAE_bound = 6.9732
+  Epoch  300/500: neg_MIWAE_bound = 6.7822
+  Epoch  350/500: neg_MIWAE_bound = 6.4693
+  Epoch  400/500: neg_MIWAE_bound = 6.3554
+  Epoch  450/500: neg_MIWAE_bound = 6.3727
+  Epoch  500/500: neg_MIWAE_bound = 6.2726
+
+开始插补 (L=10000 samples)...
+  连续变量 'waist_circumference': 插补了 695 个缺失值
+  连续变量 'systolic_bp': 插补了 706 个缺失值
+  连续变量 'diastolic_bp': 插补了 663 个缺失值
+  连续变量 'triglycerides': 插补了 707 个缺失值
+  连续变量 'hdl_cholesterol': 插补了 673 个缺失值
+  连续变量 'fasting_glucose': 插补了 696 个缺失值
+  连续变量 'age': 插补了 682 个缺失值
+  连续变量 'bmi': 插补了 698 个缺失值
+  连续变量 'hba1c': 插补了 668 个缺失值
+  连续变量 'metabolic_score': 插补了 670 个缺失值
+  分类变量 'gender_std': 插补了 685 个缺失值
+    分布: {np.int64(0): np.int64(332), np.int64(1): np.int64(353)}
+  分类变量 'age_band': 插补了 681 个缺失值
+    分布: {np.int64(0): np.int64(120), np.int64(1): np.int64(102), np.int64(2): np.int64(83), np.int64(3): np.int64(113), np.int64(4): np.int64(157), np.int64(5): np.int64(106)}
+============================================================
+MIWAE v3 - 插补完成
+============================================================

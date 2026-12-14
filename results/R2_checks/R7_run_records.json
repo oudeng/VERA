@@ -1,0 +1,392 @@
+{
+ "_doc": "Readout R7: Commit hash, working-tree flag and environment of the grid run records; the cost-benchmark machine. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R7",
+ "title": "Commit hash, working-tree flag and environment of the grid run records; the cost-benchmark machine",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "n_commits": {
+   "value": 29,
+   "source": [
+    "results/P2_main_grid/*/run_config.json"
+   ],
+   "key": "distinct environment.code_SNI_git_commit, '-dirty' removed"
+  },
+  "n_dirty": {
+   "value": 2565,
+   "source": [
+    "results/P2_main_grid/*/run_config.json"
+   ],
+   "key": "records whose commit ends with '-dirty'"
+  },
+  "environment_one_value": {
+   "value": {
+    "environment.python": "3.10.19",
+    "environment.platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+    "environment.libraries.numpy": "2.2.5",
+    "environment.libraries.pandas": "2.3.3",
+    "environment.libraries.scipy": "1.15.3",
+    "environment.libraries.sklearn": "1.7.2",
+    "environment.libraries.torch": "2.9.1+cu128",
+    "environment.libraries.statsmodels": "0.14.6",
+    "environment.libraries.xgboost": "3.1.3",
+    "environment.libraries.shap": "0.48.0",
+    "environment.libraries.matplotlib": "3.10.7",
+    "environment.device.cuda_version": "12.8",
+    "environment.device.torch_version": "2.9.1+cu128",
+    "environment.libraries.hyperimpute": "unknown"
+   },
+   "source": [
+    "results/P2_main_grid/*/run_config.json"
+   ],
+   "key": "environment fields with one value in all records"
+  },
+  "environment_several_values": {
+   "value": [],
+   "source": [
+    "results/P2_main_grid/*/run_config.json"
+   ],
+   "key": "environment fields with more than one value (counts under tables.environment_values)"
+  },
+  "gpu_name": {
+   "value": {
+    "NVIDIA RTX A6000": 285
+   },
+   "source": [
+    "results/P2_main_grid/*/run_config.json"
+   ],
+   "key": "environment.device.gpu_name (TabCSDI records)"
+  },
+  "cpu_model": {
+   "value": "13th Gen Intel(R) Core(TM) i9-13900K",
+   "source": [
+    "results/A3_cost_context/*.json"
+   ],
+   "key": "environment.cpu_model"
+  },
+  "logical_cores": {
+   "value": 32,
+   "source": [
+    "results/A3_cost_context/*.json"
+   ],
+   "key": "environment.nproc_online"
+  },
+  "memory_gb": {
+   "value": 129.3,
+   "source": [
+    "results/A3_cost_context/*.json"
+   ],
+   "key": "environment.mem_total_gb",
+   "printed": "129",
+   "rounding": "half-up, whole GB"
+  }
+ },
+ "assertions": [
+  {
+   "id": "n",
+   "statement": "2,565 run records",
+   "holds": true,
+   "detail": 2565
+  },
+  {
+   "id": "hashes",
+   "statement": "every record carries a 40-digit commit hash",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "commits",
+   "statement": "commits the records span: the approved text prints 29",
+   "holds": true,
+   "detail": {
+    "got": 29,
+    "approved": 29
+   }
+  },
+  {
+   "id": "dirty",
+   "statement": "records flagging the working tree as modified: the approved text prints 2565",
+   "holds": true,
+   "detail": {
+    "got": 2565,
+    "approved": 2565
+   }
+  },
+  {
+   "id": "anchor: the commit of the record is the head when it is written",
+   "statement": "common/runconfig.py contains the line 'rev-parse'",
+   "holds": true,
+   "detail": [
+    57
+   ]
+  },
+  {
+   "id": "anchor: the working-tree flag",
+   "statement": "common/runconfig.py contains the line '--porcelain'",
+   "holds": true,
+   "detail": [
+    64
+   ]
+  },
+  {
+   "id": "untracked",
+   "statement": "the flag comes from git status --porcelain without excluding untracked files",
+   "holds": true,
+   "detail": [
+    64
+   ]
+  },
+  {
+   "id": "hyperimpute_version",
+   "statement": "the records do not store the version of HyperImpute: the approved text prints {'unknown': 2565}",
+   "holds": true,
+   "detail": {
+    "got": {
+     "unknown": 2565
+    },
+    "approved": {
+     "unknown": 2565
+    }
+   }
+  },
+  {
+   "id": "gpu_methods",
+   "statement": "methods whose records show a visible GPU (cuda_available, gpu_name): the approved text prints ['TabCSDI']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "TabCSDI"
+    ],
+    "approved": [
+     "TabCSDI"
+    ]
+   }
+  },
+  {
+   "id": "tabcsdi_all",
+   "statement": "every TabCSDI record shows the GPU",
+   "holds": true,
+   "detail": {
+    "records": 285,
+    "cuda_available": 285,
+    "use_gpu_param_true": 285,
+    "gpu_name": 285
+   }
+  },
+  {
+   "id": "gpu",
+   "statement": "GPU name: the approved text prints ['NVIDIA RTX A6000']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "NVIDIA RTX A6000"
+    ],
+    "approved": [
+     "NVIDIA RTX A6000"
+    ]
+   }
+  },
+  {
+   "id": "tabcsdi_runs",
+   "statement": "runs that used the GPU: the approved text prints 285",
+   "holds": true,
+   "detail": {
+    "got": 285,
+    "approved": 285
+   }
+  },
+  {
+   "id": "cost_one",
+   "statement": "the 14 cost-benchmark records agree on the machine",
+   "holds": true,
+   "detail": {
+    "cpu_model": {
+     "\"13th Gen Intel(R) Core(TM) i9-13900K\"": 14
+    },
+    "nproc_online": {
+     "32": 14
+    },
+    "mem_total_gb": {
+     "129.3": 14
+    }
+   }
+  },
+  {
+   "id": "no_machine",
+   "statement": "the grid records store neither the CPU model, the memory nor the host name: no such key, the CPU model of the cost-benchmark records appears in no value, nor does the name of this machine",
+   "holds": true,
+   "detail": {
+    "keys": [],
+    "host_name_found": false,
+    "cpu_model_found": false
+   }
+  },
+  {
+   "id": "cpu",
+   "statement": "the CPU model is an Intel Core i9-13900K",
+   "holds": true,
+   "detail": "13th Gen Intel(R) Core(TM) i9-13900K"
+  },
+  {
+   "id": "cores",
+   "statement": "logical cores: the approved text prints 32",
+   "holds": true,
+   "detail": {
+    "got": 32,
+    "approved": 32
+   }
+  },
+  {
+   "id": "memory",
+   "statement": "memory (GB): the approved text prints 129",
+   "holds": true,
+   "detail": {
+    "got": "129",
+    "approved": "129"
+   }
+  }
+ ],
+ "anchors": [
+  {
+   "label": "the commit of the record is the head when it is written",
+   "file": "common/runconfig.py",
+   "needle": "rev-parse",
+   "lines": [
+    57
+   ],
+   "expected_count": null
+  },
+  {
+   "label": "the working-tree flag",
+   "file": "common/runconfig.py",
+   "needle": "--porcelain",
+   "lines": [
+    64
+   ],
+   "expected_count": null
+  }
+ ],
+ "notes": [],
+ "tables": {
+  "environment_values": {
+   "environment.python": {
+    "3.10.19": 2565
+   },
+   "environment.platform": {
+    "Linux-6.8.0-137-generic-x86_64-with-glibc2.39": 2565
+   },
+   "environment.libraries.numpy": {
+    "2.2.5": 2565
+   },
+   "environment.libraries.pandas": {
+    "2.3.3": 2565
+   },
+   "environment.libraries.scipy": {
+    "1.15.3": 2565
+   },
+   "environment.libraries.sklearn": {
+    "1.7.2": 2565
+   },
+   "environment.libraries.torch": {
+    "2.9.1+cu128": 2565
+   },
+   "environment.libraries.statsmodels": {
+    "0.14.6": 2565
+   },
+   "environment.libraries.xgboost": {
+    "3.1.3": 2565
+   },
+   "environment.libraries.shap": {
+    "0.48.0": 2565
+   },
+   "environment.libraries.matplotlib": {
+    "3.10.7": 2565
+   },
+   "environment.device.cuda_version": {
+    "12.8": 2565
+   },
+   "environment.device.torch_version": {
+    "2.9.1+cu128": 2565
+   },
+   "environment.libraries.hyperimpute": {
+    "unknown": 2565
+   }
+  },
+  "device_by_method": {
+   "GAIN": {
+    "records": 285,
+    "cuda_available": 0,
+    "use_gpu_param_true": 0
+   },
+   "HyperImpute": {
+    "records": 285,
+    "cuda_available": 0,
+    "use_gpu_param_true": 0
+   },
+   "KNN": {
+    "records": 285,
+    "cuda_available": 0,
+    "use_gpu_param_true": 0
+   },
+   "MICE": {
+    "records": 285,
+    "cuda_available": 0,
+    "use_gpu_param_true": 0
+   },
+   "MIWAE": {
+    "records": 285,
+    "cuda_available": 0,
+    "use_gpu_param_true": 0
+   },
+   "MeanMode": {
+    "records": 285,
+    "cuda_available": 0,
+    "use_gpu_param_true": 0
+   },
+   "MissForest": {
+    "records": 285,
+    "cuda_available": 0,
+    "use_gpu_param_true": 0
+   },
+   "SNI": {
+    "records": 285,
+    "cuda_available": 0,
+    "use_gpu_param_true": 0
+   },
+   "TabCSDI": {
+    "records": 285,
+    "cuda_available": 285,
+    "use_gpu_param_true": 285,
+    "gpu_name": 285
+   }
+  },
+  "cost_benchmark_environment": {
+   "cpu_model": {
+    "\"13th Gen Intel(R) Core(TM) i9-13900K\"": 14
+   },
+   "nproc_online": {
+    "32": 14
+   },
+   "mem_total_gb": {
+    "129.3": 14
+   }
+  }
+ },
+ "inputs": {
+  "common/runconfig.py": "e5e69ac75f148efe39c1baa079eaf3f944a0cdbeb2d0de4a4e2ed5fe9efabd19"
+ },
+ "aggregates": {
+  "grid run_config.json": {
+   "files": 2565,
+   "sha256": "9c7d9c757bfb49227ac4ee05e2ec84129cd8281c3d0bf34e25c6f2f79f40f392",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  },
+  "cost-benchmark records": {
+   "files": 14,
+   "sha256": "89c34cc13edbcaac4313781c1be07e37a37ceafaa0423778ea5a783328b42f20",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

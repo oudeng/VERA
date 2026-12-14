@@ -1,0 +1,2 @@
+[T1.4] 20 runs; methods=['MICE']; n_jobs=4
+[T1.4] ok=20 skipped=0 failed=0

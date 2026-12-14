@@ -1,0 +1,23 @@
+{
+  "tag": "NHANES_TabCSDI_legacy_s1",
+  "dataset": "NHANES",
+  "method": "TabCSDI",
+  "mode": "legacy",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 897.1197571754456,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.5224025972800852,
+  "cont_RMSE": 428.7455914737737,
+  "cont_MAE": 235.7075247510446,
+  "cont_MB": 232.21523288583995,
+  "cont_R2": -236.35778891609493,
+  "cont_Spearman": 0.5934483184301349,
+  "cat_Accuracy": 0.5335916481773262,
+  "cat_Macro-F1": 0.5375831635500119,
+  "cat_Cohen_kappa": 0.26560513447363965,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

@@ -1,0 +1,185 @@
+{
+ "alpha": 0.05,
+ "rules": "docs/T42_confirmatory_replication_rules.md @ 29f3a81",
+ "counts": {
+  "SNI-D": {
+   "inj_confirmatory": {
+    "detected": 0,
+    "n": 6,
+    "wilson_lo": 0.0,
+    "wilson_hi": 0.3903
+   },
+   "null_confirmatory": {
+    "detected": 0,
+    "n": 6,
+    "wilson_lo": 0.0,
+    "wilson_hi": 0.3903
+   },
+   "inj_original_gen3": {
+    "detected": 0,
+    "n": 3,
+    "wilson_lo": 0.0,
+    "wilson_hi": 0.5615
+   },
+   "inj_pooled_gen3": {
+    "detected": 0,
+    "n": 9,
+    "wilson_lo": 0.0,
+    "wilson_hi": 0.2992
+   }
+  },
+  "P": {
+   "inj_confirmatory": {
+    "detected": 2,
+    "n": 6,
+    "wilson_lo": 0.0968,
+    "wilson_hi": 0.7
+   },
+   "null_confirmatory": {
+    "detected": 0,
+    "n": 6,
+    "wilson_lo": 0.0,
+    "wilson_hi": 0.3903
+   },
+   "inj_original_gen3": {
+    "detected": 1,
+    "n": 3,
+    "wilson_lo": 0.0615,
+    "wilson_hi": 0.7923
+   },
+   "inj_pooled_gen3": {
+    "detected": 3,
+    "n": 9,
+    "wilson_lo": 0.1206,
+    "wilson_hi": 0.6458
+   }
+  },
+  "MissForest-importance": {
+   "inj_confirmatory": {
+    "detected": 6,
+    "n": 6,
+    "wilson_lo": 0.6097,
+    "wilson_hi": 1.0
+   },
+   "null_confirmatory": {
+    "detected": 0,
+    "n": 6,
+    "wilson_lo": 0.0,
+    "wilson_hi": 0.3903
+   },
+   "inj_original_gen3": {
+    "detected": 3,
+    "n": 3,
+    "wilson_lo": 0.4385,
+    "wilson_hi": 1.0
+   },
+   "inj_pooled_gen3": {
+    "detected": 9,
+    "n": 9,
+    "wilson_lo": 0.7008,
+    "wilson_hi": 1.0
+   }
+  },
+  "SHAP-on-MissForest": {
+   "inj_confirmatory": {
+    "detected": 6,
+    "n": 6,
+    "wilson_lo": 0.6097,
+    "wilson_hi": 1.0
+   },
+   "null_confirmatory": {
+    "detected": 1,
+    "n": 6,
+    "wilson_lo": 0.0301,
+    "wilson_hi": 0.5635
+   },
+   "inj_original_gen3": {
+    "detected": 3,
+    "n": 3,
+    "wilson_lo": 0.4385,
+    "wilson_hi": 1.0
+   },
+   "inj_pooled_gen3": {
+    "detected": 9,
+    "n": 9,
+    "wilson_lo": 0.7008,
+    "wilson_hi": 1.0
+   }
+  },
+  "Permutation-on-MissForest": {
+   "inj_confirmatory": {
+    "detected": 6,
+    "n": 6,
+    "wilson_lo": 0.6097,
+    "wilson_hi": 1.0
+   },
+   "null_confirmatory": {
+    "detected": 0,
+    "n": 6,
+    "wilson_lo": 0.0,
+    "wilson_hi": 0.3903
+   },
+   "inj_original_gen3": {
+    "detected": 3,
+    "n": 3,
+    "wilson_lo": 0.4385,
+    "wilson_hi": 1.0
+   },
+   "inj_pooled_gen3": {
+    "detected": 9,
+    "n": 9,
+    "wilson_lo": 0.7008,
+    "wilson_hi": 1.0
+   }
+  },
+  "Permutation-on-SNI": {
+   "inj_confirmatory": {
+    "detected": 6,
+    "n": 6,
+    "wilson_lo": 0.6097,
+    "wilson_hi": 1.0
+   },
+   "null_confirmatory": {
+    "detected": 2,
+    "n": 6,
+    "wilson_lo": 0.0968,
+    "wilson_hi": 0.7
+   },
+   "inj_original_gen3": {
+    "detected": 3,
+    "n": 3,
+    "wilson_lo": 0.4385,
+    "wilson_hi": 1.0
+   },
+   "inj_pooled_gen3": {
+    "detected": 9,
+    "n": 9,
+    "wilson_lo": 0.7008,
+    "wilson_hi": 1.0
+   }
+  }
+ },
+ "mcnemar_D_vs_TAP": {
+  "confirmatory_6": {
+   "n_pairs": 6,
+   "D_only": 0,
+   "TAP_only": 2,
+   "p_two_sided": 0.5
+  },
+  "pooled_gen3_9": {
+   "n_pairs": 9,
+   "D_only": 0,
+   "TAP_only": 3,
+   "p_two_sided": 0.25
+  }
+ },
+ "null_binomial_p_geq_k": {
+  "SNI-D": 1.0,
+  "P": 1.0,
+  "MissForest-importance": 1.0,
+  "SHAP-on-MissForest": 0.264908,
+  "Permutation-on-MissForest": 1.0,
+  "Permutation-on-SNI": 0.032774
+ },
+ "recompute_assertion_original_gen3": "passed vs t42_summary.json"
+}

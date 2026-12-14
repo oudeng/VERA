@@ -1,0 +1,14 @@
+# code_SNI_commit=81429bcd3295e4c791954608c42f4b7265626c47 script=experiments/r2/rb_a3_leakage.py generated=2026-12-04T09:20:35+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+launch_group,hash_dependent_stream,n,n_pass,n_fail
+1 first launch,True,40,40,0
+1 first launch,False,19,19,0
+1 first launch,all,59,59,0
+2 restart 08-25 20:11,True,10,10,0
+2 restart 08-25 20:11,False,14,14,0
+2 restart 08-25 20:11,all,24,24,0
+3 backfill 08-26 09:25,True,22,22,0
+3 backfill 08-26 09:25,False,15,15,0
+3 backfill 08-26 09:25,all,37,37,0
+4 confirmatory batch,True,12,12,0
+4 confirmatory batch,False,0,0,0
+4 confirmatory batch,all,12,12,0

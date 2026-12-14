@@ -1,0 +1,263 @@
+{
+ "_doc": "Readout R9: Partner retries of the stored leakage injections. Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R9",
+ "title": "Partner retries of the stored leakage injections",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "n_stored_runs": {
+   "value": 138,
+   "source": [
+    "results/T4_leakage/runs/*/scores.json"
+   ],
+   "key": "stored runs"
+  },
+  "n_stored_partner_runs": {
+   "value": 36,
+   "source": [
+    "results/T4_leakage/runs/*/scores.json"
+   ],
+   "key": "stored runs with a partner"
+  },
+  "stored_runs_with_a_retry": {
+   "value": {
+    "MIMIC_s1_interaction_inj": [
+     "SpO2_min"
+    ],
+    "MIMIC_s1_interaction_null": [
+     "SpO2_min"
+    ]
+   },
+   "source": [
+    "results/T4_leakage/logs/*.log",
+    "results/T4_leakage/conf_worker_*.log",
+    "results/T4_leakage/runs/*/scores.json"
+   ],
+   "key": "rejected candidates of the attempt that produced each stored run"
+  }
+ },
+ "assertions": [
+  {
+   "id": "one",
+   "statement": "stored injection cells with a logged retry (table, host seed, class): the approved text prints [('MIMIC', 1, 'interaction')]",
+   "holds": true,
+   "detail": {
+    "got": [
+     [
+      "MIMIC",
+      1,
+      "interaction"
+     ]
+    ],
+    "approved": [
+     [
+      "MIMIC",
+      1,
+      "interaction"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "both",
+   "statement": "the injection and its null: the approved text prints ['inj', 'null']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "inj",
+     "null"
+    ],
+    "approved": [
+     "inj",
+     "null"
+    ]
+   }
+  },
+  {
+   "id": "first_refused",
+   "statement": "in each, the first candidate was refused and the second accepted",
+   "holds": true,
+   "detail": {
+    "MIMIC_s1_interaction_inj": [
+     "SpO2_min"
+    ],
+    "MIMIC_s1_interaction_null": [
+     "SpO2_min"
+    ]
+   }
+  }
+ ],
+ "anchors": [],
+ "notes": [
+  "A logged retry belongs to a stored injection only when it is in the attempt that produced the stored run (see attribute_retries); the retries listed under 'logged_retries_not_stored' were logged in attempts whose results are not the stored ones."
+ ],
+ "tables": {
+  "stored_runs_of_tags_with_a_logged_retry": {
+   "MIMIC_s1_interaction_inj": {
+    "rejected": [
+     "SpO2_min"
+    ],
+    "record": "log",
+    "partner": "RespRate_max",
+    "condition": "interaction",
+    "kind": "inj",
+    "construction_generation": null
+   },
+   "MIMIC_s1_interaction_null": {
+    "rejected": [
+     "SpO2_min"
+    ],
+    "record": "log",
+    "partner": "RespRate_max",
+    "condition": "interaction",
+    "kind": "null",
+    "construction_generation": null
+   },
+   "MIMIC_s3_interaction_inj": {
+    "rejected": [],
+    "record": "metadata",
+    "partner": "charlson_index",
+    "condition": "interaction",
+    "kind": "inj",
+    "construction_generation": "gen3-residualised"
+   },
+   "MIMIC_s3_interaction_null": {
+    "rejected": [],
+    "record": "metadata",
+    "partner": "charlson_index",
+    "condition": "interaction",
+    "kind": "null",
+    "construction_generation": "gen3-residualised"
+   },
+   "eICU_s1_interaction_inj": {
+    "rejected": [],
+    "record": "metadata",
+    "partner": "sbp_min",
+    "condition": "interaction",
+    "kind": "inj",
+    "construction_generation": "gen3-residualised"
+   },
+   "eICU_s1_interaction_null": {
+    "rejected": [],
+    "record": "metadata",
+    "partner": "sbp_min",
+    "condition": "interaction",
+    "kind": "null",
+    "construction_generation": "gen3-residualised"
+   }
+  },
+  "where_the_rejections_of_the_stored_runs_come_from": {
+   "metadata": 21,
+   "log": 15
+  },
+  "logged_retries_not_stored": [
+   {
+    "tag": "eICU_s1_interaction_null",
+    "outcome": "ok",
+    "line": "results/T4_leakage/logs/worker_0.log:32",
+    "rejected": [
+     {
+      "candidate": "sbp_min",
+      "reason": "interaction proxy marginally corr -0.182",
+      "line": "results/T4_leakage/logs/worker_0.log:30"
+     }
+    ],
+    "why_not_stored": "the stored run's metadata lists other rejections, so it comes from another attempt"
+   },
+   {
+    "tag": "MIMIC_s3_interaction_inj",
+    "outcome": "failed",
+    "line": "results/T4_leakage/logs/worker_5.log:28",
+    "rejected": [
+     {
+      "candidate": "charlson_index",
+      "reason": "interaction proxy marginally corr 0.126",
+      "line": "results/T4_leakage/logs/worker_5.log:23"
+     },
+     {
+      "candidate": "age_years",
+      "reason": "interaction proxy marginally corr -0.185",
+      "line": "results/T4_leakage/logs/worker_5.log:24"
+     },
+     {
+      "candidate": "urine_output_min",
+      "reason": "interaction proxy marginally corr -0.232",
+      "line": "results/T4_leakage/logs/worker_5.log:25"
+     },
+     {
+      "candidate": "sodium_min",
+      "reason": "interaction proxy marginally corr -0.180",
+      "line": "results/T4_leakage/logs/worker_5.log:26"
+     },
+     {
+      "candidate": "creatinine_mg_dL",
+      "reason": "interaction proxy marginally corr 0.458",
+      "line": "results/T4_leakage/logs/worker_5.log:27"
+     }
+    ],
+    "why_not_stored": "the attempt failed: no admissible partner among the candidates tried"
+   },
+   {
+    "tag": "MIMIC_s3_interaction_null",
+    "outcome": "failed",
+    "line": "results/T4_leakage/logs/worker_6.log:28",
+    "rejected": [
+     {
+      "candidate": "charlson_index",
+      "reason": "interaction proxy marginally corr 0.126",
+      "line": "results/T4_leakage/logs/worker_6.log:23"
+     },
+     {
+      "candidate": "age_years",
+      "reason": "interaction proxy marginally corr -0.185",
+      "line": "results/T4_leakage/logs/worker_6.log:24"
+     },
+     {
+      "candidate": "urine_output_min",
+      "reason": "interaction proxy marginally corr -0.232",
+      "line": "results/T4_leakage/logs/worker_6.log:25"
+     },
+     {
+      "candidate": "sodium_min",
+      "reason": "interaction proxy marginally corr -0.180",
+      "line": "results/T4_leakage/logs/worker_6.log:26"
+     },
+     {
+      "candidate": "creatinine_mg_dL",
+      "reason": "interaction proxy marginally corr 0.458",
+      "line": "results/T4_leakage/logs/worker_6.log:27"
+     }
+    ],
+    "why_not_stored": "the attempt failed: no admissible partner among the candidates tried"
+   },
+   {
+    "tag": "eICU_s1_interaction_inj",
+    "outcome": "ok",
+    "line": "results/T4_leakage/logs/worker_8.log:29",
+    "rejected": [
+     {
+      "candidate": "sbp_min",
+      "reason": "interaction proxy marginally corr -0.182",
+      "line": "results/T4_leakage/logs/worker_8.log:27"
+     }
+    ],
+    "why_not_stored": "the stored run's metadata lists other rejections, so it comes from another attempt"
+   }
+  ]
+ },
+ "inputs": {},
+ "aggregates": {
+  "leakage run logs": {
+   "files": 12,
+   "sha256": "1ddfce8d9bb4e0d767da32daa2a7780e572964677dd027e2b7f2d9016359a352",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  },
+  "stored injection metadata (runs/*/scores.json)": {
+   "files": 138,
+   "sha256": "8bba32ca1c546addcd05f710a9a904897dc4fdc918d5eb7fd13a6884f2bf6e9e",
+   "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per file, path relative to code_SNI, lines sorted by path"
+  }
+ }
+}

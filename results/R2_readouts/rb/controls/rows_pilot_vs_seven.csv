@@ -1,0 +1,17 @@
+# code_SNI_commit=81429bcd3295e4c791954608c42f4b7265626c47 script=experiments/r2/rb_controls.py generated=2026-12-04T09:19:02+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+regime,seed,n_objects_pilot,n_objects_seven,pilot_common_rows,seven_common_rows,n_pilot_common,n_seven_common,sets_equal,pilot_full_cells_n_rows_scored,t4f_sixway_n_rows_common,counts_match
+linear_gaussian,2025,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+linear_gaussian,2026,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+linear_gaussian,2027,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+linear_gaussian,2028,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+linear_gaussian,2029,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+nonlinear_mixed,2025,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+nonlinear_mixed,2026,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+nonlinear_mixed,2027,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+nonlinear_mixed,2028,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+nonlinear_mixed,2029,4,7,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,x1;x2;x3;x4;x5;x6;x7;x8;x9;c0;c1,11,11,True,11,11,True
+interaction_xor,2025,4,7,c1;x5;x6;x7;x8;x9,c1;x5;x6;x7;x8;x9,6,6,True,6,6,True
+interaction_xor,2026,4,7,c1;x5;x6;x7;x8;x9,c1;x5;x6;x7;x8;x9,6,6,True,6,6,True
+interaction_xor,2027,4,7,c1;x5;x6;x7;x8;x9,c1;x5;x6;x7;x8;x9,6,6,True,6,6,True
+interaction_xor,2028,4,7,c1;x5;x6;x7;x8;x9,c1;x5;x6;x7;x8;x9,6,6,True,6,6,True
+interaction_xor,2029,4,7,c1;x5;x6;x7;x8;x9,c1;x5;x6;x7;x8;x9,6,6,True,6,6,True

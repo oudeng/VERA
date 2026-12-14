@@ -1,0 +1,21 @@
+{
+  "cont_NRMSE": 0.1659554817548127,
+  "cont_RMSE": 21.83998313446254,
+  "cont_MAE": 13.145400007046698,
+  "cont_MB": -0.43609476369054306,
+  "cont_R2": -0.6916930045694749,
+  "cont_Spearman": 0.16407434119118774,
+  "n_cont_features": 12,
+  "n_cat_features": 0,
+  "n_features_total": 12,
+  "method": "MICE",
+  "dataset": "MIMIC",
+  "mechanism": "MAR",
+  "rate": 0.5,
+  "seed": 5,
+  "use_gpu": false,
+  "runtime_sec": 2.2513270378112793,
+  "mask_md5": "544dc6dda5237981",
+  "training_protocol": "unaffected",
+  "early_stopping_disabled": false
+}

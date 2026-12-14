@@ -1,0 +1,50 @@
+{
+ "A|LR": {
+  "class": "Batch-transductive (per-block instances)",
+  "n_in_class": 5,
+  "sni_rank": 3,
+  "best_in_class": "HyperImpute",
+  "sni_auroc": 0.7406,
+  "best_auroc": 0.7488,
+  "paired_delta_mean": -0.0083,
+  "paired_delta_min": -0.0128,
+  "paired_delta_max": -0.0011,
+  "n_seeds": 5
+ },
+ "A|XGB": {
+  "class": "Batch-transductive (per-block instances)",
+  "n_in_class": 5,
+  "sni_rank": 3,
+  "best_in_class": "MIWAE",
+  "sni_auroc": 0.7487,
+  "best_auroc": 0.7507,
+  "paired_delta_mean": -0.0021,
+  "paired_delta_min": -0.025,
+  "paired_delta_max": 0.0193,
+  "n_seeds": 5
+ },
+ "B|LR": {
+  "class": "Batch-transductive (per-block instances)",
+  "n_in_class": 5,
+  "sni_rank": 3,
+  "best_in_class": "MIWAE",
+  "sni_auroc": 0.8315,
+  "best_auroc": 0.8353,
+  "paired_delta_mean": -0.0038,
+  "paired_delta_min": -0.0111,
+  "paired_delta_max": 0.0078,
+  "n_seeds": 5
+ },
+ "B|XGB": {
+  "class": "Batch-transductive (per-block instances)",
+  "n_in_class": 5,
+  "sni_rank": 4,
+  "best_in_class": "MIWAE",
+  "sni_auroc": 0.8702,
+  "best_auroc": 0.879,
+  "paired_delta_mean": -0.0089,
+  "paired_delta_min": -0.0193,
+  "paired_delta_max": 0.0007,
+  "n_seeds": 5
+ }
+}

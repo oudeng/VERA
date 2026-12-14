@@ -1,0 +1,174 @@
+{
+ "per_dataset": [
+  {
+   "dataset": "MIMIC",
+   "target": "mortality_risk",
+   "in_imputer_features": false,
+   "n_features": 16,
+   "missingness_config_paths": [],
+   "mask_files_masking_target": {
+    "MIMIC_MAR_10per_mask.npy": 285,
+    "MIMIC_MAR_30per_mask.npy": 855,
+    "MIMIC_MAR_50per_mask.npy": 1424,
+    "MIMIC_MCAR_10per_mask.npy": 285,
+    "MIMIC_MCAR_30per_mask.npy": 855,
+    "MIMIC_MCAR_50per_mask.npy": 1424,
+    "MIMIC_MNAR_10per_mask.npy": 285,
+    "MIMIC_MNAR_30per_mask.npy": 855,
+    "MIMIC_MNAR_50per_mask.npy": 1424
+   },
+   "always_observed": [
+    "age_years",
+    "gender",
+    "charlson_index",
+    "mechanical_ventilation"
+   ]
+  },
+  {
+   "dataset": "eICU",
+   "target": "composite_risk_score",
+   "in_imputer_features": false,
+   "n_features": 16,
+   "missingness_config_paths": [],
+   "mask_files_masking_target": {
+    "eICU_MAR_10per_mask.npy": 143,
+    "eICU_MAR_30per_mask.npy": 429,
+    "eICU_MAR_50per_mask.npy": 715,
+    "eICU_MCAR_10per_mask.npy": 143,
+    "eICU_MCAR_30per_mask.npy": 429,
+    "eICU_MCAR_50per_mask.npy": 715,
+    "eICU_MNAR_10per_mask.npy": 143,
+    "eICU_MNAR_30per_mask.npy": 429,
+    "eICU_MNAR_50per_mask.npy": 715
+   },
+   "always_observed": [
+    "age_years",
+    "gender_std",
+    "gcs",
+    "mechanical_ventilation_std"
+   ]
+  },
+  {
+   "dataset": "NHANES",
+   "target": "metabolic_score",
+   "in_imputer_features": false,
+   "n_features": 15,
+   "missingness_config_paths": [],
+   "mask_files_masking_target": {
+    "NHANES_MAR_10per_mask.npy": 224,
+    "NHANES_MAR_30per_mask.npy": 673,
+    "NHANES_MAR_50per_mask.npy": 1121,
+    "NHANES_MCAR_10per_mask.npy": 224,
+    "NHANES_MCAR_30per_mask.npy": 673,
+    "NHANES_MCAR_50per_mask.npy": 1121,
+    "NHANES_MNAR_10per_mask.npy": 224,
+    "NHANES_MNAR_30per_mask.npy": 673,
+    "NHANES_MNAR_50per_mask.npy": 1121
+   },
+   "always_observed": [
+    "age",
+    "gender_std",
+    "smoking_std"
+   ]
+  },
+  {
+   "dataset": "CDC2022",
+   "target": "HadHeartAttack",
+   "in_imputer_features": false,
+   "n_features": 39,
+   "missingness_config_paths": [
+    "profiles > clinical_v1 > datasets > CDC2022 > MNAR > mnar > columns > HadHeartAttack"
+   ],
+   "mask_files_masking_target": {
+    "CDC2022_MAR_10per_mask.npy": 300,
+    "CDC2022_MAR_30per_mask.npy": 900,
+    "CDC2022_MAR_50per_mask.npy": 1500,
+    "CDC2022_MCAR_10per_mask.npy": 300,
+    "CDC2022_MCAR_30per_mask.npy": 900,
+    "CDC2022_MCAR_50per_mask.npy": 1500,
+    "CDC2022_MNAR_10per_mask.npy": 300,
+    "CDC2022_MNAR_30per_mask.npy": 900,
+    "CDC2022_MNAR_50per_mask.npy": 1500
+   },
+   "always_observed": [
+    "Sex",
+    "AgeCategory"
+   ]
+  },
+  {
+   "dataset": "AutoMPG",
+   "target": "mpg",
+   "in_imputer_features": false,
+   "n_features": 7,
+   "missingness_config_paths": [
+    "profiles > clinical_v1 > datasets > AutoMPG > MNAR > mnar > columns > mpg"
+   ],
+   "mask_files_masking_target": {
+    "AutoMPG_MAR_10per_mask.npy": 39,
+    "AutoMPG_MAR_30per_mask.npy": 118,
+    "AutoMPG_MAR_50per_mask.npy": 196,
+    "AutoMPG_MCAR_10per_mask.npy": 39,
+    "AutoMPG_MCAR_30per_mask.npy": 118,
+    "AutoMPG_MCAR_50per_mask.npy": 196,
+    "AutoMPG_MNAR_10per_mask.npy": 39,
+    "AutoMPG_MNAR_30per_mask.npy": 118,
+    "AutoMPG_MNAR_50per_mask.npy": 196
+   },
+   "always_observed": [
+    "model_year",
+    "origin"
+   ]
+  },
+  {
+   "dataset": "ComCri",
+   "target": "ViolentCrimesPerPop",
+   "in_imputer_features": false,
+   "n_features": 9,
+   "missingness_config_paths": [
+    "profiles > clinical_v1 > datasets > ComCri > MAR > mar > columns > ViolentCrimesPerPop",
+    "profiles > clinical_v1 > datasets > ComCri > MNAR > mnar > columns > ViolentCrimesPerPop"
+   ],
+   "mask_files_masking_target": {
+    "ComCri_MAR_10per_mask.npy": 199,
+    "ComCri_MAR_30per_mask.npy": 598,
+    "ComCri_MAR_50per_mask.npy": 997,
+    "ComCri_MCAR_10per_mask.npy": 199,
+    "ComCri_MCAR_30per_mask.npy": 598,
+    "ComCri_MCAR_50per_mask.npy": 997,
+    "ComCri_MNAR_10per_mask.npy": 199,
+    "ComCri_MNAR_30per_mask.npy": 598,
+    "ComCri_MNAR_50per_mask.npy": 997
+   },
+   "always_observed": [
+    "medIncome",
+    "RegionCode",
+    "UrbanType"
+   ]
+  },
+  {
+   "dataset": "Concrete",
+   "target": "ConcreteCS",
+   "in_imputer_features": false,
+   "n_features": 8,
+   "missingness_config_paths": [
+    "profiles > clinical_v1 > datasets > Concrete > MNAR > mnar > columns > ConcreteCS"
+   ],
+   "mask_files_masking_target": {
+    "Concrete_MAR_10per_mask.npy": 103,
+    "Concrete_MAR_30per_mask.npy": 309,
+    "Concrete_MAR_50per_mask.npy": 515,
+    "Concrete_MCAR_10per_mask.npy": 103,
+    "Concrete_MCAR_30per_mask.npy": 309,
+    "Concrete_MCAR_50per_mask.npy": 515,
+    "Concrete_MNAR_10per_mask.npy": 103,
+    "Concrete_MNAR_30per_mask.npy": 309,
+    "Concrete_MNAR_50per_mask.npy": 515
+   },
+   "always_observed": [
+    "Duration"
+   ]
+  }
+ ],
+ "n_runs_checked": 2565,
+ "violations": []
+}

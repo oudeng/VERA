@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_MIWAE_deleaked_s2",
+  "dataset": "MIMIC",
+  "method": "MIWAE",
+  "mode": "deleaked",
+  "seed": 2,
+  "status": "ok",
+  "runtime_sec": 704.4815151691437,
+  "use_gpu": false,
+  "cont_NRMSE": 0.04169567669292767,
+  "cont_RMSE": 2.5176981530440323,
+  "cont_MAE": 1.6781354028268536,
+  "cont_MB": -0.034416586189228916,
+  "cont_R2": 0.8580088398500877,
+  "cont_Spearman": 0.8813787543795365,
+  "cat_Accuracy": 0.8156837422872723,
+  "cat_Macro-F1": 0.47623818465174494,
+  "cat_Cohen_kappa": 0.6926873720881993,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

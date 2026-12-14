@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_MeanMode_deleaked_s1",
+  "dataset": "MIMIC",
+  "method": "MeanMode",
+  "mode": "deleaked",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 0.029595375061035156,
+  "use_gpu": false,
+  "cont_NRMSE": 0.13083338716174894,
+  "cont_RMSE": 9.21861665107426,
+  "cont_MAE": 6.979120193519154,
+  "cont_MB": 1.3819793035845922,
+  "cont_R2": -0.054710301020834816,
+  "cont_Spearman": 0.0,
+  "cat_Accuracy": 0.5062170932812344,
+  "cat_Macro-F1": 0.09951350900442632,
+  "cat_Cohen_kappa": 0.0,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

@@ -1,0 +1,26 @@
+{
+ "panel": "A",
+ "dataset": "MIMIC",
+ "task": "in-hospital mortality (binary)",
+ "imputer": "TabCSDI",
+ "seed": 8,
+ "protocol_resolved": "fold_independent",
+ "n_train": 2279,
+ "n_test": 570,
+ "impute_wall_sec": 152.0,
+ "total_wall_sec": 152.1,
+ "metrics": {
+  "LR": {
+   "AUROC": 0.6645918367346938,
+   "AUPRC": 0.25769080083067075,
+   "Accuracy": 0.8491228070175438,
+   "F1": 0.5370055536665533
+  },
+  "XGB": {
+   "AUROC": 0.7792091836734693,
+   "AUPRC": 0.40326629878875164,
+   "Accuracy": 0.8631578947368421,
+   "F1": 0.6075904677846425
+  }
+ }
+}

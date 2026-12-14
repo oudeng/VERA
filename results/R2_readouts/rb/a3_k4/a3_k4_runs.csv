@@ -1,0 +1,134 @@
+# code_SNI_commit=81429bcd3295e4c791954608c42f4b7265626c47 script=experiments/r2/rb_a3_leakage.py generated=2026-12-04T09:20:35+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+tag,batch,kind,condition,dataset,host_seed,launch_group,hash_dependent_stream,va9_double_written,rebuild_error,V0_target,V0_partner,V1_applicable,V1_absdiff,V1_pass,info_rejected_partners_rebuilt,info_rejected_partners_equal_meta,V2_labels_equal,V2_labels_same_order,V2_proxy_column,V2_allclose,V2_max_absdiff,V2_bitwise,pass
+MIMIC_s13_interaction_inj,confirmatory,inj,interaction,MIMIC,13,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s13_interaction_null,confirmatory,null,interaction,MIMIC,13,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_calib0,original,calib,calib,MIMIC,1,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_calib1,original,calib,calib,MIMIC,1,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_calib2,original,calib,calib,MIMIC,1,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_calib3,original,calib,calib,MIMIC,1,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_calib4,original,calib,calib,MIMIC,1,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_calib5,original,calib,calib,MIMIC,1,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_calib6,original,calib,calib,MIMIC,1,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_consequence_inj,original,inj,consequence,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_consequence_null,original,null,consequence,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_decoy_inj,original,inj,decoy,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_decoy_null,original,null,decoy,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_exact_inj,original,inj,exact,MIMIC,1,1 first launch,False,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_exact_null,original,null,exact,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_noisy60_inj,original,inj,noisy60,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_noisy60_null,original,null,noisy60,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_noisy80_inj,original,inj,noisy80,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_noisy80_null,original,null,noisy80,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_noisy95_inj,original,inj,noisy95,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s1_noisy95_null,original,null,noisy95,MIMIC,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_calib0,original,calib,calib,MIMIC,2,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_calib1,original,calib,calib,MIMIC,2,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_calib2,original,calib,calib,MIMIC,2,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_calib3,original,calib,calib,MIMIC,2,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_calib4,original,calib,calib,MIMIC,2,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_calib5,original,calib,calib,MIMIC,2,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_calib6,original,calib,calib,MIMIC,2,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_consequence_inj,original,inj,consequence,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_consequence_null,original,null,consequence,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_decoy_inj,original,inj,decoy,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_decoy_null,original,null,decoy,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_exact_inj,original,inj,exact,MIMIC,2,1 first launch,False,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_exact_null,original,null,exact,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_noisy60_inj,original,inj,noisy60,MIMIC,2,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_noisy60_null,original,null,noisy60,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_noisy80_inj,original,inj,noisy80,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_noisy80_null,original,null,noisy80,MIMIC,2,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_noisy95_inj,original,inj,noisy95,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s2_noisy95_null,original,null,noisy95,MIMIC,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_calib0,original,calib,calib,MIMIC,3,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_calib1,original,calib,calib,MIMIC,3,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_calib2,original,calib,calib,MIMIC,3,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_calib3,original,calib,calib,MIMIC,3,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_calib4,original,calib,calib,MIMIC,3,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_calib5,original,calib,calib,MIMIC,3,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_calib6,original,calib,calib,MIMIC,3,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_consequence_inj,original,inj,consequence,MIMIC,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_consequence_null,original,null,consequence,MIMIC,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_decoy_inj,original,inj,decoy,MIMIC,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_decoy_null,original,null,decoy,MIMIC,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_exact_inj,original,inj,exact,MIMIC,3,1 first launch,False,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_exact_null,original,null,exact,MIMIC,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_interaction_inj,original,inj,interaction,MIMIC,3,3 backfill 08-26 09:25,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_interaction_null,original,null,interaction,MIMIC,3,3 backfill 08-26 09:25,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_noisy60_inj,original,inj,noisy60,MIMIC,3,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_noisy60_null,original,null,noisy60,MIMIC,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_noisy80_inj,original,inj,noisy80,MIMIC,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_noisy80_null,original,null,noisy80,MIMIC,3,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_noisy95_inj,original,inj,noisy95,MIMIC,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s3_noisy95_null,original,null,noisy95,MIMIC,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s5_interaction_inj,confirmatory,inj,interaction,MIMIC,5,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s5_interaction_null,confirmatory,null,interaction,MIMIC,5,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s8_interaction_inj,confirmatory,inj,interaction,MIMIC,8,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+MIMIC_s8_interaction_null,confirmatory,null,interaction,MIMIC,8,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s13_interaction_inj,confirmatory,inj,interaction,eICU,13,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s13_interaction_null,confirmatory,null,interaction,eICU,13,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_calib0,original,calib,calib,eICU,1,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s1_calib1,original,calib,calib,eICU,1,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s1_calib2,original,calib,calib,eICU,1,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s1_calib3,original,calib,calib,eICU,1,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s1_calib4,original,calib,calib,eICU,1,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s1_calib5,original,calib,calib,eICU,1,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s1_calib6,original,calib,calib,eICU,1,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s1_consequence_inj,original,inj,consequence,eICU,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_consequence_null,original,null,consequence,eICU,1,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_decoy_inj,original,inj,decoy,eICU,1,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_decoy_null,original,null,decoy,eICU,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_exact_inj,original,inj,exact,eICU,1,3 backfill 08-26 09:25,False,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_exact_null,original,null,exact,eICU,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_interaction_inj,original,inj,interaction,eICU,1,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_interaction_null,original,null,interaction,eICU,1,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_noisy60_inj,original,inj,noisy60,eICU,1,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_noisy60_null,original,null,noisy60,eICU,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_noisy80_inj,original,inj,noisy80,eICU,1,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_noisy80_null,original,null,noisy80,eICU,1,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_noisy95_inj,original,inj,noisy95,eICU,1,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s1_noisy95_null,original,null,noisy95,eICU,1,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_calib0,original,calib,calib,eICU,2,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s2_calib1,original,calib,calib,eICU,2,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s2_calib2,original,calib,calib,eICU,2,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s2_calib3,original,calib,calib,eICU,2,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s2_calib4,original,calib,calib,eICU,2,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s2_calib5,original,calib,calib,eICU,2,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s2_calib6,original,calib,calib,eICU,2,2 restart 08-25 20:11,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s2_consequence_inj,original,inj,consequence,eICU,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_consequence_null,original,null,consequence,eICU,2,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_decoy_inj,original,inj,decoy,eICU,2,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_decoy_null,original,null,decoy,eICU,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_exact_inj,original,inj,exact,eICU,2,3 backfill 08-26 09:25,False,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_exact_null,original,null,exact,eICU,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_interaction_inj,original,inj,interaction,eICU,2,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_interaction_null,original,null,interaction,eICU,2,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_noisy60_inj,original,inj,noisy60,eICU,2,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_noisy60_null,original,null,noisy60,eICU,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_noisy80_inj,original,inj,noisy80,eICU,2,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_noisy80_null,original,null,noisy80,eICU,2,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_noisy95_inj,original,inj,noisy95,eICU,2,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s2_noisy95_null,original,null,noisy95,eICU,2,2 restart 08-25 20:11,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_calib0,original,calib,calib,eICU,3,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s3_calib1,original,calib,calib,eICU,3,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s3_calib2,original,calib,calib,eICU,3,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s3_calib3,original,calib,calib,eICU,3,3 backfill 08-26 09:25,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s3_calib4,original,calib,calib,eICU,3,3 backfill 08-26 09:25,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s3_calib5,original,calib,calib,eICU,3,1 first launch,False,False,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s3_calib6,original,calib,calib,eICU,3,3 backfill 08-26 09:25,False,True,,True,True,False,,,,True,True,True,True,True,0.0,True,True
+eICU_s3_consequence_inj,original,inj,consequence,eICU,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_consequence_null,original,null,consequence,eICU,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_decoy_inj,original,inj,decoy,eICU,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_decoy_null,original,null,decoy,eICU,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_exact_inj,original,inj,exact,eICU,3,2 restart 08-25 20:11,False,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_exact_null,original,null,exact,eICU,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_noisy60_inj,original,inj,noisy60,eICU,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_noisy60_null,original,null,noisy60,eICU,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_noisy80_inj,original,inj,noisy80,eICU,3,1 first launch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_noisy80_null,original,null,noisy80,eICU,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_noisy95_inj,original,inj,noisy95,eICU,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s3_noisy95_null,original,null,noisy95,eICU,3,3 backfill 08-26 09:25,True,True,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s5_interaction_inj,confirmatory,inj,interaction,eICU,5,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s5_interaction_null,confirmatory,null,interaction,eICU,5,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s8_interaction_inj,confirmatory,inj,interaction,eICU,8,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True
+eICU_s8_interaction_null,confirmatory,null,interaction,eICU,8,4 confirmatory batch,True,False,,True,True,True,0.0,True,,True,True,True,True,True,0.0,True,True

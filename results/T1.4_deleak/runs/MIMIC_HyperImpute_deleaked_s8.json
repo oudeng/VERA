@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_HyperImpute_deleaked_s8",
+  "dataset": "MIMIC",
+  "method": "HyperImpute",
+  "mode": "deleaked",
+  "seed": 8,
+  "status": "ok",
+  "runtime_sec": 2822.746973991394,
+  "use_gpu": false,
+  "cont_NRMSE": 0.06606675724809823,
+  "cont_RMSE": 4.102327615910202,
+  "cont_MAE": 2.834074716713975,
+  "cont_MB": 0.08793567678361319,
+  "cont_R2": 0.6749707932496274,
+  "cont_Spearman": 0.7401182194389541,
+  "cat_Accuracy": 0.7044935262757045,
+  "cat_Macro-F1": 0.3192311997114591,
+  "cat_Cohen_kappa": 0.49981366533119786,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_MIWAE_legacy_s1",
+  "dataset": "NHANES",
+  "method": "MIWAE",
+  "mode": "legacy",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 338.1075954437256,
+  "use_gpu": false,
+  "cont_NRMSE": 0.08860012903030508,
+  "cont_RMSE": 15.537465512661646,
+  "cont_MAE": 10.100000781194257,
+  "cont_MB": -0.2209325436632202,
+  "cont_R2": 0.5036679120372395,
+  "cont_Spearman": 0.7045897333739675,
+  "cat_Accuracy": 0.7064718050955551,
+  "cat_Macro-F1": 0.704344928947783,
+  "cat_Cohen_kappa": 0.5258549659371112,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

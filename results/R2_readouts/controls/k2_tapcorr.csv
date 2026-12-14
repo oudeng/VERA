@@ -1,0 +1,12 @@
+# code_SNI_commit=2b3fa4137938ceae0928bbeaf40e7bbce9f2dbbb script=experiments/r2/controls.py generated=2026-12-04T04:22:41+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+dataset,seed,script,published,abs_diff,pass
+MIMIC,1,0.7854,0.7854,0.0,True
+MIMIC,2,0.8062,0.8062,0.0,True
+MIMIC,3,0.8131,0.8131,0.0,True
+MIMIC,5,0.7973,0.7973,0.0,True
+MIMIC,8,0.8079,0.8079,0.0,True
+eICU,1,0.7892,0.7892,0.0,True
+eICU,2,0.8093,0.8093,0.0,True
+eICU,3,0.7918,0.7918,0.0,True
+eICU,5,0.7994,0.7994,0.0,True
+eICU,8,0.8011,0.8011,0.0,True

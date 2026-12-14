@@ -1,0 +1,17 @@
+# code_SNI_commit=81429bcd3295e4c791954608c42f4b7265626c47 script=experiments/r2/rb_a1_recovery.py generated=2026-12-04T09:19:40+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+axis,unit,d,n_visited,n_undefined,n_uniform,n_kind_pmm,n_kind_ridge,n_kind_clf,n_kind_const,max_iter_taken,n_pmm_fallback_steps_not_taken,undefined_rows,uniform_rows,unvisited_rows,row_step_kinds,warnings_by_category
+A1,linear_gaussian|s2025,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,linear_gaussian|s2026,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,linear_gaussian|s2027,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,linear_gaussian|s2028,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,linear_gaussian|s2029,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,nonlinear_mixed|s2025,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,nonlinear_mixed|s2026,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,nonlinear_mixed|s2027,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,nonlinear_mixed|s2028,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,nonlinear_mixed|s2029,12,11,0,0,9,0,2,0,4,0,,,x0,x1:pmm;x2:pmm;x3:pmm;x4:pmm;x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c0:clf;c1:clf,{}
+A1,interaction_xor|s2025,12,6,0,0,5,0,1,0,4,0,,,c0;x0;x1;x2;x3;x4,x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c1:clf,{}
+A1,interaction_xor|s2026,12,6,0,0,5,0,1,0,4,0,,,c0;x0;x1;x2;x3;x4,x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c1:clf,{}
+A1,interaction_xor|s2027,12,6,0,0,5,0,1,0,4,0,,,c0;x0;x1;x2;x3;x4,x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c1:clf,{}
+A1,interaction_xor|s2028,12,6,0,0,5,0,1,0,4,0,,,c0;x0;x1;x2;x3;x4,x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c1:clf,{}
+A1,interaction_xor|s2029,12,6,0,0,5,0,1,0,4,0,,,c0;x0;x1;x2;x3;x4,x5:pmm;x6:pmm;x7:pmm;x8:pmm;x9:pmm;c1:clf,{}

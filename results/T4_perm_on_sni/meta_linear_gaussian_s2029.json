@@ -1,0 +1,7 @@
+{
+  "tag": "linear_gaussian_s2029",
+  "wall_train_sec": 3393.4,
+  "audit_sec": 38.4,
+  "D_max_abs_diff": 0.005098612607728398,
+  "n_targets": 11
+}

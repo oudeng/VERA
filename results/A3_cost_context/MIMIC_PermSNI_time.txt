@@ -1,0 +1,26 @@
+<workspace>/code_SNI/sni/imputer.py:403: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  _lmax = float(_F.softplus(_m.theta_lambda).max())
+	Command being timed: "<private>/envs/sni/bin/python experiments/cost_probe.py --dataset MIMIC --object PermSNI"
+	User time (seconds): 3250.11
+	System time (seconds): 23.01
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 54:33.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1071080
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 29973869
+	Voluntary context switches: 76
+	Involuntary context switches: 24349
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

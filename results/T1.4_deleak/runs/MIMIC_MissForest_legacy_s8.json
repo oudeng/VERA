@@ -1,0 +1,22 @@
+{
+  "tag": "MIMIC_MissForest_legacy_s8",
+  "dataset": "MIMIC",
+  "method": "MissForest",
+  "mode": "legacy",
+  "seed": 8,
+  "status": "ok",
+  "runtime_sec": 10.029267311096191,
+  "use_gpu": false,
+  "cont_NRMSE": 0.044550374552252185,
+  "cont_RMSE": 2.761814945421783,
+  "cont_MAE": 1.630427895383068,
+  "cont_MB": 0.055872944816861135,
+  "cont_R2": 0.8508239260639269,
+  "cont_Spearman": 0.8821290012526846,
+  "cat_Accuracy": 0.8386646356943387,
+  "cat_Macro-F1": 0.5644038500458899,
+  "cat_Cohen_kappa": 0.7271099211021773,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

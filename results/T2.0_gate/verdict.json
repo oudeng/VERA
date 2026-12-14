@@ -1,0 +1,149 @@
+{
+  "gate_a": {
+    "gate": "a",
+    "criterion": "every metric bit-identical, or |diff| < 1e-06; dependency_matrix.csv and imputed.csv md5 equal on both sides",
+    "verdict": "PASS",
+    "n_pairs": 10,
+    "missing_runs": [],
+    "all_metrics_bit_identical": true,
+    "worst_abs_diff": 0.0,
+    "worst_run": null,
+    "n_D_matching": 10,
+    "n_imputed_matching": 10,
+    "metric_schema_identical": true
+  },
+  "gate_b": {
+    "gate": "b",
+    "criterion": "every metric of every run reproduces R0's own recorded value for the same seed to better than 1e-6",
+    "verdict": "PASS",
+    "n_runs": 10,
+    "n_comparable": 10,
+    "n_runs_all_metrics_identical": 10,
+    "worst_abs_diff": 0.0,
+    "table": [
+      {
+        "run": "MIMIC_s1",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": 0.7696008329592566,
+        "r0_R2": 0.7696008329592566,
+        "runtime_ours": 509.6900827884674,
+        "runtime_r0": 510.3282470703125
+      },
+      {
+        "run": "MIMIC_s2",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": 0.5995609045005406,
+        "r0_R2": 0.5995609045005406,
+        "runtime_ours": 426.5115587711334,
+        "runtime_r0": 427.5099284648895
+      },
+      {
+        "run": "MIMIC_s3",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": 0.5644859918088067,
+        "r0_R2": 0.5644859918088067,
+        "runtime_ours": 369.34714674949646,
+        "runtime_r0": 370.1246700286865
+      },
+      {
+        "run": "MIMIC_s5",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": 0.63238226347594,
+        "r0_R2": 0.63238226347594,
+        "runtime_ours": 376.2074728012085,
+        "runtime_r0": 376.7880423069
+      },
+      {
+        "run": "MIMIC_s8",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": 0.721733946905204,
+        "r0_R2": 0.721733946905204,
+        "runtime_ours": 379.79535818099976,
+        "runtime_r0": 380.17399764060974
+      },
+      {
+        "run": "NHANES_s1",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": 0.0066823361061308,
+        "r0_R2": 0.0066823361061308,
+        "runtime_ours": 213.88644552230835,
+        "runtime_r0": 211.9360146522522
+      },
+      {
+        "run": "NHANES_s2",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": 0.1610019761790999,
+        "r0_R2": 0.1610019761790999,
+        "runtime_ours": 195.92932868003845,
+        "runtime_r0": 194.5297954082489
+      },
+      {
+        "run": "NHANES_s3",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": -19.34526887675591,
+        "r0_R2": -19.34526887675591,
+        "runtime_ours": 142.0805253982544,
+        "runtime_r0": 141.39848113059998
+      },
+      {
+        "run": "NHANES_s5",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": -223.9946424534804,
+        "r0_R2": -223.9946424534804,
+        "runtime_ours": 144.40995526313782,
+        "runtime_r0": 143.59338784217834
+      },
+      {
+        "run": "NHANES_s8",
+        "status": "ok",
+        "n_metrics": 9,
+        "n_bit_identical": 9,
+        "worst_metric": "cont_NRMSE",
+        "worst_abs_diff": 0.0,
+        "ours_R2": -8.702215311564792,
+        "r0_R2": -8.702215311564792,
+        "runtime_ours": 133.69908356666565,
+        "runtime_r0": 132.94391250610352
+      }
+    ],
+    "runs_with_negative_R2": 3,
+    "worst_R2": -223.9946424534804,
+    "divergence_note": "3/10 runs have R2 < 0, worst -223.99. These reproduce R0 exactly, so the gate passes; see finding B70 for what it means for the published TabCSDI row."
+  }
+}

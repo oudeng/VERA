@@ -1,0 +1,44 @@
+{
+ "provenance": {
+  "code_SNI_commit": "81429bcd3295e4c791954608c42f4b7265626c47",
+  "script": "experiments/r2/rb_a3_leakage.py",
+  "generated": "2026-12-04T09:20:35+09:00",
+  "SNI_NUM_THREADS": "2",
+  "PYTHONHASHSEED": "2025",
+  "python": "3.10.19",
+  "numpy": "2.2.5",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2"
+ },
+ "n_runs": 132,
+ "n_pass": 132,
+ "n_V1_applicable": 90,
+ "n_V0_pass": 132,
+ "n_V1_pass": 90,
+ "n_V2_pass": 132,
+ "n_V2_bitwise": 132,
+ "max_V1_absdiff": 0.0,
+ "max_V2_absdiff": 0.0,
+ "n_rebuild_errors": 0,
+ "by_launch_group": {
+  "1 first launch": {
+   "n": 59,
+   "n_pass": 59
+  },
+  "2 restart 08-25 20:11": {
+   "n": 24,
+   "n_pass": 24
+  },
+  "3 backfill 08-26 09:25": {
+   "n": 37,
+   "n_pass": 37
+  },
+  "4 confirmatory batch": {
+   "n": 12,
+   "n_pass": 12
+  }
+ },
+ "va9_tags": 33,
+ "all_pass": true
+}

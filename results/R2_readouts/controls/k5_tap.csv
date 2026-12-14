@@ -1,0 +1,4 @@
+# code_SNI_commit=2b3fa4137938ceae0928bbeaf40e7bbce9f2dbbb script=experiments/r2/controls.py generated=2026-12-04T04:22:41+09:00 SNI_NUM_THREADS=2 PYTHONHASHSEED=2025
+dataset,computed_file,archived_file,labels_same_order,allclose_atol_1e-12,max_abs_diff,n_cells_differ,byte_identical_after_provenance_line,mask_md5,n_rows,d,seconds
+MIMIC,P_MIMIC_MAR_30per_K5control.csv,P_MIMIC_seed1_cpu_t2.csv,True,True,0.0,0,True,e88a4acd00e210ef,2849,16,0.232
+eICU,P_eICU_MAR_30per_K5control.csv,P_eICU_seed1_cpu_t2.csv,True,True,0.0,0,True,24a6f1c103971118,1430,16,0.172

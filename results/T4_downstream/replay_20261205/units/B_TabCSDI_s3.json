@@ -1,0 +1,99 @@
+{
+ "panel": "B",
+ "dataset": "NHANES",
+ "task": "metabolic classification (6-class)",
+ "imputer": "TabCSDI",
+ "seed": 3,
+ "protocol_resolved": "fold_independent",
+ "n_train": 1793,
+ "n_test": 449,
+ "impute_wall_sec": 177.1,
+ "total_wall_sec": 178.0,
+ "metrics": {
+  "LR": {
+   "AUROC": 0.7826912241004126,
+   "AUPRC": 0.38308679708758064,
+   "Accuracy": 0.39198218262806234,
+   "F1": 0.37182614675413433
+  },
+  "XGB": {
+   "AUROC": 0.8723473403120998,
+   "AUPRC": 0.5585735526137876,
+   "Accuracy": 0.5434298440979956,
+   "F1": 0.545373555320555
+  }
+ },
+ "training_protocol_records": [
+  {
+   "training_protocol": "not_applied (settings of 2026-08-27)",
+   "epochs": 200,
+   "min_epochs": 50,
+   "early_stopping_patience": 20
+  },
+  {
+   "training_protocol": "not_applied (settings of 2026-08-27)",
+   "epochs": 200,
+   "min_epochs": 50,
+   "early_stopping_patience": 20
+  }
+ ],
+ "tabcsdi_diagnostics": {
+  "settings": "as_run_20260827",
+  "cuda_device_name": "NVIDIA RTX A6000",
+  "torch_version": "2.9.1+cu128",
+  "CUBLAS_WORKSPACE_CONFIG": null,
+  "divergence_definition": "sni.metrics.evaluate_imputation(...).summary[\"cont_R2\"] < 0, applied to the block's masked entries",
+  "blocks": [
+   {
+    "block": "train",
+    "n_rows": 1793,
+    "device": "cuda",
+    "protocol_record": {
+     "training_protocol": "not_applied (settings of 2026-08-27)",
+     "epochs": 200,
+     "min_epochs": 50,
+     "early_stopping_patience": 20
+    },
+    "epochs_configured": 200,
+    "min_epochs": 50,
+    "patience": 20,
+    "model_device": "cuda:0",
+    "n_rows_trained": 1793,
+    "scheduler_steps": 85,
+    "epochs_trained": 84,
+    "cont_R2": -28.710326854115763,
+    "cont_NRMSE": 0.2573931840243902,
+    "cont_RMSE": 279.6585500552832,
+    "cont_MAE": 127.68827611598392,
+    "n_cont_columns_evaluated": 8,
+    "n_masked_cont_entries": 4360,
+    "diverged": true
+   },
+   {
+    "block": "test",
+    "n_rows": 449,
+    "device": "cuda",
+    "protocol_record": {
+     "training_protocol": "not_applied (settings of 2026-08-27)",
+     "epochs": 200,
+     "min_epochs": 50,
+     "early_stopping_patience": 20
+    },
+    "epochs_configured": 200,
+    "min_epochs": 50,
+    "patience": 20,
+    "model_device": "cuda:0",
+    "n_rows_trained": 449,
+    "scheduler_steps": 134,
+    "epochs_trained": 133,
+    "cont_R2": -5.680184281140591,
+    "cont_NRMSE": 0.2556240416186105,
+    "cont_RMSE": 52.10516412410398,
+    "cont_MAE": 27.924780193798604,
+    "n_cont_columns_evaluated": 8,
+    "n_masked_cont_entries": 1024,
+    "diverged": true
+   }
+  ]
+ }
+}

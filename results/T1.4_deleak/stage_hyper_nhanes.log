@@ -1,0 +1,22 @@
+[T1.4] 10 runs; methods=['HyperImpute']; n_jobs=6
+Traceback (most recent call last):
+  File "<workspace>/code_SNI/results/T1.4_deleak/run_impact_study.py", line 230, in <module>
+    main()
+  File "<workspace>/code_SNI/results/T1.4_deleak/run_impact_study.py", line 216, in main
+    results = Parallel(n_jobs=args.n_jobs, backend="loky")(
+  File "<private>/envs/sni/lib/python3.10/site-packages/joblib/parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+  File "<private>/envs/sni/lib/python3.10/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "<private>/envs/sni/lib/python3.10/site-packages/joblib/parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "<private>/envs/sni/lib/python3.10/site-packages/joblib/parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "<private>/envs/sni/lib/python3.10/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+  File "<private>/envs/sni/lib/python3.10/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+joblib.externals.loky.process_executor.TerminatedWorkerError: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker.
+
+The exit codes of the workers are {SIGKILL(-9), SIGKILL(-9), SIGKILL(-9), SIGKILL(-9), SIGKILL(-9), SIGKILL(-9)}
+Detailed tracebacks of the workers should have been printed to stderr in the executor process if faulthandler was not disabled.

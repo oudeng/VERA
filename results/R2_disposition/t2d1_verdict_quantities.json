@@ -1,0 +1,81 @@
+{
+  "c3_rows": [
+    {
+      "abs_fallback": false,
+      "dataset": "MIMIC",
+      "diff": 0.1272589004668073,
+      "metric": "cont_R2",
+      "n_seeds": 3,
+      "passed": false,
+      "spread": 0.009238197816277396,
+      "tol": 0.009238197816277396
+    },
+    {
+      "abs_fallback": true,
+      "dataset": "MIMIC",
+      "diff": 0.006839324925012491,
+      "metric": "cont_NRMSE",
+      "n_seeds": 3,
+      "passed": false,
+      "spread": 0.0009351674328277049,
+      "tol": 0.001
+    },
+    {
+      "abs_fallback": false,
+      "dataset": "NHANES",
+      "diff": 0.0195682011947792,
+      "metric": "cont_R2",
+      "n_seeds": 3,
+      "passed": true,
+      "spread": 0.03305071272237736,
+      "tol": 0.03305071272237736
+    },
+    {
+      "abs_fallback": false,
+      "dataset": "NHANES",
+      "diff": 0.0009881210214510994,
+      "metric": "cont_NRMSE",
+      "n_seeds": 3,
+      "passed": true,
+      "spread": 0.0019464921981295902,
+      "tol": 0.0019464921981295902
+    },
+    {
+      "abs_fallback": false,
+      "dataset": "Concrete",
+      "diff": 0.006705241467401507,
+      "metric": "cont_R2",
+      "n_seeds": 3,
+      "passed": true,
+      "spread": 0.12195993797568251,
+      "tol": 0.12195993797568251
+    },
+    {
+      "abs_fallback": false,
+      "dataset": "Concrete",
+      "diff": 0.00012008589890311061,
+      "metric": "cont_NRMSE",
+      "n_seeds": 3,
+      "passed": true,
+      "spread": 0.012289637412308402,
+      "tol": 0.012289637412308402
+    }
+  ],
+  "conditions": {
+    "C1": true,
+    "C2": true,
+    "C3": false
+  },
+  "constants": {
+    "C1_MAX_RATIO": 3.0,
+    "C2_MAX_RATIO": 1.5,
+    "C3_ABS_FALLBACK": 0.001
+  },
+  "exit_code": 1,
+  "failed": [
+    "C3"
+  ],
+  "verdict": "FAIL",
+  "verdict_line": "VERDICT: FAIL on C3 -> fall back in the order fixed by the rule: (1) down-sample CDC2022 keeping d=41, (2) MAR@30% only on CDC2022, (3) seeds last.",
+  "written_by": "tests/t2d1_verdict.py --write-quantities"
+}

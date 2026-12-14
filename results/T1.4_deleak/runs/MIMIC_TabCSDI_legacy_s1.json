@@ -1,0 +1,23 @@
+{
+  "tag": "MIMIC_TabCSDI_legacy_s1",
+  "dataset": "MIMIC",
+  "method": "TabCSDI",
+  "mode": "legacy",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 972.0266151428223,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.0858607729559256,
+  "cont_RMSE": 6.116735389423062,
+  "cont_MAE": 3.701570014056472,
+  "cont_MB": -0.4500434463156732,
+  "cont_R2": 0.39269562966566224,
+  "cont_Spearman": 0.7412005984588846,
+  "cat_Accuracy": 0.6684216916674945,
+  "cat_Macro-F1": 0.3351597691619956,
+  "cat_Cohen_kappa": 0.4650336649500045,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

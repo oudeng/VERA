@@ -1,0 +1,129 @@
+{
+ "_doc": "Readout R4: Downstream units of HyperImpute against the wrapper's mean/mode fill (copy of the P9-H0c check). Written by experiments/r2c_readouts.py; each fact names its source, key and printed form; every assertion held when this file was written; sha256 of every input under 'inputs' and 'aggregates'.",
+ "readout": "R4",
+ "title": "Downstream units of HyperImpute against the wrapper's mean/mode fill (copy of the P9-H0c check)",
+ "generator": {
+  "script": "experiments/r2c_readouts.py",
+  "code_commit": "78a1f49159bfdf42ea53780e39153a2c7cf6f794"
+ },
+ "facts": {
+  "n_units": {
+   "value": 10,
+   "source": [
+    "../reports/P9_H0c/C3_summary.json"
+   ],
+   "key": "rows with kind standin"
+  },
+  "diff_range": {
+   "value": [
+    0.02239702630284829,
+    0.0608235384542003
+   ],
+   "source": [
+    "../reports/P9_H0c/C3_summary.json"
+   ],
+   "key": "min and max of max_abs_diff over the ten units",
+   "printed": [
+    "0.022",
+    "0.061"
+   ],
+   "rounding": "half-up, three decimals (a range, ruling H1-16)"
+  },
+  "units_over_600_s": {
+   "value": {
+    "B_HyperImpute_s1": 1099.4,
+    "B_HyperImpute_s5": 871.4
+   },
+   "source": [
+    "../reports/P9_H0c/C3_summary.json"
+   ],
+   "key": "units whose stored time of the two blocks together (archived_total_wall_sec) exceeds 600 s (CrossCheck item 3.1)"
+  },
+  "units_imputation_over_600_s": {
+   "value": [
+    "B_HyperImpute_s1",
+    "B_HyperImpute_s5"
+   ],
+   "source": [
+    "../reports/P9_H0c/C3_summary.json"
+   ],
+   "key": "the same on archived_impute_wall_sec, for information"
+  }
+ },
+ "assertions": [
+  {
+   "id": "validation",
+   "statement": "the tool reproduced the archived units before the stand-in comparison",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "both_blocks",
+   "statement": "the stand-in ran the wrapper's fill in both blocks of every unit",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "units",
+   "statement": "ten stand-in units, as the summary says",
+   "holds": true,
+   "detail": 10
+  },
+  {
+   "id": "all_differ",
+   "statement": "no unit equals its stand-in",
+   "holds": true,
+   "detail": []
+  },
+  {
+   "id": "range_matches",
+   "statement": "the range of the per-unit differences matches the summary",
+   "holds": true,
+   "detail": null
+  },
+  {
+   "id": "ten",
+   "statement": "units compared: the approved text prints 10",
+   "holds": true,
+   "detail": {
+    "got": 10,
+    "approved": 10
+   }
+  },
+  {
+   "id": "range",
+   "statement": "difference range: the approved text prints ['0.022', '0.061']",
+   "holds": true,
+   "detail": {
+    "got": [
+     "0.022",
+     "0.061"
+    ],
+    "approved": [
+     "0.022",
+     "0.061"
+    ]
+   }
+  },
+  {
+   "id": "over_600",
+   "statement": "units whose summed time exceeds 600 s: the approved text prints 2",
+   "holds": true,
+   "detail": {
+    "got": 2,
+    "approved": 2
+   }
+  }
+ ],
+ "anchors": [],
+ "notes": [
+  "Not recomputed. ../reports/P9_H0c/C3_summary.json is copied byte for byte (sha256 749203b9b5114b4ef4d4398c1bf78066b798151ccc492c78ee13d42c340878ca); it was written by ../reports/P9_H0c/tools/c3_summary.py from the per-unit output of ../reports/P9_H0c/tools/c3_downstream_standin.py (sha256 of both under 'inputs')."
+ ],
+ "tables": {},
+ "inputs": {
+  "../reports/P9_H0c/C3_summary.json": "749203b9b5114b4ef4d4398c1bf78066b798151ccc492c78ee13d42c340878ca",
+  "../reports/P9_H0c/tools/c3_downstream_standin.py": "b3b5e6873eb0337fd0628461c0a0cd6a94119852c3e7e07ed358b4dc4d7891f8",
+  "../reports/P9_H0c/tools/c3_summary.py": "19279a3097d1d77adbf5f83726f78401ee43024d6c912df98e94958e9355cd71"
+ },
+ "aggregates": {}
+}

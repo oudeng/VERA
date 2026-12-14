@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_GAIN_legacy_s2",
+  "dataset": "NHANES",
+  "method": "GAIN",
+  "mode": "legacy",
+  "seed": 2,
+  "status": "ok",
+  "runtime_sec": 103.65407204627991,
+  "use_gpu": false,
+  "cont_NRMSE": 0.2086552008635973,
+  "cont_RMSE": 57.22038915459272,
+  "cont_MAE": 35.79761904500488,
+  "cont_MB": 15.504439152949939,
+  "cont_R2": -3.5380301762052477,
+  "cont_Spearman": 0.1962721021810964,
+  "cat_Accuracy": 0.3333354770249847,
+  "cat_Macro-F1": 0.28465635061948763,
+  "cat_Cohen_kappa": -0.0036286440358151983,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

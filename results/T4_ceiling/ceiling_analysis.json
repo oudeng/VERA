@@ -1,0 +1,231 @@
+{
+  "MIMIC": {
+    "row": {
+      "r_xx": 0.9036,
+      "rho_AA": 0.5,
+      "rho_AA_star": 0.5534,
+      "ceiling": 0.7439,
+      "ceiling_ci95": [
+        0.715,
+        0.801
+      ],
+      "n_boot_kept": 2000,
+      "SNI-D": {
+        "rho_XA": 0.2446,
+        "rho_XA_disattenuated": 0.2574,
+        "attainment": 0.346,
+        "attainment_ci95": [
+          0.302,
+          0.409
+        ]
+      },
+      "P": {
+        "rho_XA": 0.25,
+        "rho_XA_disattenuated": 0.263,
+        "attainment": 0.3536,
+        "attainment_ci95": [
+          0.293,
+          0.437
+        ]
+      },
+      "MissForest-importance": {
+        "rho_XA": 0.2607,
+        "rho_XA_disattenuated": 0.2743,
+        "attainment": 0.3687,
+        "attainment_ci95": [
+          0.313,
+          0.396
+        ]
+      },
+      "SHAP-on-MissForest": {
+        "rho_XA": 0.1875,
+        "rho_XA_disattenuated": 0.1973,
+        "attainment": 0.2652,
+        "attainment_ci95": [
+          0.23,
+          0.334
+        ]
+      },
+      "Permutation-on-MissForest": {
+        "rho_XA": 0.2054,
+        "rho_XA_disattenuated": 0.216,
+        "attainment": 0.2904,
+        "attainment_ci95": [
+          0.218,
+          0.381
+        ]
+      }
+    },
+    "matrix": {
+      "r_xx": 0.91,
+      "rho_AA": 0.454,
+      "rho_AA_star": 0.4989,
+      "ceiling": 0.7064,
+      "ceiling_ci95": [
+        0.678,
+        0.735
+      ],
+      "n_boot_kept": 1996,
+      "SNI-D": {
+        "rho_XA": 0.1979,
+        "rho_XA_disattenuated": 0.2074,
+        "attainment": 0.2937,
+        "attainment_ci95": [
+          0.204,
+          0.373
+        ]
+      },
+      "P": {
+        "rho_XA": 0.2342,
+        "rho_XA_disattenuated": 0.2455,
+        "attainment": 0.3476,
+        "attainment_ci95": [
+          0.29,
+          0.403
+        ]
+      },
+      "MissForest-importance": {
+        "rho_XA": 0.2471,
+        "rho_XA_disattenuated": 0.2591,
+        "attainment": 0.3668,
+        "attainment_ci95": [
+          0.291,
+          0.414
+        ]
+      },
+      "SHAP-on-MissForest": {
+        "rho_XA": 0.1097,
+        "rho_XA_disattenuated": 0.115,
+        "attainment": 0.1627,
+        "attainment_ci95": [
+          0.081,
+          0.237
+        ]
+      },
+      "Permutation-on-MissForest": {
+        "rho_XA": 0.2616,
+        "rho_XA_disattenuated": 0.2742,
+        "attainment": 0.3882,
+        "attainment_ci95": [
+          0.334,
+          0.426
+        ]
+      }
+    }
+  },
+  "eICU": {
+    "row": {
+      "r_xx": 0.8857,
+      "rho_AA": 0.5607,
+      "rho_AA_star": 0.6331,
+      "ceiling": 0.7957,
+      "ceiling_ci95": [
+        0.786,
+        0.829
+      ],
+      "n_boot_kept": 1999,
+      "SNI-D": {
+        "rho_XA": 0.3643,
+        "rho_XA_disattenuated": 0.3871,
+        "attainment": 0.4865,
+        "attainment_ci95": [
+          0.451,
+          0.508
+        ]
+      },
+      "P": {
+        "rho_XA": 0.4214,
+        "rho_XA_disattenuated": 0.4478,
+        "attainment": 0.5628,
+        "attainment_ci95": [
+          0.531,
+          0.605
+        ]
+      },
+      "MissForest-importance": {
+        "rho_XA": 0.4304,
+        "rho_XA_disattenuated": 0.4573,
+        "attainment": 0.5747,
+        "attainment_ci95": [
+          0.503,
+          0.644
+        ]
+      },
+      "SHAP-on-MissForest": {
+        "rho_XA": 0.4411,
+        "rho_XA_disattenuated": 0.4687,
+        "attainment": 0.589,
+        "attainment_ci95": [
+          0.476,
+          0.639
+        ]
+      },
+      "Permutation-on-MissForest": {
+        "rho_XA": 0.4446,
+        "rho_XA_disattenuated": 0.4725,
+        "attainment": 0.5938,
+        "attainment_ci95": [
+          0.512,
+          0.67
+        ]
+      }
+    },
+    "matrix": {
+      "r_xx": 0.9057,
+      "rho_AA": 0.5282,
+      "rho_AA_star": 0.5832,
+      "ceiling": 0.7637,
+      "ceiling_ci95": [
+        0.735,
+        0.803
+      ],
+      "n_boot_kept": 1994,
+      "SNI-D": {
+        "rho_XA": 0.2919,
+        "rho_XA_disattenuated": 0.3067,
+        "attainment": 0.4016,
+        "attainment_ci95": [
+          0.341,
+          0.447
+        ]
+      },
+      "P": {
+        "rho_XA": 0.3493,
+        "rho_XA_disattenuated": 0.367,
+        "attainment": 0.4806,
+        "attainment_ci95": [
+          0.432,
+          0.524
+        ]
+      },
+      "MissForest-importance": {
+        "rho_XA": 0.3224,
+        "rho_XA_disattenuated": 0.3388,
+        "attainment": 0.4436,
+        "attainment_ci95": [
+          0.404,
+          0.492
+        ]
+      },
+      "SHAP-on-MissForest": {
+        "rho_XA": 0.4519,
+        "rho_XA_disattenuated": 0.4749,
+        "attainment": 0.6218,
+        "attainment_ci95": [
+          0.554,
+          0.711
+        ]
+      },
+      "Permutation-on-MissForest": {
+        "rho_XA": 0.327,
+        "rho_XA_disattenuated": 0.3436,
+        "attainment": 0.4499,
+        "attainment_ci95": [
+          0.4,
+          0.506
+        ]
+      }
+    }
+  },
+  "_method_note": "Classical disattenuation applied to Spearman correlations; assumes additive independent error (Pearson framework). Approximate by construction. PRIMARY caliber is row-level (per-target row correlations pooled, then the median -- the exact unit and aggregation of Table 5, so its rho_XA are Table 5's numbers and a reader can re-derive attainment by hand); matrix-level kept as a robustness check (uniformly lower). Attainment algebraically reduces to rho_XA/sqrt(rho_AA); r_xx is shown because the ceiling itself depends on it. Bootstrap resamples seeds (n=5), 2000 draws, percentile CIs; draws with <2 distinct seeds or non-positive inputs dropped and counted."
+}

@@ -1,0 +1,2023 @@
+{
+ "_doc": "Facts printed in the ESM section 'Account of the prescribed analyses'. Written by experiments/disposition_facts.py; each fact names its source, key and kind; sha256 of every input under 'inputs'.",
+ "generator": {
+  "script": "experiments/disposition_facts.py",
+  "code_commit": "205bf7123bea39cfbc68563c45474b2b8d4eab5a"
+ },
+ "rule_documents_in_chain_order": [
+  "T25_pilot_decision_rule",
+  "T2d1_decision_rule",
+  "T32_faithfulness_decision_rule",
+  "T32_R1_redundancy_precheck",
+  "T42_leakage_rules",
+  "T42_confirmatory_replication_rules",
+  "T43_noprior_decision_rule",
+  "T43_interpretation_supplement",
+  "T44_downstream_rules",
+  "T45_statistics_rules",
+  "T4F_presentation_rule",
+  "T4F_score_verdict_rule",
+  "T51_statistical_analysis_rules",
+  "T52_probe_triangulation_rules",
+  "D51_branch_blueprints",
+  "T53_tap_family_rules",
+  "T53_input_correction_rules",
+  "T60_tap_lineage_audit_rules",
+  "T61_information_symmetry_rules"
+ ],
+ "facts": {
+  "lead.rule_documents": {
+   "value": 19,
+   "text": "nineteen",
+   "kind": "count",
+   "source": [
+    "../paper_R1/esm/paperY_ESM.tex"
+   ],
+   "key": "\\texttt names in the evidence-chain list",
+   "note": "[\"T25_pilot_decision_rule\", \"T2d1_decision_rule\", \"T32_faithfulness_decision_rule\", \"T32_R1_redundancy_precheck\", \"T42_leakage_rules\", \"T42_confirmatory_replication_rules\", \"T43_noprior_decision_rule\", \"T43_interpretation_supplement\", \"T44_downstream_rules\", \"T45_statistics_rules\", \"T4F_presentation_rule\", \"T4F_score_verdict_rule\", \"T51_statistical_analysis_rules\", \"T52_probe_triangulation_rules\", \"D51_branch_blueprints\", \"T53_tap_family_rules\", \"T53_input_correction_rules\", \"T60_tap_lineage_audit_rules\", \"T61_information_symmetry_rules\"]"
+  },
+  "p1.n_families": {
+   "value": 87,
+   "text": "87",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "n_families (= len(families))"
+  },
+  "p1.n_nrmse": {
+   "value": 57,
+   "text": "57",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "families whose key ends in cont_NRMSE"
+  },
+  "p1.n_f1": {
+   "value": 30,
+   "text": "30",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "families whose key ends in cat_Macro-F1"
+  },
+  "p1.n_undefined": {
+   "value": 27,
+   "text": "27",
+   "kind": "read",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "n_undefined"
+  },
+  "p1.p_floor": {
+   "value": 0.0625,
+   "text": "0.0625",
+   "kind": "derived",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "2 / 2**n_seeds with n_seeds = 5 (families.*.n_seeds)"
+  },
+  "p1.n_comparisons": {
+   "value": 696,
+   "text": "696",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "rows"
+  },
+  "p1.fav_sni": {
+   "value": 363,
+   "text": "363",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_delta (SNI minus baseline), side by families.*.higher_is_better of t45_stats.json"
+  },
+  "p1.fav_base": {
+   "value": 333,
+   "text": "333",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_delta (SNI minus baseline), side by families.*.higher_is_better of t45_stats.json"
+  },
+  "p1.excl": {
+   "value": 580,
+   "text": "580",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_ci95 excludes zero; side by higher_is_better"
+  },
+  "p1.excl_sni": {
+   "value": 315,
+   "text": "315",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_ci95 excludes zero; side by higher_is_better"
+  },
+  "p1.excl_base": {
+   "value": 265,
+   "text": "265",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_ci95 excludes zero; side by higher_is_better"
+  },
+  "p1.excl_nrmse_sni": {
+   "value": 189,
+   "text": "189",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_ci95 excludes zero; side by higher_is_better, NRMSE"
+  },
+  "p1.excl_nrmse_base": {
+   "value": 202,
+   "text": "202",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_ci95 excludes zero; side by higher_is_better, NRMSE"
+  },
+  "p1.excl_f1_sni": {
+   "value": 126,
+   "text": "126",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_ci95 excludes zero; side by higher_is_better, Macro-F1"
+  },
+  "p1.excl_f1_base": {
+   "value": 63,
+   "text": "63",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "median_ci95 excludes zero; side by higher_is_better, Macro-F1"
+  },
+  "p1.all8_sni": {
+   "value": 4,
+   "text": "four",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv"
+   ],
+   "key": "families in which all eight sides favor SNI",
+   "note": "ComCri|MNAR|0.1|cat_Macro-F1; ComCri|MNAR|0.3|cat_Macro-F1; NHANES|MNAR|0.1|cat_Macro-F1; NHANES|MNAR|0.3|cat_Macro-F1"
+  },
+  "p1.tost_met": {
+   "value": 0,
+   "text": "0",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "families.*.sni_vs_baselines.*.tost.equivalent is true"
+  },
+  "p1.tost_defined": {
+   "value": 688,
+   "text": "688",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "families.*.sni_vs_baselines.*.tost.equivalent is not null"
+  },
+  "p1.zero_margin_families": {
+   "value": 1,
+   "text": "one",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "families.*.tost_margin == 0",
+   "note": "AutoMPG|MAR|0.1|cat_Macro-F1"
+  },
+  "p1.zero_margin_comparisons": {
+   "value": 8,
+   "text": "eight",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_stats.json"
+   ],
+   "key": "len(sni_vs_baselines) of the zero-margin family"
+  },
+  "p1.groups": {
+   "value": 16,
+   "text": "16",
+   "kind": "count",
+   "source": [
+    "results/T4_stats/t45_pairs.csv",
+    "results/P2_main_grid/*/metrics_summary.json",
+    "reporting/out/tab_avg_rank_r1.tex"
+   ],
+   "key": "majority side per (baseline, metric) vs reporting.table_avg_rank_r1.build_table(stats.aggregate_grid.load_runs(grid))",
+   "note": "[{\"baseline\": \"GAIN\", \"metric\": \"Macro-F1\", \"sni_side\": 30, \"baseline_side\": 0, \"majority\": \"SNI\", \"rank_sni\": 4.166666666666667, \"rank_baseline\": 8.033333333333333, \"table_side\": \"SNI\"}, {\"baseline\": \"GAIN\", \"metric\": \"NRMSE\", \"sni_side\": 54, \"baseline_side\": 3, \"majority\": \"SNI\", \"rank_sni\": 5.228070175438597, \"rank_baseline\": 8.473684210526315, \"table_side\": \"SNI\"}, {\"baseline\": \"HyperImpute\", \"metric\": \"Macro-F1\", \"sni_side\": 14, \"baseline_side\": 16, \"majority\": \"baseline\", \"rank_sni\": 4.166666666666667, \"rank_baseline\": 3.6, \"table_side\": \"baseline\"}, {\"baseline\": \"HyperImpute\", \"metric\": \"NRMSE\", \"sni_side\": 14, \"baseline_side\": 43, \"majority\": \"baseline\", \"rank_sni\": 5.228070175438597, \"rank_baseline\": 3.456140350877193, \"table_side\": \"baseline\"}, {\"baseline\": \"KNN\", \"metric\": \"Macro-F1\", \"sni_side\": 19, \"baseline_side\": 11, \"majority\": \"SNI\", \"rank_sni\": 4.166666666666667, \"rank_baseline\": 5.216666666666667, \"table_side\": \"SNI\"}, {\"baseline\": \"KNN\", \"metric\": \"NRMSE\", \"sni_side\": 30, \"baseline_side\": 27, \"majority\": \"SNI\", \"rank_sni\": 5.228070175438597, \"rank_baseline\": 5.2631578947368425, \"table_side\": \"SNI\"}, {\"baseline\": \"MICE\", \"metric\": \"Macro-F1\", \"sni_side\": 20, \"baseline_side\": 10, \"majority\": \"SNI\", \"rank_sni\": 4.166666666666667, \"rank_baseline\": 5.016666666666667, \"table_side\": \"SNI\"}, {\"baseline\": \"MICE\", \"metric\": \"NRMSE\", \"sni_side\": 53, \"baseline_side\": 4, \"majority\": \"SNI\", \"rank_sni\": 5.228070175438597, \"rank_baseline\": 7.385964912280702, \"table_side\": \"SNI\"}, {\"baseline\": \"MIWAE\", \"metric\": \"Macro-F1\", \"sni_side\": 6, \"baseline_side\": 24, \"majority\": \"baseline\", \"rank_sni\": 4.166666666666667, \"rank_baseline\": 1.8166666666666667, \"table_side\": \"baseline\"}, {\"baseline\": \"MIWAE\", \"metric\": \"NRMSE\", \"sni_side\": 0, \"baseline_side\": 57, \"majority\": \"baseline\", \"rank_sni\": 5.228070175438597, \"rank_baseline\": 1.5263157894736843, \"table_side\": \"baseline\"}, {\"baseline\": \"MeanMode\", \"metric\": \"Macro-F1\", \"sni_side\": 30, \"baseline_side\": 0, \"majority\": \"SNI\", \"rank_sni\": 4.166666666666667, \"rank_baseline\": 8.966666666666667, \"table_side\": \"SNI\"}, {\"baseline\": \"MeanMode\", \"metric\": \"NRMSE\", \"sni_side\": 40, \"baseline_side\": 17, \"majority\": \"SNI\", \"rank_sni\": 5.228070175438597, \"rank_baseline\": 6.982456140350878, \"table_side\": \"SNI\"}, {\"baseline\": \"MissForest\", \"metric\": \"Macro-F1\", \"sni_side\": 8, \"baseline_side\": 22, \"majority\": \"baseline\", \"rank_sni\": 4.166666666666667, \"rank_baseline\": 2.4833333333333334, \"table_side\": \"baseline\"}, {\"baseline\": \"MissForest\", \"metric\": \"NRMSE\", \"sni_side\": 6, \"baseline_side\": 51, \"majority\": \"baseline\", \"rank_sni\": 5.228070175438597, \"rank_baseline\": 2.245614035087719, \"table_side\": \"baseline\"}, {\"baseline\": \"TabCSDI\", \"metric\": \"Macro-F1\", \"sni_side\": 20, \"baseline_side\": 10, \"majority\": \"SNI\", \"rank_sni\": 4.166666666666667, \"rank_baseline\": 5.7, \"table_side\": \"SNI\"}, {\"baseline\": \"TabCSDI\", \"metric\": \"NRMSE\", \"sni_side\": 19, \"baseline_side\": 38, \"majority\": \"baseline\", \"rank_sni\": 5.228070175438597, \"rank_baseline\": 4.43859649122807, \"table_side\": \"baseline\"}]"
+  },
+  "p2.n_both": {
+   "value": 23,
+   "text": "23",
+   "kind": "count",
+   "source": [
+    "interval table (this file)"
+   ],
+   "key": "rows with both intervals"
+  },
+  "tab.n_dash": {
+   "value": 3,
+   "text": "three",
+   "kind": "count",
+   "source": [
+    "interval table (this file)"
+   ],
+   "key": "rows marked dash",
+   "note": "[5, 6, 7]"
+  },
+  "p2.n_differ": {
+   "value": 4,
+   "text": "four",
+   "kind": "count",
+   "source": [
+    "interval table (this file)"
+   ],
+   "key": "rows where the prescribed interval includes zero and the printed one does not",
+   "note": "[1, 12, 22, 23]"
+  },
+  "p2.faith.prescribed": {
+   "value": [
+    -0.06607142857142861,
+    0.0035714285714285704
+   ],
+   "text": "[-0.066, +0.004]",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t51_expanded_15seed.json"
+   ],
+   "key": "families.faithfulness|MIMIC.m2_ci95"
+  },
+  "p2.faith.printed": {
+   "value": [
+    -0.053452,
+    -0.007262
+   ],
+   "text": "[-0.053, -0.007]",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t_final.json"
+   ],
+   "key": "results/T5_stats/t_final.json: faithfulness.MIMIC.ci95_T"
+  },
+  "p2.repeat08.prescribed": {
+   "value": [
+    -0.07142857142857141,
+    0.0017857142857143071
+   ],
+   "text": "[-0.071, +0.002]",
+   "kind": "read",
+   "source": [
+    "results/T5_probe2/probe2_summary.json"
+   ],
+   "key": "families.SNI|MIMIC|tau=0.8.m2_ci95"
+  },
+  "p2.repeat08.printed": {
+   "value": [
+    -0.05416666666666665,
+    -0.018095238095238084
+   ],
+   "text": "[-0.054, -0.018]",
+   "kind": "derived",
+   "source": [
+    "reporting/out/sec_esm_probe2.tex"
+   ],
+   "key": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.SNI|MIMIC|tau=0.8.aggregates.seed_medians (as reporting/esm_probe2.py)"
+  },
+  "p2.red05.prescribed": {
+   "value": [
+    -0.06643356643356649,
+    0.006993006993007034
+   ],
+   "text": "[-0.066, +0.007]",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t51_redundancy_sensitivity.json"
+   ],
+   "key": "cells.MIMIC|tau=0.5.m2_ci95"
+  },
+  "p2.red05.printed": {
+   "value": [
+    -0.054412254412254404,
+    -0.00391275391275391
+   ],
+   "text": "[-0.054, -0.004]",
+   "kind": "derived",
+   "source": [
+    "reporting/out/sec_esm_r1.tex"
+   ],
+   "key": "seed_boot_ci_T over results/T5_stats/t51_redundancy_sensitivity.json: cells.MIMIC|tau=0.5.aggregates.seed_medians (as reporting/esm_detail_tables.py)"
+  },
+  "p2.red06.prescribed": {
+   "value": [
+    -0.06643356643356649,
+    0.006993006993007034
+   ],
+   "text": "[-0.066, +0.007]",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t51_redundancy_sensitivity.json"
+   ],
+   "key": "cells.MIMIC|tau=0.6.m2_ci95"
+  },
+  "p2.red06.printed": {
+   "value": [
+    -0.054412254412254404,
+    -0.00391275391275391
+   ],
+   "text": "[-0.054, -0.004]",
+   "kind": "derived",
+   "source": [
+    "reporting/out/sec_esm_r1.tex"
+   ],
+   "key": "seed_boot_ci_T over results/T5_stats/t51_redundancy_sensitivity.json: cells.MIMIC|tau=0.6.aggregates.seed_medians (as reporting/esm_detail_tables.py)"
+  },
+  "macro.faith_mimic_prescribed": {
+   "value": [
+    -0.06607142857142861,
+    0.0035714285714285704
+   ],
+   "text": "[-0.066, +0.004]",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t51_expanded_15seed.json"
+   ],
+   "key": "families.faithfulness|MIMIC.m2_ci95",
+   "note": "the interval of the main-text sentence (Appendix A4 item 4); row 1 of the interval table"
+  },
+  "p2.date": {
+   "value": "2026-08-28",
+   "text": "2026-08-28",
+   "kind": "record",
+   "source": [
+    "git: code_SNI a3335b1"
+   ],
+   "key": "commit date (+09:00): the change to the seed-only interval of T",
+   "note": "{\"commit\": \"a3335b170e12d67147b84d1643d4aa32f3c46921\", \"committed\": \"2026-08-28T14:35:17+09:00\"}"
+  },
+  "p3.delta": {
+   "value": 0.14031386992843686,
+   "text": "0.140",
+   "kind": "exported",
+   "source": [
+    "results/R2_disposition/pilot_verdict_quantities.json"
+   ],
+   "key": "-delta (A_best - A_SNI)"
+  },
+  "p3.p": {
+   "value": 0.0006533107814151376,
+   "text": "0.00065",
+   "kind": "exported",
+   "source": [
+    "results/R2_disposition/pilot_verdict_quantities.json"
+   ],
+   "key": "wilcoxon_p"
+  },
+  "p3.n_cells": {
+   "value": 15,
+   "text": "fifteen",
+   "kind": "exported",
+   "source": [
+    "results/R2_disposition/pilot_verdict_quantities.json"
+   ],
+   "key": "n_paired"
+  },
+  "p3.n_lower": {
+   "value": 15,
+   "text": "fifteen",
+   "kind": "derived",
+   "source": [
+    "results/R2_disposition/pilot_verdict_quantities.json"
+   ],
+   "key": "count of paired_cells with diff < 0"
+  },
+  "p3.ratio": {
+   "value": 25.742732707968248,
+   "text": "25.7",
+   "kind": "exported",
+   "source": [
+    "results/R2_disposition/pilot_verdict_quantities.json"
+   ],
+   "key": "cost_ratio"
+  },
+  "p3.rho": {
+   "value": 0.15333180278941627,
+   "text": "0.15",
+   "kind": "exported",
+   "source": [
+    "results/R2_disposition/pilot_verdict_quantities.json"
+   ],
+   "key": "stability_median_rho"
+  },
+  "p3.outcome": {
+   "value": "no-go",
+   "text": "no-go",
+   "kind": "derived",
+   "source": [
+    "results/R2_disposition/pilot_verdict_quantities.json",
+    "docs/T25_pilot_decision_rule.md"
+   ],
+   "key": "verdict (exported) and the recovery-axis tiers (derived)",
+   "note": "exported: NO-GO (independent); derived for the recovery axis: NO-GO"
+  },
+  "p4.r2_diff": {
+   "value": 0.1272589004668073,
+   "text": "0.127",
+   "kind": "exported",
+   "source": [
+    "results/R2_disposition/t2d1_verdict_quantities.json"
+   ],
+   "key": "c3_rows[MIMIC, cont_R2].diff"
+  },
+  "p4.r2_tol": {
+   "value": 0.009238197816277396,
+   "text": "0.009",
+   "kind": "exported",
+   "source": [
+    "results/R2_disposition/t2d1_verdict_quantities.json"
+   ],
+   "key": "c3_rows[MIMIC, cont_R2].tol"
+  },
+  "p4.nrmse_record": {
+   "value": [
+    0.006839324925012491,
+    0.001
+   ],
+   "text": "0.00684 against 0.00100",
+   "kind": "exported",
+   "source": [
+    "results/R2_disposition/t2d1_verdict_quantities.json"
+   ],
+   "key": "c3_rows[MIMIC, cont_NRMSE].diff, .tol",
+   "note": "not printed (ruling C4); absolute fallback True, passed False"
+  },
+  "p5.date": {
+   "value": "2026-08-29",
+   "text": "2026-08-29",
+   "kind": "record",
+   "source": [
+    "docs/T42_leakage_rules.md"
+   ],
+   "key": "line 157",
+   "note": "**The recomputation decision for this axis was fixed on 2026-08-29, before the"
+  },
+  "p5.stop_date": {
+   "value": "2026-08-29",
+   "text": "the same day",
+   "kind": "record",
+   "source": [
+    "docs/T42_leakage_rules.md"
+   ],
+   "key": "line 209",
+   "note": "**The decision.** On 2026-08-29 the first author terminated the run"
+  },
+  "p5.done": {
+   "value": 5,
+   "text": "5",
+   "kind": "record",
+   "source": [
+    "docs/T42_leakage_rules.md"
+   ],
+   "key": "line 194",
+   "note": "**The measured price.** The run completed 5 of 138 cases in 4 h 31 m, at"
+  },
+  "p5.total": {
+   "value": 138,
+   "text": "138",
+   "kind": "record",
+   "source": [
+    "docs/T42_leakage_rules.md"
+   ],
+   "key": "line 194"
+  },
+  "p5.days": {
+   "value": 4.9,
+   "text": "4.9",
+   "kind": "record",
+   "source": [
+    "docs/T42_leakage_rules.md"
+   ],
+   "key": "line 201",
+   "note": "cost was reported, at ~51 min each, extrapolating to **≈ 4.9 days**. That is"
+  },
+  "s18.retired": {
+   "value": "2026-08-30",
+   "text": "2026-08-30",
+   "kind": "record",
+   "source": [
+    "docs/T4F_score_verdict_rule.md"
+   ],
+   "key": "line 46",
+   "note": "## RETIRED / SUPERSEDED FOR INFERENCE — 2026-08-30"
+  },
+  "u2.first_run": {
+   "value": "SCOPED-DEFECT",
+   "text": "a defect confined to the baseline family's inputs",
+   "kind": "record",
+   "source": [
+    "docs/T53_input_correction_rules.md"
+   ],
+   "key": "line 6",
+   "note": "`results/T6_lineage/data_lineage_audit.json`) returned SCOPED-DEFECT, and"
+  },
+  "p7.date": {
+   "value": "2026-08-28",
+   "text": "2026-08-28",
+   "kind": "record",
+   "source": [
+    "git: code_SNI 62a2248"
+   ],
+   "key": "commit date (+09:00) of the implementation (ruling C2)",
+   "note": "[{\"commit\": \"62a224881d016bd879a57e1d913a64b5ecb53531\", \"committed\": \"2026-08-28T22:00:32+09:00\", \"did\": \"implements the decision: protocol-class blocks in reporting/table_impute_predict.py, never ranked across the class boundary\"}, {\"commit\": \"be6287fc0d6eb4ffa53e14895f58a59f1bcede1b\", \"committed\": \"2026-08-29T04:47:28+09:00\", \"did\": \"writes the phrase 'cross-class ranking removed from text and table' into docs/ir_status_declarations.json\"}, {\"commit\": \"358ee305e8018b98d5c7c2139f1baff84bbbadea\", \"committed\": \"2026-08-31T07:46:34+09:00\", \"did\": \"changes only the path prefix of that line\"}]"
+  },
+  "p6.conf.tap_only": {
+   "value": 2,
+   "text": "two",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "mcnemar_D_vs_TAP.confirmatory_6.TAP_only"
+  },
+  "p6.conf.d_only": {
+   "value": 0,
+   "text": "none",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "mcnemar_D_vs_TAP.confirmatory_6.D_only"
+  },
+  "p6.conf.p": {
+   "value": 0.5,
+   "text": "0.5",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "mcnemar_D_vs_TAP.confirmatory_6.p_two_sided"
+  },
+  "p6.conf.pairs": {
+   "value": 6,
+   "text": "six",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "mcnemar_D_vs_TAP.confirmatory_6.n_pairs"
+  },
+  "p6.pool.tap_only": {
+   "value": 3,
+   "text": "three",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "mcnemar_D_vs_TAP.pooled_gen3_9.TAP_only"
+  },
+  "p6.pool.d_only": {
+   "value": 0,
+   "text": "none",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "mcnemar_D_vs_TAP.pooled_gen3_9.D_only"
+  },
+  "p6.pool.p": {
+   "value": 0.25,
+   "text": "0.25",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "mcnemar_D_vs_TAP.pooled_gen3_9.p_two_sided"
+  },
+  "p6.pool.pairs": {
+   "value": 9,
+   "text": "nine",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "mcnemar_D_vs_TAP.pooled_gen3_9.n_pairs"
+  },
+  "p6.class.tap_only": {
+   "value": 3,
+   "text": "three",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t51_cluster_stats.json"
+   ],
+   "key": "leakage_mcnemar_by_condition.interaction.b_only (b = TAP)"
+  },
+  "p6.class.p": {
+   "value": 0.25,
+   "text": "0.25",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t51_cluster_stats.json"
+   ],
+   "key": "leakage_mcnemar_by_condition.interaction.p_two_sided"
+  },
+  "p6.calibration": {
+   "value": 21,
+   "text": "21",
+   "kind": "equal",
+   "source": [
+    "../paper_R1/main/paperY_main.tex"
+   ],
+   "key": "first '<n> random-proxy calibration retrainings' (Methods)",
+   "note": "all occurrences: ['21', '42']"
+  },
+  "p7.nhanes_cells": {
+   "value": 8,
+   "text": "eight",
+   "kind": "count",
+   "source": [
+    "results/T4_downstream/t44_panelB_readout.json"
+   ],
+   "key": "len(cells)"
+  },
+  "p7.rerun.A": {
+   "value": [
+    8,
+    10
+   ],
+   "text": "8 of 10",
+   "kind": "read",
+   "source": [
+    "results/T4_downstream/t44_tabcsdi_diagnostics.json"
+   ],
+   "key": "per_panel.A"
+  },
+  "p7.rerun.B": {
+   "value": [
+    10,
+    10
+   ],
+   "text": "10 of 10",
+   "kind": "read",
+   "source": [
+    "results/T4_downstream/t44_tabcsdi_diagnostics.json"
+   ],
+   "key": "per_panel.B"
+  },
+  "p7.replay.A": {
+   "value": [
+    10,
+    10
+   ],
+   "text": "10 of 10",
+   "kind": "read",
+   "source": [
+    "results/T4_downstream/replay_20261205/t44_tabcsdi_diagnostics.json"
+   ],
+   "key": "per_panel.A"
+  },
+  "p7.replay.B": {
+   "value": [
+    9,
+    10
+   ],
+   "text": "9 of 10",
+   "kind": "read",
+   "source": [
+    "results/T4_downstream/replay_20261205/t44_tabcsdi_diagnostics.json"
+   ],
+   "key": "per_panel.B"
+  },
+  "p7.blocks": {
+   "value": 10,
+   "text": "ten",
+   "kind": "read",
+   "source": [
+    "results/T4_downstream/t44_tabcsdi_diagnostics.json"
+   ],
+   "key": "per_panel.*.blocks"
+  },
+  "p7.units": {
+   "value": 10,
+   "text": "ten",
+   "kind": "count",
+   "source": [
+    "results/T4_downstream/t44_tabcsdi_diagnostics.json"
+   ],
+   "key": "len(units)"
+  },
+  "p7.rerun_month": {
+   "value": "2026-12",
+   "text": "December 2026",
+   "kind": "record",
+   "source": [
+    "results/T4_downstream/t44_tabcsdi_diagnostics.json"
+   ],
+   "key": "rules (the corrigendum the rerun follows)",
+   "note": "rules: docs/T44_downstream_rules.md (corrigendum of 2026-12-05); generator: {\"script\": \"experiments/t44_downstream.py\", \"stage\": \"diagnostics\", \"commit\": \"0dc68843d070b992f9af0853f6c2984b3a7c8a0c\"}"
+  },
+  "s06.d_mimic": {
+   "value": 0.6764,
+   "text": "0.676",
+   "kind": "read",
+   "source": [
+    "results/T3_faithfulness/faithfulness_summary.json"
+   ],
+   "key": "MIMIC.SNI-D.auroc_top3_mean"
+  },
+  "s06.d_eicu": {
+   "value": 0.7435,
+   "text": "0.744",
+   "kind": "read",
+   "source": [
+    "results/T3_faithfulness/faithfulness_summary.json"
+   ],
+   "key": "eICU.SNI-D.auroc_top3_mean"
+  },
+  "s06.tap_mimic": {
+   "value": 0.6972,
+   "text": "0.697",
+   "kind": "read",
+   "source": [
+    "results/T3_faithfulness/faithfulness_summary.json"
+   ],
+   "key": "MIMIC.P.auroc_top3_mean"
+  },
+  "s06.tap_eicu": {
+   "value": 0.7542,
+   "text": "0.754",
+   "kind": "read",
+   "source": [
+    "results/T3_faithfulness/faithfulness_summary.json"
+   ],
+   "key": "eICU.P.auroc_top3_mean"
+  },
+  "s06.pairs": {
+   "value": 60,
+   "text": "60",
+   "kind": "read",
+   "source": [
+    "results/T3_faithfulness/faithfulness_summary.json"
+   ],
+   "key": "*.paired_D_minus_P.n_pairs"
+  },
+  "s08.null_n": {
+   "value": 42,
+   "text": "42",
+   "kind": "count",
+   "source": [
+    "results/T4_leakage/t42_summary.json"
+   ],
+   "key": "sum of counts[kind != inj].n per object"
+  },
+  "s09.d_conf.count": {
+   "value": [
+    0,
+    6
+   ],
+   "text": "0/6",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.SNI-D.inj_confirmatory"
+  },
+  "s09.d_conf.wilson": {
+   "value": [
+    0.0,
+    0.3903
+   ],
+   "text": "[0, 0.39]",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.SNI-D.inj_confirmatory (Wilson 95%)"
+  },
+  "s09.tap_conf.count": {
+   "value": [
+    2,
+    6
+   ],
+   "text": "2/6",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.P.inj_confirmatory"
+  },
+  "s09.tap_conf.wilson": {
+   "value": [
+    0.0968,
+    0.7
+   ],
+   "text": "[0.10, 0.70]",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.P.inj_confirmatory (Wilson 95%)"
+  },
+  "s09.beh_conf.count": {
+   "value": [
+    6,
+    6
+   ],
+   "text": "6/6",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.Permutation-on-MissForest.inj_confirmatory"
+  },
+  "s09.beh_conf.wilson": {
+   "value": [
+    0.6097,
+    1.0
+   ],
+   "text": "[0.61, 1]",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.Permutation-on-MissForest.inj_confirmatory (Wilson 95%)"
+  },
+  "s09.tap_pool.count": {
+   "value": [
+    3,
+    9
+   ],
+   "text": "3/9",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.P.inj_pooled_gen3"
+  },
+  "s09.tap_pool.wilson": {
+   "value": [
+    0.1206,
+    0.6458
+   ],
+   "text": "[0.12, 0.65]",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.P.inj_pooled_gen3 (Wilson 95%)"
+  },
+  "s09.null_shap": {
+   "value": [
+    1,
+    6
+   ],
+   "text": "1/6",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.SHAP-on-MissForest.null_confirmatory"
+  },
+  "s09.null_perm_sni": {
+   "value": [
+    2,
+    6
+   ],
+   "text": "2/6",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.Permutation-on-SNI.null_confirmatory"
+  },
+  "s09.null_others": {
+   "value": [
+    0,
+    6
+   ],
+   "text": "0/6",
+   "kind": "read",
+   "source": [
+    "results/T4_leakage/t42_confirmatory.json"
+   ],
+   "key": "counts.<others>.null_confirmatory"
+  },
+  "s16.min": {
+   "value": 0.001697177888234383,
+   "text": "0.0017",
+   "kind": "derived",
+   "source": [
+    "results/T4_perm_on_sni/meta_*.json (15 files)"
+   ],
+   "key": "min of D_max_abs_diff"
+  },
+  "s16.max": {
+   "value": 0.09201072637695376,
+   "text": "0.0920",
+   "kind": "derived",
+   "source": [
+    "results/T4_perm_on_sni/meta_*.json (15 files)"
+   ],
+   "key": "max of D_max_abs_diff"
+  },
+  "s16.median": {
+   "value": 0.010277356046066888,
+   "text": "0.0103",
+   "kind": "derived",
+   "source": [
+    "results/T4_perm_on_sni/meta_*.json (15 files)"
+   ],
+   "key": "median of D_max_abs_diff"
+  },
+  "s16.hosts": {
+   "value": 15,
+   "text": "fifteen",
+   "kind": "count",
+   "source": [
+    "results/T4_perm_on_sni/meta_*.json"
+   ],
+   "key": "number of files"
+  },
+  "s16.score_level": {
+   "value": 0.0016,
+   "text": "0.0016",
+   "kind": "equal",
+   "source": [
+    "reporting/out/sec_esm_recovery.tex"
+   ],
+   "key": "'differ by <x> mean AUROC'"
+  },
+  "s20.MIMIC": {
+   "value": [
+    8,
+    12
+   ],
+   "text": "8 of the 12",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t51_expanded_15seed.json"
+   ],
+   "key": "families.faithfulness|MIMIC.aggregates.unit_median_sign_count.neg, n_units"
+  },
+  "s20.eICU": {
+   "value": [
+    6,
+    12
+   ],
+   "text": "6 of the 12",
+   "kind": "read",
+   "source": [
+    "results/T5_stats/t51_expanded_15seed.json"
+   ],
+   "key": "families.faithfulness|eICU.aggregates.unit_median_sign_count.neg, n_units"
+  },
+  "s28.MIMIC.abs_spearman": {
+   "value": [
+    -0.02619,
+    -0.012381
+   ],
+   "text": "-0.026 \\to -0.012",
+   "kind": "read",
+   "source": [
+    "results/T6_lineage/t53_correction_record.json"
+   ],
+   "key": "datasets.MIMIC.abs_spearman.superseded.T, corrected.T"
+  },
+  "s28.MIMIC.mutual_information": {
+   "value": [
+    -0.001071,
+    0.015476
+   ],
+   "text": "-0.001 \\to +0.015",
+   "kind": "read",
+   "source": [
+    "results/T6_lineage/t53_correction_record.json"
+   ],
+   "key": "datasets.MIMIC.mutual_information.superseded.T, corrected.T"
+  },
+  "s28.eICU.abs_spearman": {
+   "value": [
+    0.006786,
+    0.004524
+   ],
+   "text": "+0.007 \\to +0.005",
+   "kind": "read",
+   "source": [
+    "results/T6_lineage/t53_correction_record.json"
+   ],
+   "key": "datasets.eICU.abs_spearman.superseded.T, corrected.T"
+  },
+  "s28.eICU.mutual_information": {
+   "value": [
+    -0.035119,
+    0.005
+   ],
+   "text": "-0.035 \\to +0.005",
+   "kind": "read",
+   "source": [
+    "results/T6_lineage/t53_correction_record.json"
+   ],
+   "key": "datasets.eICU.mutual_information.superseded.T, corrected.T"
+  },
+  "s29.min": {
+   "value": 0.010782216807946582,
+   "text": "0.011",
+   "kind": "derived",
+   "source": [
+    "results/T6_symmetry/no_oracle_recompute_recovery.json"
+   ],
+   "key": "min of cells.*.fresh_oracle_vs_archived_max_abs_diff"
+  },
+  "s29.max": {
+   "value": 0.22006187971350372,
+   "text": "0.220",
+   "kind": "derived",
+   "source": [
+    "results/T6_symmetry/no_oracle_recompute_recovery.json"
+   ],
+   "key": "max of cells.*.fresh_oracle_vs_archived_max_abs_diff"
+  },
+  "s29.cells": {
+   "value": 15,
+   "text": "fifteen",
+   "kind": "count",
+   "source": [
+    "results/T6_symmetry/no_oracle_recompute_recovery.json"
+   ],
+   "key": "len(cells)"
+  },
+  "s30.linear_gaussian": {
+   "value": 0.05471698113207546,
+   "text": "+0.055",
+   "kind": "read",
+   "source": [
+    "results/T6_symmetry/no_oracle_recovery.json"
+   ],
+   "key": "paired_no_oracle_vs_strongest_external.per_regime_median.linear_gaussian"
+  },
+  "s30.nonlinear_mixed": {
+   "value": -0.025229357798165153,
+   "text": "-0.025",
+   "kind": "read",
+   "source": [
+    "results/T6_symmetry/no_oracle_recovery.json"
+   ],
+   "key": "paired_no_oracle_vs_strongest_external.per_regime_median.nonlinear_mixed"
+  },
+  "s30.interaction_xor": {
+   "value": 0.006172839506172867,
+   "text": "+0.006",
+   "kind": "read",
+   "source": [
+    "results/T6_symmetry/no_oracle_recovery.json"
+   ],
+   "key": "paired_no_oracle_vs_strongest_external.per_regime_median.interaction_xor"
+  },
+  "u1.reads": {
+   "value": 50,
+   "text": "50",
+   "kind": "read",
+   "source": [
+    "results/T6_lineage/consumer_census.json"
+   ],
+   "key": "n_reads_found (= sum of counts)"
+  },
+  "u4.places": {
+   "value": 77,
+   "text": "77",
+   "kind": "read",
+   "source": [
+    "results/T6_symmetry/perm_sni_comparison_inventory.json"
+   ],
+   "key": "n_sites_found"
+  },
+  "u4.disclosed": {
+   "value": 43,
+   "text": "43",
+   "kind": "read",
+   "source": [
+    "results/T6_symmetry/perm_sni_comparison_inventory.json"
+   ],
+   "key": "counts.ASYMMETRIC-DISCLOSED"
+  },
+  "u4.recomputed": {
+   "value": 12,
+   "text": "12",
+   "kind": "read",
+   "source": [
+    "results/T6_symmetry/perm_sni_comparison_inventory.json"
+   ],
+   "key": "counts.RECOMPUTED"
+  },
+  "u4.symmetric": {
+   "value": 22,
+   "text": "22",
+   "kind": "read",
+   "source": [
+    "results/T6_symmetry/perm_sni_comparison_inventory.json"
+   ],
+   "key": "counts.SYMMETRIC"
+  }
+ },
+ "assertions": [
+  {
+   "id": "lead.nineteen",
+   "statement": "the evidence chain lists nineteen rule documents and says so",
+   "holds": true,
+   "detail": "19 listed; stated 'nineteen'"
+  },
+  {
+   "id": "p1.metrics",
+   "statement": "every family is on NRMSE or Macro-F1",
+   "holds": true,
+   "detail": "57+30 of 87"
+  },
+  {
+   "id": "p1.n_families",
+   "statement": "n_families equals the number of families",
+   "holds": true,
+   "detail": "87 vs 87"
+  },
+  {
+   "id": "p1.friedman_all",
+   "statement": "the Friedman test gave p < 0.05 in all families",
+   "holds": true,
+   "detail": "max p 9.73e-05"
+  },
+  {
+   "id": "p1.five_seeds",
+   "statement": "every family has five seeds",
+   "holds": true,
+   "detail": "{5}"
+  },
+  {
+   "id": "p1.no_signed_rank",
+   "statement": "no signed-rank test reached 0.05, raw or Holm-corrected",
+   "holds": true,
+   "detail": "0 reached; min raw 0.0625"
+  },
+  {
+   "id": "p1.no_signed_rank_could",
+   "statement": "no observed raw p is below the attainable floor",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "id": "p1.csv_json_agree",
+   "statement": "CSV and JSON give the same comparisons and the same SNI-side count",
+   "holds": true,
+   "detail": "rows 696/696, sni 363/363"
+  },
+  {
+   "id": "p1.no_zero_delta",
+   "statement": "no median paired difference is exactly zero",
+   "holds": true,
+   "detail": "0"
+  },
+  {
+   "id": "p1.all8_sni_mnar_f1",
+   "statement": "every family favoring SNI against all eight is Macro-F1 under MNAR",
+   "holds": true,
+   "detail": "ComCri|MNAR|0.1|cat_Macro-F1; ComCri|MNAR|0.3|cat_Macro-F1; NHANES|MNAR|0.1|cat_Macro-F1; NHANES|MNAR|0.3|cat_Macro-F1"
+  },
+  {
+   "id": "p1.no_family_all8_base",
+   "statement": "in no family do all eight sides favor the baselines",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "id": "p1.zero_margin_undefined",
+   "statement": "the zero-margin family's comparisons are exactly the undefined ones",
+   "holds": true,
+   "detail": "8 + 688 vs 696"
+  },
+  {
+   "id": "p1.grid_path",
+   "statement": "the statistics were computed on results/P2_main_grid",
+   "holds": true,
+   "detail": "<workspace>/code_SNI/results/P2_main_grid"
+  },
+  {
+   "id": "p1.groups_16",
+   "statement": "for each of the eight baselines on both metrics the majority side is the side of the average-rank table",
+   "holds": true,
+   "detail": "16/16"
+  },
+  {
+   "id": "p1.avg_rank_printed",
+   "statement": "the ranks from build_table equal the printed average-rank table",
+   "holds": true,
+   "detail": "63 cells compared, 0 differ"
+  },
+  {
+   "id": "tab.rows",
+   "statement": "the interval table has 26 rows",
+   "holds": true,
+   "detail": "26"
+  },
+  {
+   "id": "tab.seeds_known",
+   "statement": "every row has a seed count",
+   "holds": true,
+   "detail": "[15, 15, 15, 15, 5, 5, 5, 5, 5, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]"
+  },
+  {
+   "id": "tab.seeds",
+   "statement": "rows 1-21 have the seed counts of Appendix A3",
+   "holds": true,
+   "detail": "[15, 15, 15, 15, 5, 5, 5, 5, 5, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]"
+  },
+  {
+   "id": "tab.dash_rows",
+   "statement": "the rows without a printed interval are rows 5-7",
+   "holds": true,
+   "detail": "[5, 6, 7]"
+  },
+  {
+   "id": "p2.all_mimic",
+   "statement": "every row in which the two differ on zero is on MIMIC",
+   "holds": true,
+   "detail": "[1, 12, 22, 23]"
+  },
+  {
+   "id": "p2.same_at_both",
+   "statement": "tau 0.5 and 0.6 give the same prescribed and the same printed interval",
+   "holds": true,
+   "detail": "[-0.054412254412254404, -0.00391275391275391] vs [-0.054412254412254404, -0.00391275391275391]"
+  },
+  {
+   "id": "p3.axis_a_nogo",
+   "statement": "applied as committed, the recovery axis alone also gives no-go",
+   "holds": true,
+   "detail": "GO needs delta >= -0.02 or p >= 0.05: delta = -0.1403, p = 0.00065 -> False; CONDITIONAL GO needs the cost ratio <= 0.5 and the axis-D condition: ratio = 25.74, axis D = True -> False; neither holds -> NO-GO"
+  },
+  {
+   "id": "p3.independent_nogo",
+   "statement": "the stability condition gives the independent no-go",
+   "holds": true,
+   "detail": "0.1533"
+  },
+  {
+   "id": "p3.lower_all",
+   "statement": "the attention matrix is lower in every paired cell",
+   "holds": true,
+   "detail": "15 of 15"
+  },
+  {
+   "id": "p4.first_two",
+   "statement": "C1 and C2 held, C3 failed",
+   "holds": true,
+   "detail": "{\"C1\": true, \"C2\": true, \"C3\": false}"
+  },
+  {
+   "id": "p4.c3_fails_mimic_only",
+   "statement": "the failing C3 rows are the two MIMIC rows",
+   "holds": true,
+   "detail": "['MIMIC cont_R2', 'MIMIC cont_NRMSE']"
+  },
+  {
+   "id": "p6.conf.d_only_zero",
+   "statement": "the attention matrix detected none that TAP missed",
+   "holds": true,
+   "detail": "0"
+  },
+  {
+   "id": "p6.pool.d_only_zero",
+   "statement": "the attention matrix detected none that TAP missed",
+   "holds": true,
+   "detail": "0"
+  },
+  {
+   "id": "p6.only_interaction",
+   "statement": "only the interaction class has discordant pairs, all TAP alone (b)",
+   "holds": true,
+   "detail": "[\"interaction\"]"
+  },
+  {
+   "id": "p7.nhanes_not_first",
+   "statement": "SNI is not first in any NHANES classifier-and-metric cell",
+   "holds": true,
+   "detail": "{\"LR|AUROC\": 4, \"LR|AUPRC\": 3, \"LR|Accuracy\": 5, \"LR|F1\": 3, \"XGB|AUROC\": 7, \"XGB|AUPRC\": 7, \"XGB|Accuracy\": 7, \"XGB|F1\": 7}"
+  },
+  {
+   "id": "p7.xgb_auroc_meanmode",
+   "statement": "with XGBoost the highest AUROC is mean/mode filling",
+   "holds": true,
+   "detail": "MeanMode"
+  },
+  {
+   "id": "p7.ten_blocks",
+   "statement": "each panel has ten blocks",
+   "holds": true,
+   "detail": "{10}"
+  },
+  {
+   "id": "s06.pairs",
+   "statement": "both tables have 60 pairs",
+   "holds": true,
+   "detail": "{60}"
+  },
+  {
+   "id": "s08.42",
+   "statement": "the null runs pooled over conditions are 42 per object",
+   "holds": true,
+   "detail": "{\"MissForest-importance/null\": 42, \"P/null\": 42, \"Permutation-on-MissForest/null\": 42, \"Permutation-on-SNI/null\": 42, \"SHAP-on-MissForest/null\": 42, \"SNI-D/null\": 42}"
+  },
+  {
+   "id": "s09.behavioral",
+   "statement": "the four behavioral readouts have the same confirmatory count",
+   "holds": true,
+   "detail": "{'6/6 [0.61, 1]'}"
+  },
+  {
+   "id": "s09.null_others",
+   "statement": "every other object has 0/6 null detections in the confirmatory batch",
+   "holds": true,
+   "detail": "{\"SNI-D\": [0, 6], \"P\": [0, 6], \"MissForest-importance\": [0, 6], \"SHAP-on-MissForest\": [1, 6], \"Permutation-on-MissForest\": [0, 6], \"Permutation-on-SNI\": [2, 6]}"
+  },
+  {
+   "id": "s11.negative",
+   "statement": "the pair-level differences are negative on both axes, as are the seed-level effects",
+   "holds": true,
+   "detail": "{\"pair_faith\": -0.4124999999999999, \"pair_recovery\": -0.16131498470948002, \"noprior_faithfulness.MIMIC\": -0.360833, \"noprior_faithfulness.eICU\": -0.37869, \"noprior_recovery\": -0.153669}"
+  },
+  {
+   "id": "s27.none",
+   "statement": "no sparse pair was set to zero on either table",
+   "holds": true,
+   "detail": "{\"MIMIC\": 0, \"eICU\": 0}"
+  },
+  {
+   "id": "u1.classified",
+   "statement": "every read found was classified",
+   "holds": true,
+   "detail": "50 vs 50"
+  },
+  {
+   "id": "u2.rerun_pass",
+   "statement": "the re-run after the correction passed",
+   "holds": true,
+   "detail": "PASS"
+  },
+  {
+   "id": "u3.census",
+   "statement": "recovery, leakage and stability are asymmetric; faithfulness and cost symmetric",
+   "holds": true,
+   "detail": "{\"asymmetric\": [\"recovery\", \"leakage\", \"stability\"], \"symmetric\": [\"faithfulness\", \"cost\"]}"
+  },
+  {
+   "id": "u4.sum",
+   "statement": "the three statuses add up to the places",
+   "holds": true,
+   "detail": "{\"ASYMMETRIC-DISCLOSED\": 43, \"SYMMETRIC\": 22, \"RECOMPUTED\": 12}"
+  }
+ ],
+ "interval_table": [
+  {
+   "row": 1,
+   "comparison": "Faithfulness, MIMIC",
+   "seeds": 15,
+   "prescribed": [
+    -0.06607142857142861,
+    0.0035714285714285704
+   ],
+   "printed": [
+    -0.053452,
+    -0.007262
+   ],
+   "prescribed_source": "results/T5_stats/t51_expanded_15seed.json: families.faithfulness|MIMIC.m2_ci95",
+   "printed_source": "results/T5_stats/t_final.json: faithfulness.MIMIC.ci95_T",
+   "printed_where": "reporting/out/tab_faithfulness.tex",
+   "prescribed_text": "[-0.066, +0.004]",
+   "printed_text": "[-0.053, -0.007]",
+   "mark": "dagger",
+   "printed_found": "reporting/out/tab_faithfulness.tex"
+  },
+  {
+   "row": 2,
+   "comparison": "Faithfulness, eICU",
+   "seeds": 15,
+   "prescribed": [
+    -0.07142857142857148,
+    0.010714285714285746
+   ],
+   "printed": [
+    -0.045952,
+    0.008214
+   ],
+   "prescribed_source": "results/T5_stats/t51_expanded_15seed.json: families.faithfulness|eICU.m2_ci95",
+   "printed_source": "results/T5_stats/t_final.json: faithfulness.eICU.ci95_T",
+   "printed_where": "reporting/out/tab_faithfulness.tex",
+   "prescribed_text": "[-0.071, +0.011]",
+   "printed_text": "[-0.046, +0.008]",
+   "mark": "",
+   "printed_found": "reporting/out/tab_faithfulness.tex"
+  },
+  {
+   "row": 3,
+   "comparison": "Faithfulness, no-prior control, MIMIC",
+   "seeds": 15,
+   "prescribed": [
+    -0.4643303571428571,
+    -0.22499999999999998
+   ],
+   "printed": [
+    -0.424524,
+    -0.305711
+   ],
+   "prescribed_source": "results/T5_stats/t51_expanded_15seed.json: families.noprior_faithfulness|MIMIC.m2_ci95",
+   "printed_source": "results/T5_stats/t_final.json: noprior_faithfulness.MIMIC.ci95_T",
+   "printed_where": "reporting/out/tab_faithfulness.tex",
+   "prescribed_text": "[-0.464, -0.225]",
+   "printed_text": "[-0.425, -0.306]",
+   "mark": "",
+   "printed_found": "reporting/out/tab_faithfulness.tex"
+  },
+  {
+   "row": 4,
+   "comparison": "Faithfulness, no-prior control, eICU",
+   "seeds": 15,
+   "prescribed": [
+    -0.4607142857142856,
+    -0.2928571428571428
+   ],
+   "printed": [
+    -0.437024,
+    -0.315238
+   ],
+   "prescribed_source": "results/T5_stats/t51_expanded_15seed.json: families.noprior_faithfulness|eICU.m2_ci95",
+   "printed_source": "results/T5_stats/t_final.json: noprior_faithfulness.eICU.ci95_T",
+   "printed_where": "reporting/out/tab_faithfulness.tex",
+   "prescribed_text": "[-0.461, -0.293]",
+   "printed_text": "[-0.437, -0.315]",
+   "mark": "",
+   "printed_found": "reporting/out/tab_faithfulness.tex"
+  },
+  {
+   "row": 5,
+   "comparison": "Faithfulness, MIMIC",
+   "seeds": 5,
+   "prescribed": [
+    -0.14639999999999997,
+    0.025000000000000022
+   ],
+   "printed": null,
+   "prescribed_source": "results/T5_stats/t51_cluster_stats.json: families.faithfulness|MIMIC.m2_ci95",
+   "printed_source": null,
+   "printed_where": null,
+   "prescribed_text": "[-0.146, +0.025]",
+   "printed_text": null,
+   "mark": "dash"
+  },
+  {
+   "row": 6,
+   "comparison": "Faithfulness, eICU",
+   "seeds": 5,
+   "prescribed": [
+    -0.10535,
+    0.021400000000000002
+   ],
+   "printed": null,
+   "prescribed_source": "results/T5_stats/t51_cluster_stats.json: families.faithfulness|eICU.m2_ci95",
+   "printed_source": null,
+   "printed_where": null,
+   "prescribed_text": "[-0.105, +0.021]",
+   "printed_text": null,
+   "mark": "dash"
+  },
+  {
+   "row": 7,
+   "comparison": "Faithfulness, no-prior control, eICU",
+   "seeds": 5,
+   "prescribed": [
+    -0.5607142857142857,
+    -0.21959821428571488
+   ],
+   "printed": null,
+   "prescribed_source": "results/T5_stats/t51_cluster_stats.json: families.noprior_faithfulness|eICU.m2_ci95",
+   "printed_source": null,
+   "printed_where": null,
+   "prescribed_text": "[-0.561, -0.220]",
+   "printed_text": null,
+   "mark": "dash"
+  },
+  {
+   "row": 8,
+   "comparison": "Synthetic recovery",
+   "seeds": 5,
+   "prescribed": [
+    -0.07721712538226289,
+    0.026234567901234684
+   ],
+   "printed": [
+    -0.058642,
+    0.003763
+   ],
+   "prescribed_source": "results/T5_stats/t51_cluster_stats.json: families.recovery|pilot.m2_ci95",
+   "printed_source": "results/T5_stats/t_final.json: recovery.D_vs_TAP.ci95_T",
+   "printed_where": "results/T5_stats/t_final.json (the data source of the main text's figure 3)",
+   "prescribed_text": "[-0.077, +0.026]",
+   "printed_text": "[-0.059, +0.004]",
+   "mark": "",
+   "printed_found": "same key as the figure's data source"
+  },
+  {
+   "row": 9,
+   "comparison": "Synthetic recovery, no-prior control",
+   "seeds": 5,
+   "prescribed": [
+    -0.2299382716049383,
+    -0.10887512899896801
+   ],
+   "printed": [
+    -0.184419,
+    -0.126424
+   ],
+   "prescribed_source": "results/T5_stats/t51_cluster_stats.json: families.noprior_recovery|pilot.m2_ci95",
+   "printed_source": "results/T5_stats/t_final.json: noprior_recovery.ci95_T",
+   "printed_where": "../paper_R1/main/paperY_main.tex",
+   "prescribed_text": "[-0.230, -0.109]",
+   "printed_text": "[-0.184, -0.126]",
+   "mark": "",
+   "printed_found": "../paper_R1/main/paperY_main.tex"
+  },
+  {
+   "row": 10,
+   "comparison": "Repeat-draw replication, SNI, MIMIC, $\\tau = 0.6$",
+   "seeds": 15,
+   "prescribed": [
+    -0.06153846153846154,
+    0.035714285714285754
+   ],
+   "printed": [
+    -0.04432234432234432,
+    0.007032967032966996
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.SNI|MIMIC|tau=0.6.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.SNI|MIMIC|tau=0.6.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.062, +0.036]",
+   "printed_text": "[-0.044, +0.007]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 11,
+   "comparison": "Repeat-draw replication, SNI, MIMIC, $\\tau = 0.7$",
+   "seeds": 15,
+   "prescribed": [
+    -0.05274725274725278,
+    0.02637362637362638
+   ],
+   "printed": [
+    -0.03109043040293041,
+    0.018754578754578744
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.SNI|MIMIC|tau=0.7.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.SNI|MIMIC|tau=0.7.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.053, +0.026]",
+   "printed_text": "[-0.031, +0.019]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 12,
+   "comparison": "Repeat-draw replication, SNI, MIMIC, $\\tau = 0.8$",
+   "seeds": 15,
+   "prescribed": [
+    -0.07142857142857141,
+    0.0017857142857143071
+   ],
+   "printed": [
+    -0.05416666666666665,
+    -0.018095238095238084
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.SNI|MIMIC|tau=0.8.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.SNI|MIMIC|tau=0.8.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.071, +0.002]",
+   "printed_text": "[-0.054, -0.018]",
+   "mark": "dagger",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 13,
+   "comparison": "Repeat-draw replication, no-prior control, MIMIC, $\\tau = 0.6$",
+   "seeds": 15,
+   "prescribed": [
+    -0.4340659340659341,
+    -0.15384615384615385
+   ],
+   "printed": [
+    -0.37718040293040284,
+    -0.21893772893772892
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.NoPrior|MIMIC|tau=0.6.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.NoPrior|MIMIC|tau=0.6.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.434, -0.154]",
+   "printed_text": "[-0.377, -0.219]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 14,
+   "comparison": "Repeat-draw replication, no-prior control, MIMIC, $\\tau = 0.7$",
+   "seeds": 15,
+   "prescribed": [
+    -0.421978021978022,
+    -0.1450549450549451
+   ],
+   "printed": [
+    -0.34914056776556773,
+    -0.2427838827838828
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.NoPrior|MIMIC|tau=0.7.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.NoPrior|MIMIC|tau=0.7.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.422, -0.145]",
+   "printed_text": "[-0.349, -0.243]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 15,
+   "comparison": "Repeat-draw replication, no-prior control, MIMIC, $\\tau = 0.8$",
+   "seeds": 15,
+   "prescribed": [
+    -0.44285714285714284,
+    -0.2071428571428571
+   ],
+   "printed": [
+    -0.40226488095238094,
+    -0.26059226190476187
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.NoPrior|MIMIC|tau=0.8.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.NoPrior|MIMIC|tau=0.8.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.443, -0.207]",
+   "printed_text": "[-0.402, -0.261]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 16,
+   "comparison": "Repeat-draw replication, SNI, eICU, $\\tau = 0.6$",
+   "seeds": 15,
+   "prescribed": [
+    -0.1054945054945055,
+    -0.010989010989011005
+   ],
+   "printed": [
+    -0.0814855769230769,
+    -0.014395604395604385
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.SNI|eICU|tau=0.6.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.SNI|eICU|tau=0.6.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.105, -0.011]",
+   "printed_text": "[-0.081, -0.014]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 17,
+   "comparison": "Repeat-draw replication, SNI, eICU, $\\tau = 0.7$",
+   "seeds": 15,
+   "prescribed": [
+    -0.08214285714285714,
+    -0.0035714285714286698
+   ],
+   "printed": [
+    -0.06416666666666665,
+    -0.012023809523809539
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.SNI|eICU|tau=0.7.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.SNI|eICU|tau=0.7.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.082, -0.004]",
+   "printed_text": "[-0.064, -0.012]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 18,
+   "comparison": "Repeat-draw replication, SNI, eICU, $\\tau = 0.8$",
+   "seeds": 15,
+   "prescribed": [
+    -0.08214285714285714,
+    -0.0035714285714286698
+   ],
+   "printed": [
+    -0.06416666666666665,
+    -0.012023809523809539
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.SNI|eICU|tau=0.8.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.SNI|eICU|tau=0.8.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.082, -0.004]",
+   "printed_text": "[-0.064, -0.012]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 19,
+   "comparison": "Repeat-draw replication, no-prior control, eICU, $\\tau = 0.6$",
+   "seeds": 15,
+   "prescribed": [
+    -0.4571428571428572,
+    -0.34065934065934067
+   ],
+   "printed": [
+    -0.46913965201465196,
+    -0.35093292124542136
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.NoPrior|eICU|tau=0.6.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.NoPrior|eICU|tau=0.6.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.457, -0.341]",
+   "printed_text": "[-0.469, -0.351]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 20,
+   "comparison": "Repeat-draw replication, no-prior control, eICU, $\\tau = 0.7$",
+   "seeds": 15,
+   "prescribed": [
+    -0.5107142857142857,
+    -0.3142857142857143
+   ],
+   "printed": [
+    -0.45666964285714284,
+    -0.3274999999999999
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.NoPrior|eICU|tau=0.7.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.NoPrior|eICU|tau=0.7.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.511, -0.314]",
+   "printed_text": "[-0.457, -0.327]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 21,
+   "comparison": "Repeat-draw replication, no-prior control, eICU, $\\tau = 0.8$",
+   "seeds": 15,
+   "prescribed": [
+    -0.5107142857142857,
+    -0.3142857142857143
+   ],
+   "printed": [
+    -0.45666964285714284,
+    -0.3274999999999999
+   ],
+   "prescribed_source": "results/T5_probe2/probe2_summary.json: families.NoPrior|eICU|tau=0.8.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t_final.json: probe2_sensitivity.families.NoPrior|eICU|tau=0.8.aggregates.seed_medians (as reporting/esm_probe2.py)",
+   "printed_where": "reporting/out/sec_esm_probe2.tex",
+   "prescribed_text": "[-0.511, -0.314]",
+   "printed_text": "[-0.457, -0.327]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_probe2.tex"
+  },
+  {
+   "row": 22,
+   "comparison": "Redundancy sensitivity, MIMIC, $\\tau = 0.5$",
+   "seeds": 15,
+   "prescribed": [
+    -0.06643356643356649,
+    0.006993006993007034
+   ],
+   "printed": [
+    -0.054412254412254404,
+    -0.00391275391275391
+   ],
+   "prescribed_source": "results/T5_stats/t51_redundancy_sensitivity.json: cells.MIMIC|tau=0.5.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t51_redundancy_sensitivity.json: cells.MIMIC|tau=0.5.aggregates.seed_medians (as reporting/esm_detail_tables.py)",
+   "printed_where": "reporting/out/sec_esm_r1.tex",
+   "prescribed_text": "[-0.066, +0.007]",
+   "printed_text": "[-0.054, -0.004]",
+   "mark": "dagger",
+   "printed_found": "reporting/out/sec_esm_r1.tex"
+  },
+  {
+   "row": 23,
+   "comparison": "Redundancy sensitivity, MIMIC, $\\tau = 0.6$",
+   "seeds": 15,
+   "prescribed": [
+    -0.06643356643356649,
+    0.006993006993007034
+   ],
+   "printed": [
+    -0.054412254412254404,
+    -0.00391275391275391
+   ],
+   "prescribed_source": "results/T5_stats/t51_redundancy_sensitivity.json: cells.MIMIC|tau=0.6.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t51_redundancy_sensitivity.json: cells.MIMIC|tau=0.6.aggregates.seed_medians (as reporting/esm_detail_tables.py)",
+   "printed_where": "reporting/out/sec_esm_r1.tex",
+   "prescribed_text": "[-0.066, +0.007]",
+   "printed_text": "[-0.054, -0.004]",
+   "mark": "dagger",
+   "printed_found": "reporting/out/sec_esm_r1.tex"
+  },
+  {
+   "row": 24,
+   "comparison": "Redundancy sensitivity, MIMIC, $\\tau = 0.7$",
+   "seeds": 15,
+   "prescribed": [
+    -0.06874999999999996,
+    0.019230769230769273
+   ],
+   "printed": [
+    -0.048754578754578747,
+    0.007252747252747261
+   ],
+   "prescribed_source": "results/T5_stats/t51_redundancy_sensitivity.json: cells.MIMIC|tau=0.7.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t51_redundancy_sensitivity.json: cells.MIMIC|tau=0.7.aggregates.seed_medians (as reporting/esm_detail_tables.py)",
+   "printed_where": "reporting/out/sec_esm_r1.tex",
+   "prescribed_text": "[-0.069, +0.019]",
+   "printed_text": "[-0.049, +0.007]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_r1.tex"
+  },
+  {
+   "row": 25,
+   "comparison": "Redundancy sensitivity, eICU, $\\tau = 0.5$",
+   "seeds": 15,
+   "prescribed": [
+    -0.11188811188811193,
+    -0.020979020979020935
+   ],
+   "printed": [
+    -0.09627122877122878,
+    -0.026955544455544485
+   ],
+   "prescribed_source": "results/T5_stats/t51_redundancy_sensitivity.json: cells.eICU|tau=0.5.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t51_redundancy_sensitivity.json: cells.eICU|tau=0.5.aggregates.seed_medians (as reporting/esm_detail_tables.py)",
+   "printed_where": "reporting/out/sec_esm_r1.tex",
+   "prescribed_text": "[-0.112, -0.021]",
+   "printed_text": "[-0.096, -0.027]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_r1.tex"
+  },
+  {
+   "row": 26,
+   "comparison": "Redundancy sensitivity, eICU, $\\tau = 0.6$",
+   "seeds": 15,
+   "prescribed": [
+    -0.10219780219780226,
+    -0.012637362637362624
+   ],
+   "printed": [
+    -0.07033058608058607,
+    -0.013223443223443229
+   ],
+   "prescribed_source": "results/T5_stats/t51_redundancy_sensitivity.json: cells.eICU|tau=0.6.m2_ci95",
+   "printed_source": "seed_boot_ci_T over results/T5_stats/t51_redundancy_sensitivity.json: cells.eICU|tau=0.6.aggregates.seed_medians (as reporting/esm_detail_tables.py)",
+   "printed_where": "reporting/out/sec_esm_r1.tex",
+   "prescribed_text": "[-0.102, -0.013]",
+   "printed_text": "[-0.070, -0.013]",
+   "mark": "",
+   "printed_found": "reporting/out/sec_esm_r1.tex"
+  }
+ ],
+ "pilot_derivation": {
+  "rule_lines": [
+   {
+    "line": 57,
+    "text": "`Δ ≥ −0.02`, **or** the paired test is not significant (`p ≥ 0.05`).",
+    "constant": "GO_MARGIN",
+    "value": -0.02
+   },
+   {
+    "line": 53,
+    "text": "15 cells with a two-sided Wilcoxon signed-rank test at α = 0.05.",
+    "constant": "ALPHA",
+    "value": 0.05
+   },
+   {
+    "line": 67,
+    "text": "* axis C: SNI-D's total wall-clock (impute + audit) ≤ **50 %** of `A_best`'s",
+    "constant": "COST_FRACTION",
+    "value": 0.5
+   },
+   {
+    "line": 83,
+    "text": "Median pairwise cross-seed Spearman of SNI-D (axis B) **< 0.5**.",
+    "constant": "STABILITY_FLOOR",
+    "value": 0.5
+   },
+   {
+    "line": 57,
+    "text": "`Δ ≥ −0.02`, **or** the paired test is not significant (`p ≥ 0.05`)."
+   },
+   {
+    "line": 65,
+    "text": "`Δ < −0.02` **and** `p < 0.05`, **but both**:"
+   },
+   {
+    "line": 79,
+    "text": "`Δ < −0.02` and `p < 0.05` and the CONDITIONAL GO conditions do not both hold."
+   }
+  ],
+  "script_lines_not_executed": [
+   {
+    "line": 196,
+    "text": "if delta >= GO_MARGIN or (np.isfinite(p) and p >= ALPHA):"
+   },
+   {
+    "line": 202,
+    "text": "if ratio <= COST_FRACTION and axis_d_favours_sni:"
+   }
+  ],
+  "derivation": [
+   "GO needs delta >= -0.02 or p >= 0.05: delta = -0.1403, p = 0.00065 -> False",
+   "CONDITIONAL GO needs the cost ratio <= 0.5 and the axis-D condition: ratio = 25.74, axis D = True -> False",
+   "neither holds -> NO-GO"
+  ],
+  "fact": "pilot_verdict.py returned at the independent stability condition; its recovery-axis branches were not executed. The recovery-axis outcome above is derived here from the quantities the script computed, by the committed rule."
+ },
+ "grid_aggregate": {
+  "files": 2565,
+  "aggregate_sha256": "9f7d4073334716b849aea3f7886a50f3fe223159f5fd015a349deff83a3071e0",
+  "algorithm": "sha256 of the UTF-8 text made of one line '<sha256>  <path>\\n' per results/P2_main_grid/*/metrics_summary.json file, path relative to code_SNI, lines sorted by path",
+  "runs_loaded": 2565
+ },
+ "inputs": {
+  "../paper_R1/esm/paperY_ESM.tex": "0a90eebb1897b9287bdad8e94146217bc5b0924abcec61296b559f7b4f28ebf4",
+  "../paper_R1/main/paperY_main.tex": "42aeff6ff17609b9248bb5bcf84a8a4d4e326ce36ba386076141d4523448ce1e",
+  "docs/T25_pilot_decision_rule.md": "367f426c02bc8473c7cd6790150e5d16564b71a0ff46765bb0a2011946eaa394",
+  "docs/T42_leakage_rules.md": "4ed2732d3dc029e7d89157b086dbf1463da7e7704c2ab011f21c8c28ca8806c6",
+  "docs/T4F_score_verdict_rule.md": "625558add22da265f35d179d0b5ec261a34711fc48f3190938596fd9040c3cc8",
+  "docs/T53_input_correction_rules.md": "299fe6e87e64b343458081ca1179424971ea2365eb4c124c00149780be0f9c97",
+  "docs/ir_status_declarations.json": "9ce998e6d6ad880751275fe2170cf27ee04fc0ceb8a3c41e2a3d5db4c7c3805f",
+  "reporting/out/sec_esm_probe2.tex": "568bad61e54522f57743a65e23623d2f35a3444a9b87016b0e22e6b8470007a7",
+  "reporting/out/sec_esm_r1.tex": "39f1cb1785483baaadb06583d384148a5dde6de4757604f2718a018684ce45c9",
+  "reporting/out/sec_esm_recovery.tex": "fa3e8c6a997894f535f9cd914521831b9141faecf6ee7d4440bc2a4bf15acebc",
+  "reporting/out/tab_avg_rank_r1.tex": "5f4b09a195e9e04d644b3d405d14a3a456affa39e6460d40df3063ac95fab58c",
+  "reporting/out/tab_faithfulness.tex": "98337984734f8bf0fe5ea721192db59e881ae1e03c386be069fbe10d19f52a68",
+  "results/R2_disposition/pilot_verdict_quantities.json": "aac862b902629e9f4e0cfc1019c1e0e44080ccb6992e06ac852a0800f4d70f51",
+  "results/R2_disposition/t2d1_verdict_quantities.json": "fdb9b084afa04bb1185fa2b5c9f11bb4c68ba795a3c3ce50cb6875ddeb0212d7",
+  "results/T3_faithfulness/faithfulness_summary.json": "66c1ac2dc10e1412a19200e36e43694d91f69fe8c26ebda1862650d7f13f337c",
+  "results/T4_downstream/replay_20261205/t44_tabcsdi_diagnostics.json": "7ce34f63dd18e351d0ee0a8c29da5977036dafc500d4892c2efb2ea4268276c0",
+  "results/T4_downstream/t44_panelB_readout.json": "e121cc21474d911169270722f024a8d15de882836c4c899a9023e6f283ffc6d4",
+  "results/T4_downstream/t44_tabcsdi_diagnostics.json": "120e110f0c5818184b4dc8c68ce0d5fb2e88a7de72c9f751618ed60cecc68b82",
+  "results/T4_leakage/t42_confirmatory.json": "16e452ae14b9b8a3ec497380fed9eddf573bebd7f494428ec808883386a226d5",
+  "results/T4_leakage/t42_summary.json": "d0ef325f0a10005360135eba9776c6ba7d9f7f9b2a3f01db712fddb0e80f26bf",
+  "results/T4_noprior/t43_verdict.json": "90e4d104e537bd06a83ab6ff7f63565e9f90861a2f4fc1e15523a502547902ae",
+  "results/T4_perm_on_sni/meta_interaction_xor_s2025.json": "472965d9917076a8e8dca574ee6a39dab9257bd4acc845204a57eac8528af95e",
+  "results/T4_perm_on_sni/meta_interaction_xor_s2026.json": "e57c153f1769c03baa644ca7b44fdb949b56b4d3384b463b642cc93db2b9702b",
+  "results/T4_perm_on_sni/meta_interaction_xor_s2027.json": "5bca0cb42e296efe1460db5e19b38852cfbb5c0c78b5280c4a10f05316f95fa4",
+  "results/T4_perm_on_sni/meta_interaction_xor_s2028.json": "dc415caf56eae9ef00279de99029daa9dffc8d1170da5acc7317161352ab8fc9",
+  "results/T4_perm_on_sni/meta_interaction_xor_s2029.json": "4c032ae2c1f0fa04ac74953e257bcd29c0229d8036ab46ac11381813c661924b",
+  "results/T4_perm_on_sni/meta_linear_gaussian_s2025.json": "2d96c21036ac24ffb46cca160c383552d8601895034721ce4b443b9316df2b87",
+  "results/T4_perm_on_sni/meta_linear_gaussian_s2026.json": "b8d10e84952afff018307318c589c45af2273311c54f726df8dade6254ad05df",
+  "results/T4_perm_on_sni/meta_linear_gaussian_s2027.json": "359bd2baeae1f18159c487190956e6625873317b2787549b84f937b94c4af3d5",
+  "results/T4_perm_on_sni/meta_linear_gaussian_s2028.json": "803c5eb532ae2c5777cf57e54becf970309c9b95e14924bf7c2583ee8ee54fe7",
+  "results/T4_perm_on_sni/meta_linear_gaussian_s2029.json": "14763c92ac4b4fb466742c7dc2ba0011f69f75c3eaefdb3badc6f1ebcd68abfd",
+  "results/T4_perm_on_sni/meta_nonlinear_mixed_s2025.json": "4977af50e83683146c62b5cef183d3aeee7093e79e663ef05bca3372021194ca",
+  "results/T4_perm_on_sni/meta_nonlinear_mixed_s2026.json": "3943d943fefd6731940999d107c1e65622d77c18a1b55dac8e57faf1382c6207",
+  "results/T4_perm_on_sni/meta_nonlinear_mixed_s2027.json": "6ec29fce43fbb9de6188cdb9589ffd5f3feed5510ea7dce7dc706b328b6fdd7d",
+  "results/T4_perm_on_sni/meta_nonlinear_mixed_s2028.json": "fa7ffb45db0c3e586af042632e47be252ac328563e00ab1557fc7e6f650d15f0",
+  "results/T4_perm_on_sni/meta_nonlinear_mixed_s2029.json": "cbe04e8fad08ab91d6272358de4c7bffc1b0ec78f2cff3a2ac593b87da8717d3",
+  "results/T4_stats/t45_pairs.csv": "d1cbc5547df6d874aed546566430dec319d872ae48ec5365ae2dd84b58839cfd",
+  "results/T4_stats/t45_stats.json": "7177cfa6de51aa8e16992e9a69962ab8d046f64296c27326ba09ec03354c109f",
+  "results/T5_family/tapfam_summary.json": "78a29d4b422a845476cb3b47cb7595f90139526ed7c66f1589245140d296873a",
+  "results/T5_probe2/probe2_summary.json": "f25d1c33f339db0fcf51cdf7fc123e45a5237760238ca0fecfa9362bde223ed6",
+  "results/T5_stats/t51_cluster_stats.json": "a787b273262bef67843bcccef4acced253bf406f1ba88745f169342e7ce5d6a9",
+  "results/T5_stats/t51_expanded_15seed.json": "03b826e017155c587ad594ccf1686ac4e3c187889092db4fbbc4cc7d3142899f",
+  "results/T5_stats/t51_redundancy_sensitivity.json": "605fd366b3b6baa3d63be41ed9224d6df9defd2d78162724da77437757a5d3c2",
+  "results/T5_stats/t_final.json": "04a894186347dbf02da955cb09a0acd425a259d0191945df4abcb8da10b81491",
+  "results/T6_lineage/consumer_census.json": "77983f854a1f9333b60adc9f3eaf12df8c766675374cb7426b1b45bd6c5506a2",
+  "results/T6_lineage/data_lineage_audit.json": "d160ee56749733e225ada9bb0e6af9b77c9979bf60941abb599d1af9e5b30f74",
+  "results/T6_lineage/t53_correction_record.json": "50d3166c841fd90d3e543f73647da6d3956a92895a6bf8f8048ec4c53696369a",
+  "results/T6_symmetry/information_symmetry_census.json": "a2aa5862f14cfc9f7e390ac850bb59d88678b8c3599014d5f309df52c26df001",
+  "results/T6_symmetry/no_oracle_recompute_recovery.json": "5729cddd34fcbbe30bbab7fbc387b1bff1be1b9fe7e325fcb63e71040dc0d0cc",
+  "results/T6_symmetry/no_oracle_recovery.json": "395bca392945586dfe89ae1a11840701842cc7f5e50197ffa60a19dddd99dbe6",
+  "results/T6_symmetry/perm_sni_comparison_inventory.json": "7eb3392654f977a8653743960b766e20f3ea8028744d19040451f654b9ea04a2"
+ }
+}

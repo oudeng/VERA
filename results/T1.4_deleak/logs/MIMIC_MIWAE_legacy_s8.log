@@ -1,0 +1,42 @@
+============================================================
+MIWAE v3 - 开始训练
+============================================================
+数据维度: 2052 样本, 44 特征
+连续变量: 6, 分类变量: 2
+观测比例: 0.704
+
+训练参数:
+  K (importance samples): 20
+  latent_dim: 10
+  hidden_dims: [128, 128, 128]
+  batch_size: 64
+  epochs: 500
+  总步数: 16500
+  learning_rate: 0.001
+
+开始训练...
+  Epoch   50/500: neg_MIWAE_bound = 2.8784
+  Epoch  100/500: neg_MIWAE_bound = 2.3525
+  Epoch  150/500: neg_MIWAE_bound = 2.1969
+  Epoch  200/500: neg_MIWAE_bound = 1.9741
+  Epoch  250/500: neg_MIWAE_bound = 1.9456
+  Epoch  300/500: neg_MIWAE_bound = 1.8084
+  Epoch  350/500: neg_MIWAE_bound = 1.8176
+  Epoch  400/500: neg_MIWAE_bound = 1.6602
+  Epoch  450/500: neg_MIWAE_bound = 1.7839
+  Epoch  500/500: neg_MIWAE_bound = 1.5959
+
+开始插补 (L=10000 samples)...
+  连续变量 'RESP': 插补了 646 个缺失值
+  连续变量 'ABP': 插补了 598 个缺失值
+  连续变量 'SBP': 插补了 629 个缺失值
+  连续变量 'DBP': 插补了 605 个缺失值
+  连续变量 'HR': 插补了 601 个缺失值
+  连续变量 'PULSE': 插补了 656 个缺失值
+  分类变量 'SpO2': 插补了 598 个缺失值
+    分布: {np.int64(97): np.int64(2), np.int64(98): np.int64(124), np.int64(99): np.int64(399), np.int64(100): np.int64(73)}
+  分类变量 'ALARM': 插补了 606 个缺失值
+    分布: {np.int64(1): np.int64(8), np.int64(9): np.int64(17), np.int64(10): np.int64(7), np.int64(11): np.int64(8), np.int64(15): np.int64(2), np.int64(17): np.int64(2), np.int64(19): np.int64(1), np.int64(21): np.int64(2), np.int64(22): np.int64(2), np.int64(23): np.int64(21), np.int64(24): np.int64(2), np.int64(26): np.int64(1), np.int64(28): np.int64(9), np.int64(32): np.int64(33), np.int64(33): np.int64(232), np.int64(34): np.int64(259)}
+============================================================
+MIWAE v3 - 插补完成
+============================================================

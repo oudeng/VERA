@@ -1,0 +1,22 @@
+{
+  "tag": "NHANES_KNN_deleaked_s1",
+  "dataset": "NHANES",
+  "method": "KNN",
+  "mode": "deleaked",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 2260.4500086307526,
+  "use_gpu": false,
+  "cont_NRMSE": 0.12826825791333557,
+  "cont_RMSE": 20.509877173003908,
+  "cont_MAE": 13.609050217530713,
+  "cont_MB": -0.8862921892770457,
+  "cont_R2": 0.07285981862026474,
+  "cont_Spearman": 0.3775428404288762,
+  "cat_Accuracy": 0.4549535354834561,
+  "cat_Macro-F1": 0.4490451782682501,
+  "cat_Cohen_kappa": 0.1794179859269372,
+  "n_cont_features": 10.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 12.0
+}

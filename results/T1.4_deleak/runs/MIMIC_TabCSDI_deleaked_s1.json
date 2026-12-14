@@ -1,0 +1,23 @@
+{
+  "tag": "MIMIC_TabCSDI_deleaked_s1",
+  "dataset": "MIMIC",
+  "method": "TabCSDI",
+  "mode": "deleaked",
+  "seed": 1,
+  "status": "ok",
+  "runtime_sec": 1418.706491470337,
+  "use_gpu": false,
+  "pythonhashseed": "0",
+  "cont_NRMSE": 0.053142867757326316,
+  "cont_RMSE": 3.1927655019876924,
+  "cont_MAE": 2.071592947874088,
+  "cont_MB": -0.09209201255483568,
+  "cont_R2": 0.7645928942826674,
+  "cont_Spearman": 0.8264627339479866,
+  "cat_Accuracy": 0.6916012671501264,
+  "cat_Macro-F1": 0.3512147198847615,
+  "cat_Cohen_kappa": 0.4952105976665101,
+  "n_cont_features": 6.0,
+  "n_cat_features": 2.0,
+  "n_features_total": 8.0
+}

@@ -1,0 +1,21 @@
+{
+  "cont_NRMSE": 0.09587785102092898,
+  "cont_RMSE": 27.187923498201048,
+  "cont_MAE": 17.8964656807094,
+  "cont_MB": 2.964361675401539,
+  "cont_R2": 0.8023406729511484,
+  "cont_Spearman": 0.8740509391234106,
+  "n_cont_features": 7,
+  "n_cat_features": 0,
+  "n_features_total": 7,
+  "method": "MissForest",
+  "dataset": "Concrete",
+  "mechanism": "MCAR",
+  "rate": 0.1,
+  "seed": 8,
+  "use_gpu": false,
+  "runtime_sec": 4.617648363113403,
+  "mask_md5": "88eab59e967561a3",
+  "training_protocol": "unaffected",
+  "early_stopping_disabled": false
+}

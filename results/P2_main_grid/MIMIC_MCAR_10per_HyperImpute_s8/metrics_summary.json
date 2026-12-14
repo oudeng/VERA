@@ -1,0 +1,21 @@
+{
+  "cont_NRMSE": 0.11174059902132792,
+  "cont_RMSE": 13.970478832382595,
+  "cont_MAE": 8.702575343738317,
+  "cont_MB": 0.08780661940400387,
+  "cont_R2": 0.22052253317224016,
+  "cont_Spearman": 0.4370134545427517,
+  "n_cont_features": 12,
+  "n_cat_features": 0,
+  "n_features_total": 12,
+  "method": "HyperImpute",
+  "dataset": "MIMIC",
+  "mechanism": "MCAR",
+  "rate": 0.1,
+  "seed": 8,
+  "use_gpu": false,
+  "runtime_sec": 62.599151372909546,
+  "mask_md5": "d3db99b24889cd45",
+  "training_protocol": "unaffected",
+  "early_stopping_disabled": false
+}
